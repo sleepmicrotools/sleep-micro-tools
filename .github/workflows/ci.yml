@@ -1,0 +1,61 @@
+name: Site CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-ci-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    name: Static checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # JavaScript syntax: node --check on every assets/*.js (preinstalled Node.js, no npm install)
+      - name: JavaScript syntax (node --check)
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          shopt -s nullglob
+          files=(assets/*.js)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "::error::No JavaScript files found under assets/"
+            exit 1
+          fi
+          for f in "${files[@]}"; do
+            node --check "$f"
+            echo "OK $f"
+          done
+          echo "node --check passed for ${#files[@]} files"
+
+      # HTML/JS syntax, forbidden words, Korean characters, sitemap + beacon token, JSON-LD
+      - name: Static site checks (scripts/ci_check.py)
+        run: python3 scripts/ci_check.py
+
+  indexnow:
+    name: IndexNow ping
+    needs: checks
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Best effort: a transient IndexNow error must never turn CI red.
+      - name: Ping IndexNow with sitemap.xml URLs
+        run: |
+          python3 scripts/indexnow_ping.py || true
