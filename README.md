@@ -64,6 +64,9 @@ assets/lang.js              Remembers the visitor's EN / 日本語 choice
 assets/og.png               Social preview image (1200×630)
 sitemap.xml, robots.txt     Technical SEO
 indexnow key .txt file      IndexNow key file (search-engine ping)
+.github/workflows/ci.yml    GitHub Actions: static checks + IndexNow ping on push to main
+scripts/ci_check.py         Self-contained static checks (Python stdlib only)
+scripts/indexnow_ping.py    Submits sitemap.xml URLs to IndexNow (public key, best effort)
 ```
 
 ## Run locally
@@ -72,6 +75,14 @@ indexnow key .txt file      IndexNow key file (search-engine ping)
 python3 -m http.server 8000
 # then open http://localhost:8000/
 ```
+
+## CI (GitHub Actions)
+
+`.github/workflows/ci.yml` runs on every push and pull request to `main`, and on manual dispatch (`.github/workflows/ci.yml` -> Run workflow). No secrets are used anywhere.
+
+- `node --check` on every `assets/*.js`
+- `python3 scripts/ci_check.py`: forbidden strings = 0 hits, zero Korean Hangul characters, every `sitemap.xml` URL maps to an existing file and carries the Cloudflare Web Analytics beacon token, HTML structure (lang, title, single h1, balanced tags), JSON-LD parses, inline `<script>` blocks pass `node --check`
+- On a push to `main` only (after the checks job passes): a best-effort IndexNow ping (`python3 scripts/indexnow_ping.py || true`) with every URL in `sitemap.xml` and the public key file `081660d612715aa3580f50b8fec8deb4.txt`
 
 ## Disclaimer
 
