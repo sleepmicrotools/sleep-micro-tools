@@ -30,6 +30,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/humidity-calc.html"/>
   </url>
   <url>
+    <loc>https://sleepmicrotools.github.io/sleep-micro-tools/en/humidifier-runtime.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/humidifier-runtime.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/humidifier-runtime.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/humidifier-runtime.html"/>
+  </url>
+  <url>
+    <loc>https://sleepmicrotools.github.io/sleep-micro-tools/ja/humidifier-runtime.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/humidifier-runtime.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/humidifier-runtime.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/humidifier-runtime.html"/>
+  </url>
+  <url>
     <loc>https://sleepmicrotools.github.io/sleep-micro-tools/en/sleep-type.html</loc>
     <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/sleep-type.html"/>

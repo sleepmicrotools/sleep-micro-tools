@@ -17,6 +17,8 @@
   --teal-soft: #e1f5f3;
   --violet: #7c3aed;
   --violet-soft: #f0eafe;
+  --sky: #0369a1;
+  --sky-soft: #e0f2fe;
   --ok: #157a45;
   --ok-bg: #dff5e8;
   --warn: #8a5a00;
@@ -51,6 +53,8 @@
     --teal-soft: #123538;
     --violet: #b79aff;
     --violet-soft: #2a2150;
+    --sky: #7dd3fc;
+    --sky-soft: #0c2b40;
     --ok: #6ee7a8;
     --ok-bg: #0f3524;
     --warn: #f5cf72;
@@ -363,6 +367,11 @@ h1 {
   color: var(--teal);
 }
 
+.tool-card--humidifier .tool-icon {
+  background: var(--sky-soft);
+  color: var(--sky);
+}
+
 .tool-card--quiz .tool-icon {
   background: var(--violet-soft);
   color: var(--violet);
@@ -665,6 +674,19 @@ input[type="range"] {
   color: var(--ink-2);
   font-size: 0.78rem;
   line-height: 1.45;
+}
+
+.stat-tank {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 4px;
+}
+
+.stat.is-warn {
+  border-color: var(--warn);
+  background: var(--warn-bg);
 }
 
 /* Gauge: 20%..95% linear scale; target zone 40-50% sits at left 26.67%, width 13.33% */

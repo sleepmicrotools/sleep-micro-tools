@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>加湿器 何時間・必要水量 計算ツール（寝室） | Sleep Micro Tools</title>
+  <meta name="description" content="部屋の広さ・室温・目標湿度から、加湿器を何分・何時間運転すればよいか、必要な水量、タンクが一晩（8時間）もつかを計算。登録不要・ブラウザだけで動く無料ツール。">
+  <link rel="canonical" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/humidifier-runtime.html">
+  <link rel="alternate" hreflang="en" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/humidifier-runtime.html">
+  <link rel="alternate" hreflang="ja" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/humidifier-runtime.html">
+  <link rel="alternate" hreflang="x-default" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/humidifier-runtime.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%234f46e5'/%3E%3Cpath d='M32 8a16 16 0 0 0 24 24 24 24 0 1 1-24-24Z' fill='%23fff'/%3E%3Ccircle cx='47' cy='18' r='3' fill='%23fde68a'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sleep Micro Tools">
+  <meta property="og:title" content="加湿器 何時間・必要水量 計算ツール（寝室）">
+  <meta property="og:description" content="部屋の広さ・室温・目標湿度から、加湿器を何分・何時間運転すればよいか、必要な水量、タンクが一晩もつかを計算。無料・登録不要・ブラウザ完結。">
+  <meta property="og:url" content="https://sleepmicrotools.github.io/sleep-micro-tools/ja/humidifier-runtime.html">
+  <meta property="og:image" content="https://sleepmicrotools.github.io/sleep-micro-tools/assets/og.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0f1f" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/lang.js" defer></script>
+  <script src="../assets/humidifier-runtime.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "ja",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "寝室で加湿器は何時間つければいい？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "部屋の広さや乾燥の度合いによります。例として、20㎡・天井高2.4m・室温20℃の部屋で湿度30%から45%まで上げる場合、目標までの加水量は約0.12L、250mL/hの機種なら約30分です。その後は標準的な換気（0.5回/h）で1時間あたり約15分の運転で維持できます。上の欄でご自身の部屋の数値を入れて計算できます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "一晩で加湿器の水はどれくらい使う？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "上の例では、45%まで加湿したあと8時間保つのに合計で約0.6Lの水を使います。維持運転だけの水量では、3Lのタンクで約48時間もちます。部屋が広い、天井が高い、室温が低い、換気が多いほど必要水量は増えます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "寝室の湿度は何%が目安？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "一般に、寝室や住まいでは相対湿度40〜50%が快適の目安とされます。60%を超えると冷たい窓の結露やカビのリスクが急に高まるため、このツールでは目標湿度が60%を超えると警告バッジを表示します。露点や結露リスクは湿度計算ツールでも確認できます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "加湿器の清潔はどう保つ？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "水は毎日入れ替えて新しい水を補給し、使わないときはタンクと本体を乾かします。週に一度ほど、タンクと加湿部分を中性洗剤や少量の酢で洗い、水あかやぬめりを取り除きましょう。お使いの機種の説明書の手入れ方法に従ってください。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Sleep Micro Tools ホーム">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor" opacity=".14"/><path d="M16 4a8 8 0 0 0 12 12 12 12 0 1 1-12-12Z" fill="currentColor"/><circle cx="23" cy="9" r="1.6" fill="currentColor"/></svg>
+        <span class="brand-name">Sleep Micro Tools</span>
+      </a>
+      <nav class="nav" aria-label="メイン">
+        <a href="humidity-calc.html">湿度計算</a>
+        <a href="humidifier-runtime.html" aria-current="page">加湿器</a>
+        <a href="sleep-type.html">睡眠タイプ診断</a>
+        <a href="sleep-cycle.html">睡眠周期</a>
+        <a href="caffeine-cutoff.html">カフェイン</a>
+        <span class="lang-switch" role="group" aria-label="言語">
+          <a href="../en/humidifier-runtime.html" lang="en" data-set-lang="en">EN</a>
+          <a href="humidifier-runtime.html" lang="ja" aria-current="true">日本語</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <p class="eyebrow">無料ツール・登録不要</p>
+      <h1>加湿器 運転時間・必要水量 計算ツール（寝室）</h1>
+      <p class="lead">寝室が乾燥しているときは。部屋の広さ・室温・目標湿度を入れると、目標まで加湿するのに何分運転すればよいか、その湿度を保つのに使う水量、そしてタンク1本で一晩もつかがすぐわかります。</p>
+    </section>
+
+    <div class="tool-layout">
+      <section class="card" aria-labelledby="inputs-title">
+        <h2 id="inputs-title" class="card-title">部屋と加湿器の条件</h2>
+        <div class="fields">
+          <div class="field">
+            <div class="field-head">
+              <label for="area" id="area-label">部屋の広さ（㎡）</label>
+              <div class="seg" id="area-toggle" role="group" aria-label="面積の単位">
+                <button type="button" id="area-unit-m2" aria-pressed="true">㎡</button>
+                <button type="button" id="area-unit-tatami" aria-pressed="false">畳</button>
+              </div>
+            </div>
+            <input type="number" id="area" value="20" inputmode="decimal" step="0.5" min="3" max="200" autocomplete="off">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <div class="field-head"><label for="height">天井の高さ (m)</label></div>
+              <input type="number" id="height" value="2.4" inputmode="decimal" step="0.1" min="1.8" max="4" autocomplete="off">
+            </div>
+            <div class="field">
+              <div class="field-head"><label for="temp" id="temp-label">室温（℃）</label></div>
+              <input type="number" id="temp" value="20" inputmode="decimal" step="0.5" min="5" max="40" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="rh">現在の湿度</label>
+              <output class="range-val" id="rh-out" for="rh">30%</output>
+            </div>
+            <input type="range" id="rh" min="10" max="90" step="1" value="30">
+            <div class="range-ends" aria-hidden="true"><span>10%</span><span>冬の乾燥時 20〜35%</span><span>90%</span></div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="target">目標湿度</label>
+              <output class="range-val" id="target-out" for="target">45%</output>
+            </div>
+            <input type="range" id="target" min="30" max="75" step="1" value="45">
+            <div class="range-ends" aria-hidden="true"><span>30%</span><span class="range-goal">快適 40〜50%</span><span>75%</span></div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="out-preset">加湿器の加湿量</label></div>
+            <select id="out-preset">
+              <option value="ultrasonic" selected>超音波式 — 250 mL/h</option>
+              <option value="evaporative">気化式 — 300 mL/h</option>
+              <option value="warm">加熱式 — 400 mL/h</option>
+              <option value="custom">カスタム — 下にmL/hを入力</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="out-custom">加湿量 (mL/h)</label></div>
+            <input type="number" id="out-custom" value="250" inputmode="numeric" step="10" min="50" max="1500" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="ach">換気（1時間あたりの空気の入れ替わり）</label></div>
+            <select id="ach">
+              <option value="0.3">少なめ — 0.3回/h</option>
+              <option value="0.5" selected>標準 — 0.5回/h</option>
+              <option value="1.0">多め — 1.0回/h</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="tank">タンク容量</label>
+              <output class="range-val" id="tank-out" for="tank">3.0 L</output>
+            </div>
+            <input type="range" id="tank" min="1" max="6" step="0.1" value="3">
+            <div class="range-ends" aria-hidden="true"><span>1.0 L</span><span class="range-goal">標準 3.0 L</span><span>6.0 L</span></div>
+          </div>
+        </div>
+        <p class="field-note">加湿量の目安：超音波式は約250 mL/h、気化式は約300 mL/h、加熱式は約400 mL/h。機種により異なるので本体の表示で確認してください。換気は1時間に部屋の空気が入れ替わる回数で、気密性の高い部屋で約0.3回、一般的な寝室で0.5回、よく換気する・すきま風の多い部屋で1.0回が目安です。</p>
+      </section>
+
+      <section class="card results" aria-labelledby="results-title">
+        <h2 id="results-title" class="card-title">あなたの加湿プラン</h2>
+
+        <div class="risk-panel">
+          <span class="stat-label" id="target-label">目標湿度・45%</span>
+          <span class="badge badge-lg" id="target-badge" data-level="low" aria-live="polite">40〜50%の適正範囲</span>
+          <p class="risk-desc" id="target-desc">45%は寝室の快適目安40〜50%の範囲です。まず目標まで加湿し、その後は維持運転で保ちましょう。</p>
+          <p class="field-note" id="target-warn-link" hidden><a href="humidity-calc.html">露点・窓の結露リスクを湿度計算ツールで確認する →</a></p>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">目標までの加湿</div>
+            <div class="stat-value" id="boost-value">0.12 L</div>
+            <div class="stat-sub" id="boost-sub">約30分（250 mL/h の場合）</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">維持（換気込み）</div>
+            <div class="stat-value" id="maint-value">0.062 L/時</div>
+            <div class="stat-sub" id="maint-sub">1時間あたり約15分運転</div>
+          </div>
+        </div>
+
+        <div class="cost-panel">
+          <span class="stat-label" id="tank-label">タンクのもち（3.0 L）</span>
+          <div class="stat-tank">
+            <div class="stat-value" id="tank-value">約48時間</div>
+            <span class="badge" id="overnight-badge" data-level="low" aria-live="polite">一晩8時間 OK ✅</span>
+          </div>
+          <p class="stat-sub" id="tank-sub">維持運転の水量なら 3.0 L のタンクで約48時間もちます。一晩8時間なら十分です。</p>
+        </div>
+
+        <div class="action-row">
+          <a class="btn btn-ghost btn-sm" id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer">この結果をXでシェア</a>
+        </div>
+        <p class="field-note" id="results-note">シェア用リンクには入力値だけが含まれ、個人情報は含まれません。</p>
+      </section>
+    </div>
+
+    <section class="card cross-link" aria-label="ほかのツール">
+      <h2 class="card-title">Sleep Micro Tools のほかのツール</h2>
+      <p class="tool-desc">湿りすぎが気になるときは、露点・カビ・結露リスクと除湿器の電気代を湿度計算ツールで確認できます。</p>
+      <p class="card-cta"><a href="humidity-calc.html">寝室の湿度・露点・除湿器の電気代 計算ツール →</a></p>
+      <p class="card-cta"><a href="sleep-cycle.html">睡眠周期・就寝時刻 計算ツール →</a></p>
+      <p class="card-cta"><a href="caffeine-cutoff.html">カフェイン半減期・就寝前カットオフ計算ツール →</a></p>
+      <p class="card-cta"><a href="sleep-type.html">1分睡眠・バーンアウトタイプ診断 →</a></p>
+      <p class="card-cta"><a href="./">ツール一覧へ →</a></p>
+      <p class="kit-quiet">紙で使いたい方は：<a href="https://sleepmicrotools.gumroad.com/l/sleep-reset-kit?utm_source=sleepmicrotools&amp;utm_medium=tool_footer&amp;utm_campaign=sleep_reset_kit_v1_1" target="_blank" rel="noopener noreferrer">印刷用・30日スリープ・リセット・キット（$14）→</a></p>
+    </section>
+
+    <section class="card tips" aria-labelledby="about-title">
+      <h2 id="about-title" class="card-title">加湿器の運転時間の求め方</h2>
+      <ul>
+        <li><span><strong>必要な水 ＝ 絶対湿度の差 × 部屋の容積：</strong>絶対湿度（g/㎥）は空気が実際に含む水蒸気の量です。20℃では湿度30%で約5.17 g/㎥、45%で約7.76 g/㎥。48㎥（20㎡ × 2.4m）の部屋なら約2.59 × 48 ＝ 124 mL で目標に届きます。</span></li>
+        <li><span><strong>まず加湿、あとは維持：</strong>目標に届かせるのは一度きりの作業（例では0.12L、250 mL/hで約30分）。その後は換気で湿った空気が乾いた空気に入れ替わるため、加湿器はその差を埋める分だけ運転します。</span></li>
+        <li><span><strong>換気量で維持の負担が決まる：</strong>換気回数は、気密性の高い部屋で約0.3回、一般的な寝室で0.5回、よく換気する・すきま風の多い部屋で1.0回が目安です。例の部屋では0.5回/hのとき約0.062 L/時、1時間あたり約15分の運転になります。</span></li>
+        <li><span><strong>代表的な加湿量：</strong>超音波式は約250 mL/h、気化式は約300 mL/h、加熱式は約400 mL/h。機種により大きく異なるので、本体の表示や説明書を確認し、必要ならmL/hを直接入力してください。</span></li>
+        <li><span><strong>40〜50%を目安に：</strong>室内は相対湿度40〜50%が快適の目安とされます。60%を超えると冷たい窓の結露やカビのリスクが高まるため、湿度計算ツールで露点も確認しましょう。</span></li>
+        <li><span><strong>目安として使う：</strong>断熱やすきま風、ドアの開閉、洗濯物や植物、人の数でも水分量は変わります。ご自身の部屋に合わせて調整してください。</span></li>
+      </ul>
+    </section>
+
+    <section class="card faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="card-title">よくある質問</h2>
+      <h3>寝室で加湿器は何時間つければいい？</h3>
+      <p>部屋の広さや乾燥の度合いによります。例として、20㎡・天井高2.4m・室温20℃の部屋で湿度30%から45%まで上げる場合、目標までの加水量は約0.12L、250mL/hの機種なら約30分です。その後は標準的な換気（0.5回/h）で1時間あたり約15分の運転で維持できます。上の欄でご自身の部屋の数値を入れて計算できます。</p>
+      <h3>一晩で加湿器の水はどれくらい使う？</h3>
+      <p>上の例では、45%まで加湿したあと8時間保つのに合計で約0.6Lの水を使います。維持運転だけの水量では、3Lのタンクで約48時間もちます。部屋が広い、天井が高い、室温が低い、換気が多いほど必要水量は増えます。</p>
+      <h3>寝室の湿度は何%が目安？</h3>
+      <p>一般に、寝室や住まいでは相対湿度40〜50%が快適の目安とされます。60%を超えると冷たい窓の結露やカビのリスクが急に高まるため、このツールでは目標湿度が60%を超えると警告バッジを表示します。露点や結露リスクは湿度計算ツールでも確認できます。</p>
+      <h3>加湿器の清潔はどう保つ？</h3>
+      <p>水は毎日入れ替えて新しい水を補給し、使わないときはタンクと本体を乾かします。週に一度ほど、タンクと加湿部分を中性洗剤や少量の酢で洗い、水あかやぬめりを取り除きましょう。お使いの機種の説明書の手入れ方法に従ってください。</p>
+    </section>
+
+    <section class="notes" aria-label="計算の条件">
+      <p>計算方法：絶対湿度 AH（g/㎥）＝ 216.7 ×（RH/100 × es）÷（273.15 ＋ T）。es(T) ＝ 6.112 × exp(17.62 × T ÷（243.12 ＋ T）) hPa は飽和水蒸気圧です。目標までの加水量 ＝（目標AH − 現在AH）× 部屋の広さ × 天井の高さ ÷ 1000、加湿時間 ＝ 加水量 ÷ 加湿量 × 60。維持の負荷 ＝（目標AH − 現在AH）× 換気回数 × 部屋の広さ × 天井の高さ ÷ 1000（L/時）、1時間あたりの運転時間 ＝ 維持L/時 ÷ 加湿量 × 60。タンクのもち ＝ タンク容量 ÷ 維持L/時 で、一晩8時間と比較してバッジを表示します。初期値は20㎡・天井2.4m・20℃・30%→45%・250 mL/h・換気0.5回/h・タンク3.0Lです。1畳は約1.62㎡として計算しています。</p>
+      <p>これは一般的な室内湿度の目安であり、医療アドバイスではありません。実際の必要水量は断熱やすきま風、ドアの開閉、その他の湿気の発生源、加湿器の実際の加湿量によって変わります。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-brand">Sleep Micro Tools</div>
+        <div>ブラウザだけで動く、無料の寝室・睡眠ツール。入力したデータは端末の外に出ません。</div>
+      </div>
+      <nav class="footer-links" aria-label="フッター">
+        <a href="./">ホーム</a>
+        <a href="humidity-calc.html">湿度・電気代計算機</a>
+        <a href="humidifier-runtime.html">加湿器の運転時間計算</a>
+        <a href="sleep-type.html">睡眠タイプ診断</a>
+        <a href="sleep-cycle.html">睡眠周期計算</a>
+        <a href="caffeine-cutoff.html">カフェイン計算</a>
+      </nav>
+    </div>
+  </footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e0e2a3c95c504fa6a8eeefd4627fb520"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

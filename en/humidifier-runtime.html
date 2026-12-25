@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Humidifier Run Time &amp; Water Calculator — How Long to Run It in a Bedroom | Sleep Micro Tools</title>
+  <meta name="description" content="Free humidifier calculator: enter your bedroom size, temperature and target humidity to see how long to run your humidifier, how much water it needs and whether one tank lasts an 8-hour night. Runs in your browser.">
+  <link rel="canonical" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/humidifier-runtime.html">
+  <link rel="alternate" hreflang="en" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/humidifier-runtime.html">
+  <link rel="alternate" hreflang="ja" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/humidifier-runtime.html">
+  <link rel="alternate" hreflang="x-default" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/humidifier-runtime.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%234f46e5'/%3E%3Cpath d='M32 8a16 16 0 0 0 24 24 24 24 0 1 1-24-24Z' fill='%23fff'/%3E%3Ccircle cx='47' cy='18' r='3' fill='%23fde68a'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sleep Micro Tools">
+  <meta property="og:title" content="Humidifier Run Time &amp; Water Calculator — How Long to Run It in a Bedroom">
+  <meta property="og:description" content="See how long your humidifier needs to reach your target bedroom humidity, how much water that takes, and whether one tank lasts an 8-hour night.">
+  <meta property="og:url" content="https://sleepmicrotools.github.io/sleep-micro-tools/en/humidifier-runtime.html">
+  <meta property="og:image" content="https://sleepmicrotools.github.io/sleep-micro-tools/assets/og.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0f1f" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/lang.js" defer></script>
+  <script src="../assets/humidifier-runtime.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "en",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How long should I run a humidifier in my bedroom?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It depends on the room and how dry the air is. As an example, a 20 m² bedroom with a 2.4 m ceiling at 20°C going from 30% to 45% relative humidity needs about 0.12 L of water to reach the target — roughly 30 minutes at 250 mL/h — and then about 15 minutes of running per hour to hold it there with standard ventilation (0.5 air changes per hour). Enter your own room above to get your numbers."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much water does a humidifier use overnight?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In the example above, boosting to 45% and then holding it for 8 hours uses roughly 0.6 L of water in total. At the maintenance rate alone, a 3 L tank lasts about 48 hours. Larger rooms, higher ceilings, cooler air or more ventilation all increase the water needed."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What humidity should I aim for in a bedroom?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Many home comfort guides suggest 40–50% relative humidity for bedrooms and living spaces. Above about 60%, condensation on cold windows and mold risk rise quickly, so this calculator shows a warning badge when your target goes over 60%. You can check your dew point and window condensation risk with our humidity calculator."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I keep a humidifier clean?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Empty and refill the tank with fresh water every day, and let the tank and base dry when not in use. Rinse the tank and clean the humidifying part with mild soap or a little vinegar about once a week to remove mineral scale and any slimy film, and follow the care instructions in your model's manual."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../" aria-label="Sleep Micro Tools — home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor" opacity=".14"/><path d="M16 4a8 8 0 0 0 12 12 12 12 0 1 1-12-12Z" fill="currentColor"/><circle cx="23" cy="9" r="1.6" fill="currentColor"/></svg>
+        <span class="brand-name">Sleep Micro Tools</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="humidity-calc.html">Humidity</a>
+        <a href="humidifier-runtime.html" aria-current="page">Humidifier</a>
+        <a href="sleep-type.html">Sleep Quiz</a>
+        <a href="sleep-cycle.html">Sleep Cycle</a>
+        <a href="caffeine-cutoff.html">Caffeine</a>
+        <span class="lang-switch" role="group" aria-label="Language">
+          <a href="humidifier-runtime.html" lang="en" aria-current="true">EN</a>
+          <a href="../ja/humidifier-runtime.html" lang="ja" data-set-lang="ja">日本語</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Free tool · No sign-up</p>
+      <h1>Humidifier Run Time &amp; Water Calculator</h1>
+      <p class="lead">Dry bedroom air? Enter your room size, temperature and target humidity to see how long your humidifier needs to reach the target, how much water it uses to hold it there — and whether one tank lasts the night.</p>
+    </section>
+
+    <div class="tool-layout">
+      <section class="card" aria-labelledby="inputs-title">
+        <h2 id="inputs-title" class="card-title">Your room &amp; humidifier</h2>
+        <div class="fields">
+          <div class="field">
+            <div class="field-head">
+              <label for="area" id="area-label">Room area (m²)</label>
+              <div class="seg" id="area-toggle" role="group" aria-label="Area unit">
+                <button type="button" id="area-unit-m2" aria-pressed="true">m²</button>
+                <button type="button" id="area-unit-ft2" aria-pressed="false">sq ft</button>
+              </div>
+            </div>
+            <input type="number" id="area" value="20" inputmode="decimal" step="0.5" min="3" max="200" autocomplete="off">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <div class="field-head"><label for="height">Ceiling height (m)</label></div>
+              <input type="number" id="height" value="2.4" inputmode="decimal" step="0.1" min="1.8" max="4" autocomplete="off">
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="temp" id="temp-label">Room temperature (°C)</label>
+                <div class="seg" id="temp-toggle" role="group" aria-label="Temperature unit">
+                  <button type="button" id="temp-unit-c" aria-pressed="true">°C</button>
+                  <button type="button" id="temp-unit-f" aria-pressed="false">°F</button>
+                </div>
+              </div>
+              <input type="number" id="temp" value="20" inputmode="decimal" step="0.5" min="5" max="40" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="rh">Current humidity</label>
+              <output class="range-val" id="rh-out" for="rh">30%</output>
+            </div>
+            <input type="range" id="rh" min="10" max="90" step="1" value="30">
+            <div class="range-ends" aria-hidden="true"><span>10%</span><span>Dry winter air: 20–35%</span><span>90%</span></div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="target">Target humidity</label>
+              <output class="range-val" id="target-out" for="target">45%</output>
+            </div>
+            <input type="range" id="target" min="30" max="75" step="1" value="45">
+            <div class="range-ends" aria-hidden="true"><span>30%</span><span class="range-goal">Comfort 40–50%</span><span>75%</span></div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="out-preset">Humidifier output</label></div>
+            <select id="out-preset">
+              <option value="ultrasonic" selected>Ultrasonic — 250 mL/h</option>
+              <option value="evaporative">Evaporative — 300 mL/h</option>
+              <option value="warm">Warm mist — 400 mL/h</option>
+              <option value="custom">Custom — enter mL/h below</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="out-custom">Output (mL/h)</label></div>
+            <input type="number" id="out-custom" value="250" inputmode="numeric" step="10" min="50" max="1500" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="ach">Ventilation (air changes per hour)</label></div>
+            <select id="ach">
+              <option value="0.3">Tight — 0.3 air changes/h</option>
+              <option value="0.5" selected>Standard — 0.5 air changes/h</option>
+              <option value="1.0">Frequent — 1.0 air changes/h</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="tank">Water tank size</label>
+              <output class="range-val" id="tank-out" for="tank">3.0 L</output>
+            </div>
+            <input type="range" id="tank" min="1" max="6" step="0.1" value="3">
+            <div class="range-ends" aria-hidden="true"><span>1.0 L</span><span class="range-goal">Typical 3.0 L</span><span>6.0 L</span></div>
+          </div>
+        </div>
+        <p class="field-note">Typical output: ultrasonic around 250 mL/h, evaporative around 300 mL/h, warm mist around 400 mL/h — check the label on your unit. Ventilation is how many times the room's air is replaced per hour: about 0.3 for a tight, well-sealed room, 0.5 for a standard bedroom and 1.0 for a frequently aired or draughty room.</p>
+      </section>
+
+      <section class="card results" aria-labelledby="results-title">
+        <h2 id="results-title" class="card-title">Your humidifier plan</h2>
+
+        <div class="risk-panel">
+          <span class="stat-label" id="target-label">Target humidity · 45%</span>
+          <span class="badge badge-lg" id="target-badge" data-level="low" aria-live="polite">In the 40–50% range</span>
+          <p class="risk-desc" id="target-desc">45% sits in the usual comfortable 40–50% range for a bedroom. Boost to reach it, then let maintenance hold it there.</p>
+          <p class="field-note" id="target-warn-link" hidden><a href="humidity-calc.html">Check your dew point &amp; window condensation risk →</a></p>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">Boost to target</div>
+            <div class="stat-value" id="boost-value">0.12 L</div>
+            <div class="stat-sub" id="boost-sub">about 30 min at 250 mL/h</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Maintenance</div>
+            <div class="stat-value" id="maint-value">0.062 L/h</div>
+            <div class="stat-sub" id="maint-sub">run about 15 min per hour</div>
+          </div>
+        </div>
+
+        <div class="cost-panel">
+          <span class="stat-label" id="tank-label">Tank runtime (3.0 L)</span>
+          <div class="stat-tank">
+            <div class="stat-value" id="tank-value">≈ 48 h</div>
+            <span class="badge" id="overnight-badge" data-level="low" aria-live="polite">8-Hour Overnight OK ✅</span>
+          </div>
+          <p class="stat-sub" id="tank-sub">A 3.0 L tank lasts about 48 h at the maintenance rate — plenty for an 8-hour night.</p>
+        </div>
+
+        <div class="action-row">
+          <a class="btn btn-ghost btn-sm" id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer">Share this result on X</a>
+        </div>
+        <p class="field-note" id="results-note">The share link carries your inputs only — no personal data.</p>
+      </section>
+    </div>
+
+    <section class="card cross-link" aria-label="More tools">
+      <h2 class="card-title">Also in Sleep Micro Tools</h2>
+      <p class="tool-desc">Too humid, or worried about condensation? Check dew point, mold risk and dehumidifier running cost with the humidity calculator.</p>
+      <p class="card-cta"><a href="humidity-calc.html">Bedroom Humidity, Dew Point &amp; Dehumidifier Cost Calculator →</a></p>
+      <p class="card-cta"><a href="sleep-cycle.html">Sleep Cycle &amp; Bedtime Calculator →</a></p>
+      <p class="card-cta"><a href="caffeine-cutoff.html">Caffeine Half-Life &amp; Bedtime Cutoff Calculator →</a></p>
+      <p class="card-cta"><a href="sleep-type.html">1-Minute Sleep &amp; Burnout Type Quiz →</a></p>
+      <p class="card-cta"><a href="../">All Sleep Micro Tools →</a></p>
+      <p class="kit-quiet">Prefer it on paper? <a href="https://sleepmicrotools.gumroad.com/l/sleep-reset-kit?utm_source=sleepmicrotools&amp;utm_medium=tool_footer&amp;utm_campaign=sleep_reset_kit_v1_1" target="_blank" rel="noopener noreferrer">Printable 30-Day Sleep Reset Kit ($14) →</a></p>
+    </section>
+
+    <section class="card tips" aria-labelledby="about-title">
+      <h2 id="about-title" class="card-title">How humidifier run time is worked out</h2>
+      <ul>
+        <li><span><strong>Water needed = absolute humidity gap × room volume:</strong> absolute humidity (g/m³) is how much water vapour the air actually holds. At 20°C, 30% RH holds about 5.17 g/m³ and 45% RH about 7.76 g/m³ — so a 48 m³ room (20 m² × 2.4 m) needs about 2.59 × 48 = 124 mL to get there.</span></li>
+        <li><span><strong>Boost first, then maintain:</strong> reaching the target is a one-off job (0.12 L in the example, about 30 minutes at 250 mL/h). After that, ventilation keeps replacing moist air with drier air, so the humidifier only has to top the gap up.</span></li>
+        <li><span><strong>Ventilation sets the maintenance load:</strong> air changes per hour (ACH) is roughly 0.3 for a tight, well-sealed room, 0.5 for a typical bedroom and 1.0 for a frequently aired or draughty room. With 0.5 ACH the example room needs about 0.062 L/h, or about 15 minutes of running per hour.</span></li>
+        <li><span><strong>Common output presets:</strong> ultrasonic around 250 mL/h, evaporative around 300 mL/h and warm mist around 400 mL/h. These vary widely — check the label or manual for your model and type a custom mL/h if needed.</span></li>
+        <li><span><strong>The 40–50% habit:</strong> most guidance points to 40–50% RH indoors. Going over 60% raises condensation on cold windows and mold risk — the humidity calculator shows the dew point for your room.</span></li>
+        <li><span><strong>Treat it as a guide:</strong> insulation, draughts, open doors, laundry, plants and people all add or move moisture, so fine-tune with your own room.</span></li>
+      </ul>
+    </section>
+
+    <section class="card faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="card-title">Frequently asked questions</h2>
+      <h3>How long should I run a humidifier in my bedroom?</h3>
+      <p>It depends on the room and how dry the air is. As an example, a 20 m² bedroom with a 2.4 m ceiling at 20°C going from 30% to 45% relative humidity needs about 0.12 L of water to reach the target — roughly 30 minutes at 250 mL/h — and then about 15 minutes of running per hour to hold it there with standard ventilation (0.5 air changes per hour). Enter your own room above to get your numbers.</p>
+      <h3>How much water does a humidifier use overnight?</h3>
+      <p>In the example above, boosting to 45% and then holding it for 8 hours uses roughly 0.6 L of water in total. At the maintenance rate alone, a 3 L tank lasts about 48 hours. Larger rooms, higher ceilings, cooler air or more ventilation all increase the water needed.</p>
+      <h3>What humidity should I aim for in a bedroom?</h3>
+      <p>Many home comfort guides suggest 40–50% relative humidity for bedrooms and living spaces. Above about 60%, condensation on cold windows and mold risk rise quickly, so this calculator shows a warning badge when your target goes over 60%. You can check your dew point and window condensation risk with our humidity calculator.</p>
+      <h3>How do I keep a humidifier clean?</h3>
+      <p>Empty and refill the tank with fresh water every day, and let the tank and base dry when not in use. Rinse the tank and clean the humidifying part with mild soap or a little vinegar about once a week to remove mineral scale and any slimy film, and follow the care instructions in your model's manual.</p>
+    </section>
+
+    <section class="notes" aria-label="Notes and assumptions">
+      <p>How it works: absolute humidity AH (g/m³) = 216.7 × (RH/100 × es) / (273.15 + T), where es(T) = 6.112 × exp(17.62 × T / (243.12 + T)) hPa is the saturation vapour pressure. Boost water = (AH target − AH now) × area × ceiling height ÷ 1000, and boost minutes = litres ÷ output × 60. Maintenance load = (AH target − AH now) × ACH × area × ceiling height ÷ 1000 litres per hour, and minutes of running per hour = maintenance L/h ÷ output × 60. Tank runtime = tank litres ÷ maintenance L/h, and the overnight badge compares it with 8 hours. Defaults: 20 m², 2.4 m ceiling, 20°C, 30% → 45% RH, 250 mL/h, 0.5 ACH, 3.0 L tank. 1 ft² = 0.0929 m².</p>
+      <p>This is general indoor-humidity guidance and not medical advice. Real water use varies with insulation, draughts, open doors, other moisture sources and your appliance's actual output.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-brand">Sleep Micro Tools</div>
+        <div>Free, private, in-browser tools for better nights. Nothing you type leaves your device.</div>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../">Home</a>
+        <a href="humidity-calc.html">Humidity calculator</a>
+        <a href="humidifier-runtime.html">Humidifier runtime calculator</a>
+        <a href="sleep-type.html">Sleep type quiz</a>
+        <a href="sleep-cycle.html">Sleep cycle calculator</a>
+        <a href="caffeine-cutoff.html">Caffeine cutoff calculator</a>
+      </nav>
+    </div>
+  </footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e0e2a3c95c504fa6a8eeefd4627fb520"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
