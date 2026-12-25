@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # JavaScript syntax: node --check on every assets/*.js (preinstalled Node.js, no npm install)
       - name: JavaScript syntax (node --check)
@@ -53,7 +53,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # Best effort: a transient IndexNow error must never turn CI red.
       - name: Ping IndexNow with sitemap.xml URLs
