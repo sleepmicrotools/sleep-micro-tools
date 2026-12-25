@@ -1,6 +1,6 @@
 # Sleep Micro Tools
 
-Four small, free, 100% client-side micro-tools for better nights — static HTML, CSS and vanilla JS served from GitHub Pages. No backend, no accounts, no tracking. The only third-party request is a single cookieless Cloudflare Web Analytics beacon (no cookies, no personal data).
+Four small, free, 100% client-side micro-tools for better nights — static HTML, CSS and vanilla JS served from GitHub Pages. No backend, no accounts, no tracking. The only third-party request the site itself makes is a single cookieless Cloudflare Web Analytics beacon (no cookies, no personal data).
 
 Live: <https://sleepmicrotools.github.io/sleep-micro-tools/>
 
@@ -14,6 +14,18 @@ Live: <https://sleepmicrotools.github.io/sleep-micro-tools/>
 | Caffeine half-life & bedtime cutoff calculator | `en/caffeine-cutoff.html` | `ja/caffeine-cutoff.html` |
 
 Landing pages: `index.html` (English; first-time Japanese-language visitors are sent to `ja/` automatically) and `ja/index.html`. A privacy policy for the Sleep Cycle New Tab Chrome extension lives at `privacy/`.
+
+### Paid kit link (optional)
+
+One optional outbound link points to the paid **Sleep Reset Kit ($14)** on Gumroad (`https://sleepmicrotools.gumroad.com/l/sleep-reset-kit`, tagged `utm_source=sleepmicrotools&utm_campaign=sleep_reset_kit_v1_1`):
+
+| Where | `utm_medium` |
+| --- | --- |
+| Quiz result card (inside `#view-result`, EN + JA `sleep-type.html`) | `quiz_result` |
+| Landing-page strip below the 2×2 free tool grid (EN + JA hub) | `hub_card` |
+| One quiet text link at the end of the cross-link card (`sleep-cycle.html`, `caffeine-cutoff.html`, EN + JA) | `tool_footer` |
+
+The humidity calculator and `privacy/` carry no promo link. `verify.py` allow-lists only this exact product URL + these three UTMs; every other external anchor remains forbidden.
 
 ## How it works
 
