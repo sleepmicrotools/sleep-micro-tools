@@ -2,7 +2,7 @@
 
 Two small, free, 100% client-side micro-tools for better nights — static HTML, CSS and vanilla JS served from GitHub Pages. No backend, no accounts, no third-party scripts, no tracking.
 
-Live: <https://dntrlsek4321.github.io/sleep-micro-tools/>
+Live: <https://sleepmicrotools.github.io/sleep-micro-tools/>
 
 ## Tools
 

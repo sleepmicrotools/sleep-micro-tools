@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dntrlsek4321.github.io/sleep-micro-tools/sitemap.xml
+Sitemap: https://sleepmicrotools.github.io/sleep-micro-tools/sitemap.xml
