@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1分睡眠・バーンアウトタイプ診断 | Sleep Micro Tools</title>
+  <meta name="description" content="8つの質問に答えるだけ。あなたの睡眠タイプを4タイプ（フクロウ戦略家・せっかちスプリンター・ぐっすりハイバネーター・たそがれドリフター）から診断し、タイプ別の小さな習慣ヒントを3つお届けします。無料・約1分・登録不要。">
+  <link rel="canonical" href="https://dntrlsek4321.github.io/sleep-micro-tools/ja/sleep-type.html">
+  <link rel="alternate" hreflang="en" href="https://dntrlsek4321.github.io/sleep-micro-tools/en/sleep-type.html">
+  <link rel="alternate" hreflang="ja" href="https://dntrlsek4321.github.io/sleep-micro-tools/ja/sleep-type.html">
+  <link rel="alternate" hreflang="x-default" href="https://dntrlsek4321.github.io/sleep-micro-tools/en/sleep-type.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%234f46e5'/%3E%3Cpath d='M32 8a16 16 0 0 0 24 24 24 24 0 1 1-24-24Z' fill='%23fff'/%3E%3Ccircle cx='47' cy='18' r='3' fill='%23fde68a'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sleep Micro Tools">
+  <meta property="og:title" content="1分睡眠・バーンアウトタイプ診断 — あなたはどの睡眠タイプ？">
+  <meta property="og:description" content="フクロウ戦略家？せっかちスプリンター？ぐっすりハイバネーター？たそがれドリフター？8つの質問で1分、4タイプの睡眠タイプを診断。タイプ別の習慣ヒント付き。">
+  <meta property="og:url" content="https://dntrlsek4321.github.io/sleep-micro-tools/ja/sleep-type.html">
+  <meta property="og:image" content="https://dntrlsek4321.github.io/sleep-micro-tools/assets/og.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0f1f" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/lang.js" defer></script>
+  <script src="../assets/sleep-type.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Sleep Micro Tools ホーム">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor" opacity=".14"/><path d="M16 4a8 8 0 0 0 12 12 12 12 0 1 1-12-12Z" fill="currentColor"/><circle cx="23" cy="9" r="1.6" fill="currentColor"/></svg>
+        <span class="brand-name">Sleep Micro Tools</span>
+      </a>
+      <nav class="nav" aria-label="メイン">
+        <a href="humidity-calc.html">湿度計算</a>
+        <a href="sleep-type.html" aria-current="page">睡眠タイプ診断</a>
+        <span class="lang-switch" role="group" aria-label="言語">
+          <a href="../en/sleep-type.html" lang="en" data-set-lang="en" data-alt-lang>EN</a>
+          <a href="sleep-type.html" lang="ja" aria-current="true">日本語</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="quiz-shell">
+      <section id="view-intro" class="card quiz-card" aria-labelledby="quiz-title">
+        <p class="eyebrow">診断・約1分</p>
+        <h1 id="quiz-title">1分睡眠・バーンアウトタイプ診断</h1>
+        <p class="lead">夜の過ごし方と日中のエネルギーについての8つの質問。4つの睡眠タイプのなかから、あなたのタイプと、今日からできる小さな習慣ヒント3つがわかります。</p>
+        <ul class="chips" aria-label="診断の詳細">
+          <li class="chip">全8問</li>
+          <li class="chip">約1分</li>
+          <li class="chip">無料</li>
+          <li class="chip">登録不要</li>
+        </ul>
+        <button type="button" class="btn btn-primary btn-lg" id="btn-start">診断をはじめる →</button>
+
+        <details class="type-preview">
+          <summary>4つの睡眠タイプとは？</summary>
+          <ul class="type-list">
+            <li><strong>🦉 フクロウ戦略家</strong> — 夜の静けさで頭が冴える晩成型。計画好きで、朝の目覚まし時計は天敵。</li>
+            <li><strong>⚡ せっかちスプリンター</strong> — いつも全力運転。体はぐったりなのに、頭のスイッチが切れない。</li>
+            <li><strong>🐻 ぐっすりハイバネーター</strong> — 人より長く眠る必要がある熟睡タイプ。朝は弱いけれど、深い眠りが強み。</li>
+            <li><strong>🌙 たそがれドリフター</strong> — 寝る時間がその日次第でゆらぐタイプ。体内時計が今何時かを見失いがち。</li>
+          </ul>
+        </details>
+
+        <p class="disclaimer">この診断は娯楽目的のもので、医学的・心理学的な診断ではありません。睡眠やバーンアウトでつらい状態が続くときは、医療の専門家に相談してください。</p>
+      </section>
+
+      <section id="view-play" class="card quiz-card" aria-labelledby="question-text" hidden>
+        <div class="progress-head">
+          <span id="progress-label">質問 1 / 8</span>
+          <span id="progress-pct">13%</span>
+        </div>
+        <div class="progress" aria-hidden="true"><i id="progress-bar" style="width: 13%"></i></div>
+        <h2 class="question" id="question-text" tabindex="-1">明日は目覚ましなし。自然に眠りに落ちるのはいつ？</h2>
+        <div class="options" id="options" role="group" aria-labelledby="question-text"></div>
+        <div class="quiz-nav">
+          <button type="button" class="btn btn-ghost" id="btn-back" hidden>← 戻る</button>
+        </div>
+      </section>
+
+      <section id="view-result" class="card quiz-card result-card" data-type="owl" aria-labelledby="result-name" hidden>
+        <div class="share-banner" id="share-banner" hidden>
+          <span id="share-banner-text">友だちがシェアした結果です。あなたも診断して、自分のタイプを見つけてみましょう。</span>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-take-from-shared">診断をはじめる →</button>
+        </div>
+
+        <p class="eyebrow" id="result-eyebrow">あなたの睡眠タイプ</p>
+        <div class="result-top">
+          <span class="result-emoji" id="result-emoji" aria-hidden="true">🦉</span>
+          <div>
+            <h2 class="result-name" id="result-name">フクロウ戦略家</h2>
+            <p class="result-tag" id="result-tag">夜が本番の晩成型</p>
+          </div>
+        </div>
+        <p class="result-desc" id="result-desc"></p>
+
+        <div class="match" id="match" hidden>
+          <h3 id="match-title">回答の傾向</h3>
+          <div class="match-bars" id="match-bars"></div>
+        </div>
+
+        <div class="habits">
+          <h3 id="habits-title">あなたのタイプに合わせた小さな習慣ヒント3つ</h3>
+          <ul id="result-tips"></ul>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-primary" id="btn-copy">結果をコピーしてリンクをシェア</button>
+          <a class="btn btn-ghost" id="btn-share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer">Xでシェア</a>
+          <button type="button" class="btn btn-ghost" id="btn-retake">↻ もう一度診断する</button>
+        </div>
+        <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
+        <textarea class="copy-fallback" id="copy-fallback" readonly hidden rows="3" aria-label="コピー用のテキスト"></textarea>
+
+        <p class="disclaimer">この診断は娯楽目的のもので、医学的・心理学的な診断ではありません。</p>
+      </section>
+
+      <section class="card cross-link" aria-label="ほかのツール">
+        <h2 class="card-title">Sleep Micro Tools のほかのツール</h2>
+        <p class="tool-desc">寝室の空気が湿りすぎていないか、除湿器の電気代がいくらかかるかをチェック。</p>
+        <p class="card-cta"><a href="humidity-calc.html">寝室の湿度・露点・除湿器の電気代 計算ツール →</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-brand">Sleep Micro Tools</div>
+        <div>ブラウザだけで動く、無料の寝室・睡眠ツール。入力したデータは端末の外に出ません。</div>
+      </div>
+      <nav class="footer-links" aria-label="フッター">
+        <a href="./">ホーム</a>
+        <a href="humidity-calc.html">湿度・電気代計算機</a>
+        <a href="sleep-type.html">睡眠タイプ診断</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

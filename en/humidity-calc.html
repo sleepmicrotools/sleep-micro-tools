@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bedroom Humidity, Dew Point &amp; Dehumidifier Cost Calculator | Sleep Micro Tools</title>
+  <meta name="description" content="Free instant calculator: enter room temperature and humidity to see your dew point, mold &amp; condensation risk, the ideal 40–50% humidity zone, and what your dehumidifier costs per month and year.">
+  <link rel="canonical" href="https://dntrlsek4321.github.io/sleep-micro-tools/en/humidity-calc.html">
+  <link rel="alternate" hreflang="en" href="https://dntrlsek4321.github.io/sleep-micro-tools/en/humidity-calc.html">
+  <link rel="alternate" hreflang="ja" href="https://dntrlsek4321.github.io/sleep-micro-tools/ja/humidity-calc.html">
+  <link rel="alternate" hreflang="x-default" href="https://dntrlsek4321.github.io/sleep-micro-tools/en/humidity-calc.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%234f46e5'/%3E%3Cpath d='M32 8a16 16 0 0 0 24 24 24 24 0 1 1-24-24Z' fill='%23fff'/%3E%3Ccircle cx='47' cy='18' r='3' fill='%23fde68a'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sleep Micro Tools">
+  <meta property="og:title" content="Bedroom Humidity, Dew Point &amp; Dehumidifier Cost Calculator">
+  <meta property="og:description" content="Check your dew point and mold &amp; condensation risk, see the ideal 40–50% humidity zone, and estimate your dehumidifier's monthly and yearly electricity cost.">
+  <meta property="og:url" content="https://dntrlsek4321.github.io/sleep-micro-tools/en/humidity-calc.html">
+  <meta property="og:image" content="https://dntrlsek4321.github.io/sleep-micro-tools/assets/og.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0f1f" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/lang.js" defer></script>
+  <script src="../assets/humidity-calc.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../" aria-label="Sleep Micro Tools — home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor" opacity=".14"/><path d="M16 4a8 8 0 0 0 12 12 12 12 0 1 1-12-12Z" fill="currentColor"/><circle cx="23" cy="9" r="1.6" fill="currentColor"/></svg>
+        <span class="brand-name">Sleep Micro Tools</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="humidity-calc.html" aria-current="page">Humidity</a>
+        <a href="sleep-type.html">Sleep Quiz</a>
+        <span class="lang-switch" role="group" aria-label="Language">
+          <a href="humidity-calc.html" lang="en" aria-current="true">EN</a>
+          <a href="../ja/humidity-calc.html" lang="ja" data-set-lang="ja">日本語</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Free tool · No sign-up</p>
+      <h1>Bedroom Humidity, Dew Point &amp; Dehumidifier Cost Calculator</h1>
+      <p class="lead">Enter your room conditions to see your dew point, mold &amp; condensation risk, and what your dehumidifier costs to run — updated live as you type.</p>
+    </section>
+
+    <div class="tool-layout">
+      <section class="card" aria-labelledby="inputs-title">
+        <h2 id="inputs-title" class="card-title">Your room &amp; dehumidifier</h2>
+        <div class="fields">
+          <div class="field">
+            <div class="field-head">
+              <label for="in-temp" id="in-temp-label">Indoor temperature (°C)</label>
+              <div class="seg" id="unit-toggle" role="group" aria-label="Temperature unit">
+                <button type="button" id="unit-c" aria-pressed="true">°C</button>
+                <button type="button" id="unit-f" aria-pressed="false">°F</button>
+              </div>
+            </div>
+            <input type="number" id="in-temp" value="20" inputmode="decimal" step="0.5" min="5" max="40" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="in-rh">Indoor relative humidity</label>
+              <output class="range-val" id="in-rh-out" for="in-rh">55%</output>
+            </div>
+            <input type="range" id="in-rh" min="20" max="95" step="1" value="55">
+            <div class="range-ends" aria-hidden="true"><span>20%</span><span class="range-goal">Target 40–50%</span><span>95%</span></div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="out-temp" id="out-temp-label">Outdoor temperature (°C)</label>
+            </div>
+            <input type="number" id="out-temp" value="5" inputmode="decimal" step="0.5" min="-20" max="45" autocomplete="off">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <div class="field-head"><label for="in-watt">Dehumidifier power (W)</label></div>
+              <input type="number" id="in-watt" value="300" inputmode="numeric" step="10" min="0" max="3000" autocomplete="off">
+            </div>
+            <div class="field">
+              <div class="field-head"><label for="in-rate">Electricity rate ($/kWh)</label></div>
+              <input type="number" id="in-rate" value="0.17" inputmode="decimal" step="0.01" min="0" max="5" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="in-hours">Hours used per day</label>
+              <output class="range-val" id="in-hours-out" for="in-hours">8 h</output>
+            </div>
+            <input type="range" id="in-hours" min="0" max="24" step="0.5" value="8">
+          </div>
+        </div>
+        <p class="field-note">Typical dehumidifiers draw 250–400 W (compressor) or 500–700 W (desiccant). Check the label on your unit for its exact wattage.</p>
+      </section>
+
+      <section class="card results" aria-labelledby="results-title">
+        <h2 id="results-title" class="card-title">Live results</h2>
+
+        <div class="risk-panel">
+          <span class="stat-label">Overall mold &amp; condensation risk</span>
+          <span class="badge badge-lg" id="risk-badge" data-level="moderate" aria-live="polite">Moderate</span>
+          <p class="risk-desc" id="risk-desc">Humidity is creeping into mold-friendly territory. Aim for 40–50% RH.</p>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">Dew point</div>
+            <div class="stat-value" id="dew-value">10.7°C</div>
+            <div class="stat-sub" id="dew-comfort">Comfortable</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Target humidity</div>
+            <div class="stat-value" id="target-value">40–50%</div>
+            <div class="stat-sub" id="humidity-verdict">+5 pts above the 40–50% zone.</div>
+          </div>
+        </div>
+
+        <div class="gauge" aria-hidden="true">
+          <div class="gauge-track">
+            <div class="gauge-zone"></div>
+            <div class="gauge-pin" id="gauge-pin" data-label="55%" style="left: 46.667%"></div>
+          </div>
+          <div class="gauge-scale"><span>20%</span><span>40–50%</span><span>95%</span></div>
+        </div>
+
+        <div class="sub-results">
+          <div class="sub-result">
+            <div class="field-head">
+              <span class="stat-label">Mold &amp; dampness risk</span>
+              <span class="badge" id="mold-badge" data-level="moderate">Moderate</span>
+            </div>
+            <p class="sub-note" id="mold-note">RH is 55–64% — keep an eye on corners and window frames.</p>
+          </div>
+          <div class="sub-result">
+            <div class="field-head">
+              <span class="stat-label">Window condensation risk</span>
+              <span class="badge" id="cond-badge" data-level="low">Low</span>
+            </div>
+            <p class="sub-note" id="cond-note">Estimated glass temp 13.3°C stays 2.6°C above the dew point (10.7°C) — unlikely to fog.</p>
+          </div>
+        </div>
+
+        <div class="cost-panel">
+          <span class="stat-label">Dehumidifier electricity cost</span>
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-label">Per month (30 days)</div>
+              <div class="stat-value" id="cost-month">$12.24</div>
+              <div class="stat-sub" id="kwh-month">72 kWh/month</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Per year (365 days)</div>
+              <div class="stat-value" id="cost-year">$148.92</div>
+              <div class="stat-sub" id="kwh-day">2.4 kWh/day</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card tips" aria-labelledby="tips-title">
+      <h2 id="tips-title" class="card-title">Practical ventilation &amp; humidity tips</h2>
+      <ul>
+        <li>Keep indoor humidity in the <strong>40–50%</strong> zone — the comfort sweet spot and the least friendly range for mold.</li>
+        <li><strong>Ventilate briefly but widely:</strong> open windows on two opposite sides for 5–10 minutes, and air the room after showers and cooking.</li>
+        <li>In cold weather, a quick blast of dry outdoor air lowers indoor humidity fast — cold air holds very little moisture once it warms up.</li>
+        <li>Wipe condensation off window glass each morning, and keep furniture and curtains a few centimetres away from walls and windows so air can circulate.</li>
+        <li>Dry laundry outside or with an extractor fan — drying clothes indoors adds litres of water vapour to the air.</li>
+        <li>Run your dehumidifier during the most humid hours, close the windows while it runs, and aim for about 45–50%.</li>
+        <li>If the air feels very dry (below 30%), skip the dehumidifier and don't over-ventilate.</li>
+      </ul>
+    </section>
+
+    <section class="notes" aria-label="Notes and assumptions">
+      <p>How it works: dew point uses the Magnus formula (Alduchov &amp; Eskridge, 1996). Risk levels combine indoor relative humidity (mold: low below 55%, moderate 55–64%, high 65% or more) with an estimated inner window-glass temperature of outdoor + 0.55 × (indoor − outdoor) for a typical double-glazed window (condensation: high when the glass is at or below the dew point, moderate within 2.5°C / 4.5°F above it).</p>
+      <p>Costs assume the dehumidifier runs at a constant wattage for the hours you enter, 30 days per month and 365 days per year. Actual use, window performance, air-tightness and electricity tariffs vary. This is general comfort guidance, not medical advice.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-brand">Sleep Micro Tools</div>
+        <div>Free, private, in-browser tools for better nights. Nothing you type leaves your device.</div>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../">Home</a>
+        <a href="humidity-calc.html">Humidity calculator</a>
+        <a href="sleep-type.html">Sleep type quiz</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
