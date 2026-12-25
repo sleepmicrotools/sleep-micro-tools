@@ -1,6 +1,6 @@
 # Sleep Micro Tools
 
-Two small, free, 100% client-side micro-tools for better nights — static HTML, CSS and vanilla JS served from GitHub Pages. No backend, no accounts, no third-party scripts, no tracking.
+Two small, free, 100% client-side micro-tools for better nights — static HTML, CSS and vanilla JS served from GitHub Pages. No backend, no accounts, no tracking. The only third-party request is a single cookieless Cloudflare Web Analytics beacon (no cookies, no personal data).
 
 Live: <https://sleepmicrotools.github.io/sleep-micro-tools/>
 
