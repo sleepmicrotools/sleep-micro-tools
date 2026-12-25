@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>睡眠周期・就寝時刻 計算ツール — 何時に寝ればいい？ | Sleep Micro Tools</title>
+  <meta name="description" content="起床時刻から、睡眠周期（約90分）に合わせた理想の就寝時刻を計算。入眠までの15分バッファも考慮。登録不要・ブラウザだけで動く無料ツール。">
+  <link rel="canonical" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/sleep-cycle.html">
+  <link rel="alternate" hreflang="en" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/sleep-cycle.html">
+  <link rel="alternate" hreflang="ja" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/sleep-cycle.html">
+  <link rel="alternate" hreflang="x-default" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/sleep-cycle.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%234f46e5'/%3E%3Cpath d='M32 8a16 16 0 0 0 24 24 24 24 0 1 1-24-24Z' fill='%23fff'/%3E%3Ccircle cx='47' cy='18' r='3' fill='%23fde68a'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sleep Micro Tools">
+  <meta property="og:title" content="睡眠周期・就寝時刻 計算ツール — 何時に寝ればいい？">
+  <meta property="og:description" content="起床時刻から、睡眠周期（約90分）に合わせた理想の就寝時刻を計算。入眠までの15分バッファも考慮。登録不要・ブラウザだけで動く無料ツール。">
+  <meta property="og:url" content="https://sleepmicrotools.github.io/sleep-micro-tools/ja/sleep-cycle.html">
+  <meta property="og:image" content="https://sleepmicrotools.github.io/sleep-micro-tools/assets/og.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0f1f" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/lang.js" defer></script>
+  <script src="../assets/sleep-cycle.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "ja",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "7時に起きるには何時に寝ればいい？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "7:00に起きるなら、入眠までの15分と90分周期から逆算して、6周期で21:45、5周期で23:15、4周期で00:45、3周期で02:15が目安です。自然に眠くなりそうな時刻に近いものを選びましょう。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "90分の周期は誰にでも当てはまる？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "いいえ。90分はあくまで平均で、成人の睡眠周期はおおよそ80〜110分、明け方に向けて短くなります。正確な時刻表ではなく目安として使い、自分のリズムがわかっている場合は周期スライダーで調整してください。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "寝つくまで何分かかる？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "多くの人は布団に入ってから約15分で眠りにつきます。このツールは15分のバッファを周期に足して計算します。もっと早く眠れる場合はスライダーを下げ、寝つきが悪い場合は上げてください。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "この睡眠周期計算ツールは医療アドバイス？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "いいえ。就寝時刻を計画するための教育的なウェルネス計算ツールであり、医療アドバイスではありません。睡眠の悩みや日中の強い眠気が続く場合は、医療の専門家に相談してください。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Sleep Micro Tools ホーム">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor" opacity=".14"/><path d="M16 4a8 8 0 0 0 12 12 12 12 0 1 1-12-12Z" fill="currentColor"/><circle cx="23" cy="9" r="1.6" fill="currentColor"/></svg>
+        <span class="brand-name">Sleep Micro Tools</span>
+      </a>
+      <nav class="nav" aria-label="メイン">
+        <a href="humidity-calc.html">湿度計算</a>
+        <a href="sleep-type.html">睡眠タイプ診断</a>
+        <a href="sleep-cycle.html" aria-current="page">睡眠周期</a>
+        <a href="caffeine-cutoff.html">カフェイン</a>
+        <span class="lang-switch" role="group" aria-label="言語">
+          <a href="../en/sleep-cycle.html" lang="en" data-set-lang="en">EN</a>
+          <a href="sleep-cycle.html" lang="ja" aria-current="true">日本語</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <p class="eyebrow">無料ツール・登録不要</p>
+      <h1>睡眠周期・就寝時刻 計算ツール</h1>
+      <p class="lead">周期の切れ目で目覚めると、深い眠りの途中で起きるよりすっきりしやすいとされます。起きたい時刻、または今から寝る場合の入床時刻を入れると、周期に合った時刻をその場で計算します。</p>
+    </section>
+
+    <div class="tool-layout">
+      <section class="card" aria-labelledby="inputs-title">
+        <h2 id="inputs-title" class="card-title">起床・就寝の条件</h2>
+        <div class="fields">
+          <div class="field">
+            <div class="field-head"><span class="stat-label">計算の起点</span></div>
+            <div class="mode-seg" role="group" aria-label="計算モード">
+              <button type="button" id="mode-wake" aria-pressed="true">起きたい時刻から</button>
+              <button type="button" id="mode-now" aria-pressed="false">今から寝るなら</button>
+            </div>
+          </div>
+
+          <div class="field" id="panel-wake">
+            <div class="field-head"><label for="wake-time">起きたい時刻</label></div>
+            <input type="time" id="wake-time" value="07:00">
+          </div>
+
+          <div class="field" id="panel-now" hidden>
+            <div class="field-head"><label for="now-time">布団に入る時刻</label></div>
+            <input type="time" id="now-time" value="07:00">
+            <p class="field-note">現在時刻が入ります。変えると別の就寝時刻を計画できます。</p>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="latency">入眠までの時間</label>
+              <output class="range-val" id="latency-out" for="latency">15分</output>
+            </div>
+            <input type="range" id="latency" min="0" max="60" step="5" value="15">
+            <div class="range-ends" aria-hidden="true"><span>0分</span><span class="range-goal">目安 15分</span><span>60分</span></div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="cycle-len">1周期の長さ</label>
+              <output class="range-val" id="cycle-len-out" for="cycle-len">90分</output>
+            </div>
+            <input type="range" id="cycle-len" min="80" max="110" step="5" value="90">
+            <div class="range-ends" aria-hidden="true"><span>80分</span><span class="range-goal">目安 90分</span><span>110分</span></div>
+          </div>
+        </div>
+        <p class="field-note">成人の睡眠周期は平均約90分、入眠までは約15分かかるとされます。自分のリズムに合わせてスライダーで調整してください。</p>
+      </section>
+
+      <section class="card results" aria-labelledby="results-title">
+        <h2 id="results-title" class="card-title">あなたの睡眠プラン</h2>
+        <div class="risk-panel">
+          <span class="stat-label" id="status-label">次の就寝タイム</span>
+          <span class="badge badge-lg" id="status-badge" data-level="low" aria-live="polite">あと1時間45分</span>
+          <p class="risk-desc" id="status-desc">21:45に入床すると6周期で07:00に目覚められます。</p>
+        </div>
+        <ul class="time-list" id="cycle-list" aria-live="polite">
+          <li class="time-option" data-state="next"><span class="time-cycles">6周期</span><span class="time-main"><strong class="time-clock">21:45</strong><span class="time-note">9時間の睡眠</span></span></li>
+          <li class="time-option" data-state="upcoming"><span class="time-cycles">5周期</span><span class="time-main"><strong class="time-clock">23:15</strong><span class="time-note">7時間30分の睡眠</span></span></li>
+          <li class="time-option" data-state="upcoming"><span class="time-cycles">4周期</span><span class="time-main"><strong class="time-clock">00:45</strong><span class="time-note">6時間の睡眠</span></span></li>
+          <li class="time-option" data-state="upcoming"><span class="time-cycles">3周期</span><span class="time-main"><strong class="time-clock">02:15</strong><span class="time-note">4時間30分の睡眠</span></span></li>
+        </ul>
+        <p class="field-note" id="results-note">布団に入ってから15分で眠りに入り、90分周期で眠る想定の時刻です。自分のリズムに合わせてスライダーで調整できます。</p>
+      </section>
+    </div>
+
+    <section class="card cross-link" aria-label="ほかのツール">
+      <h2 class="card-title">Sleep Micro Tools のほかのツール</h2>
+      <p class="tool-desc">この睡眠周期計算を新しいタブで使える Chrome 拡張「Sleep Cycle New Tab」— Chrome ウェブストアに近日公開予定です。</p>
+      <p class="card-cta"><a href="caffeine-cutoff.html">カフェイン半減期・就寝前カットオフ計算ツール →</a></p>
+      <p class="card-cta"><a href="sleep-type.html">1分睡眠・バーンアウトタイプ診断 →</a></p>
+      <p class="card-cta"><a href="humidity-calc.html">寝室の湿度・露点・除湿器の電気代 計算ツール →</a></p>
+      <p class="card-cta"><a href="./">ツール一覧へ →</a></p>
+    </section>
+
+    <section class="card tips" aria-labelledby="about-title">
+      <h2 id="about-title" class="card-title">睡眠周期とは？なぜ90分？</h2>
+      <ul>
+        <li><span><strong>睡眠は周期で進む：</strong>夜のあいだ、脳は浅い眠り・深い眠り・レム睡眠の波を繰り返します。周期の切れ目で目覚めると、深い眠りの途中で起きるよりすっきりしやすいとされます。</span></li>
+        <li><span><strong>1周期は約90分：</strong>成人の周期はおおよそ80〜110分。90分は平均的な目安です。前半の周期は長く、後半は短くなります。</span></li>
+        <li><span><strong>入眠までは15分：</strong>布団に入ってから眠りに入るまで、成人は平均約15分かかるとされます。このツールは15分のバッファを周期に足して計算します。</span></li>
+        <li><span><strong>4〜6周期：</strong>4周期で約6時間、5周期で約7時間30分、6周期で約9時間。成人に必要な睡眠は一般に7〜9時間とされています。</span></li>
+        <li><span><strong>目安として使う：</strong>毎日同じ時刻に起きることや、就寝前の落ち着いた習慣のほうが、分単位の就寝時刻より大切です。</span></li>
+      </ul>
+    </section>
+
+    <section class="card faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="card-title">よくある質問</h2>
+      <h3>7時に起きるには何時に寝ればいい？</h3>
+      <p>7:00に起きるなら、入眠までの15分と90分周期から逆算して、6周期で21:45、5周期で23:15、4周期で00:45、3周期で02:15が目安です。自然に眠くなりそうな時刻に近いものを選びましょう。</p>
+      <h3>90分の周期は誰にでも当てはまる？</h3>
+      <p>いいえ。90分はあくまで平均で、成人の睡眠周期はおおよそ80〜110分、明け方に向けて短くなります。正確な時刻表ではなく目安として使い、自分のリズムがわかっている場合は周期スライダーで調整してください。</p>
+      <h3>寝つくまで何分かかる？</h3>
+      <p>多くの人は布団に入ってから約15分で眠りにつきます。このツールは15分のバッファを周期に足して計算します。もっと早く眠れる場合はスライダーを下げ、寝つきが悪い場合は上げてください。</p>
+      <h3>この睡眠周期計算ツールは医療アドバイス？</h3>
+      <p>いいえ。就寝時刻を計画するための教育的なウェルネス計算ツールであり、医療アドバイスではありません。睡眠の悩みや日中の強い眠気が続く場合は、医療の専門家に相談してください。</p>
+    </section>
+
+    <section class="notes" aria-label="計算の条件">
+      <p>計算方法：推奨就寝時刻 ＝ 起床時刻 −（周期数 × 1周期の長さ ＋ 入眠までの時間）。初期値は90分周期・入眠まで15分で、モードを「今から寝るなら」に切り替えると入床時刻から起床時刻を計算します。</p>
+      <p>これは教育的なウェルネス計算ツールであり、医療アドバイスではありません。睡眠周期や必要な睡眠時間、入眠までの時間には個人差があります。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-brand">Sleep Micro Tools</div>
+        <div>ブラウザだけで動く、無料の寝室・睡眠ツール。入力したデータは端末の外に出ません。</div>
+      </div>
+      <nav class="footer-links" aria-label="フッター">
+        <a href="./">ホーム</a>
+        <a href="humidity-calc.html">湿度・電気代計算機</a>
+        <a href="sleep-type.html">睡眠タイプ診断</a>
+        <a href="sleep-cycle.html">睡眠周期計算</a>
+        <a href="caffeine-cutoff.html">カフェイン計算</a>
+      </nav>
+    </div>
+  </footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e0e2a3c95c504fa6a8eeefd4627fb520"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

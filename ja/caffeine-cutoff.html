@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>カフェイン半減期・就寝前カットオフ計算ツール | Sleep Micro Tools</title>
+  <meta name="description" content="コーヒー・お茶・エナジードリンクのカフェインが就寝時にどれだけ残るかを半減期（平均5時間）で計算。就寝何時間前までに飲めばよいかの目安も表示。登録不要の無料ツール。">
+  <link rel="canonical" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/caffeine-cutoff.html">
+  <link rel="alternate" hreflang="en" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/caffeine-cutoff.html">
+  <link rel="alternate" hreflang="ja" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/caffeine-cutoff.html">
+  <link rel="alternate" hreflang="x-default" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/caffeine-cutoff.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%234f46e5'/%3E%3Cpath d='M32 8a16 16 0 0 0 24 24 24 24 0 1 1-24-24Z' fill='%23fff'/%3E%3Ccircle cx='47' cy='18' r='3' fill='%23fde68a'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sleep Micro Tools">
+  <meta property="og:title" content="カフェイン半減期・就寝前カットオフ計算ツール">
+  <meta property="og:description" content="コーヒー・お茶・エナジードリンクのカフェインが就寝時にどれだけ残るかを半減期（平均5時間）で計算。就寝何時間前までに飲めばよいかの目安も表示。">
+  <meta property="og:url" content="https://sleepmicrotools.github.io/sleep-micro-tools/ja/caffeine-cutoff.html">
+  <meta property="og:image" content="https://sleepmicrotools.github.io/sleep-micro-tools/assets/og.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0f1f" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/lang.js" defer></script>
+  <script src="../assets/caffeine-cutoff.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "ja",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "カフェインは体内にどのくらい残る？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "半減期が平均約5時間の場合、コーヒーのカフェインは5時間で半分、10時間で4分の3が抜け、20時間で約94%が抜けます。半減期は人によっておおよそ3〜7時間と幅があります。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "就寝前にコーヒーをやめるのは何時間前？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "就寝の8〜10時間前までにカフェインを切り上げるのが一般的な目安です。このツールは、飲み物・就寝時刻・半減期から、就寝時の残量が30 mg未満になるカットオフ時刻を計算します。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "コーヒー・お茶・エナジードリンクのカフェイン量は？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "目安として、コーヒーは240 mlで約95 mg、エスプレッソは1ショットで約75 mg、紅茶約50 mg、緑茶約30 mg、コーラは355 ml缶で約35 mg、エナジードリンクは240 mlで約80 mgです。実際の量は商品やサイズで異なります。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "このカフェイン計算ツールは医療アドバイス？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "いいえ。平均的な半減期モデルに基づく教育的なウェルネス計算ツールであり、医療アドバイスではありません。カフェインの感じ方には個人差があるので、カフェインや睡眠、服薬について気になるときは医療の専門家に相談してください。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Sleep Micro Tools ホーム">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor" opacity=".14"/><path d="M16 4a8 8 0 0 0 12 12 12 12 0 1 1-12-12Z" fill="currentColor"/><circle cx="23" cy="9" r="1.6" fill="currentColor"/></svg>
+        <span class="brand-name">Sleep Micro Tools</span>
+      </a>
+      <nav class="nav" aria-label="メイン">
+        <a href="humidity-calc.html">湿度計算</a>
+        <a href="sleep-type.html">睡眠タイプ診断</a>
+        <a href="sleep-cycle.html">睡眠周期</a>
+        <a href="caffeine-cutoff.html" aria-current="page">カフェイン</a>
+        <span class="lang-switch" role="group" aria-label="言語">
+          <a href="../en/caffeine-cutoff.html" lang="en" data-set-lang="en">EN</a>
+          <a href="caffeine-cutoff.html" lang="ja" aria-current="true">日本語</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <p class="eyebrow">無料ツール・登録不要</p>
+      <h1>カフェイン半減期・就寝前カットオフ計算ツール</h1>
+      <p class="lead">飲んだコーヒー・お茶・エナジードリンクを入れて就寝時刻をえらぶと、カフェインの減少カーブがリアルタイムに更新されます。就寝時に残る量と、最後の一杯をいつまでにすればよいかの目安も表示します。</p>
+    </section>
+
+    <div class="tool-layout">
+      <section class="card" aria-labelledby="inputs-title">
+        <h2 id="inputs-title" class="card-title">飲み物と就寝時刻</h2>
+        <div class="fields">
+          <div class="drink-row">
+            <div class="field">
+              <div class="field-head"><label for="drink-type-1">飲み物 1</label></div>
+              <select id="drink-type-1">
+                <option value="none">— なし —</option>
+                <option value="coffee" selected>コーヒー（240 ml）— 95 mg</option>
+                <option value="espresso">エスプレッソ（1ショット）— 75 mg</option>
+                <option value="green-tea">緑茶（240 ml）— 30 mg</option>
+                <option value="black-tea">紅茶（240 ml）— 50 mg</option>
+                <option value="energy">エナジードリンク（240 ml）— 80 mg</option>
+                <option value="cola">コーラ（355 ml）— 35 mg</option>
+                <option value="decaf">デカフェコーヒー（240 ml）— 5 mg</option>
+                <option value="custom">カスタム（mg を入力）</option>
+              </select>
+            </div>
+            <div class="drink-extra" id="drink-extra-1">
+              <div class="field">
+                <div class="field-head"><label for="drink-mg-1">カフェイン量（mg）</label></div>
+                <input type="number" id="drink-mg-1" value="95" inputmode="numeric" step="5" min="0" max="600" autocomplete="off">
+              </div>
+              <div class="field">
+                <div class="field-head"><label for="drink-time-1">飲んだ時刻</label></div>
+                <input type="time" id="drink-time-1" value="15:00">
+              </div>
+            </div>
+          </div>
+
+          <div class="drink-row">
+            <div class="field">
+              <div class="field-head"><label for="drink-type-2">飲み物 2</label></div>
+              <select id="drink-type-2">
+                <option value="none">— なし —</option>
+                <option value="coffee">コーヒー（240 ml）— 95 mg</option>
+                <option value="espresso">エスプレッソ（1ショット）— 75 mg</option>
+                <option value="green-tea" selected>緑茶（240 ml）— 30 mg</option>
+                <option value="black-tea">紅茶（240 ml）— 50 mg</option>
+                <option value="energy">エナジードリンク（240 ml）— 80 mg</option>
+                <option value="cola">コーラ（355 ml）— 35 mg</option>
+                <option value="decaf">デカフェコーヒー（240 ml）— 5 mg</option>
+                <option value="custom">カスタム（mg を入力）</option>
+              </select>
+            </div>
+            <div class="drink-extra" id="drink-extra-2">
+              <div class="field">
+                <div class="field-head"><label for="drink-mg-2">カフェイン量（mg）</label></div>
+                <input type="number" id="drink-mg-2" value="30" inputmode="numeric" step="5" min="0" max="600" autocomplete="off">
+              </div>
+              <div class="field">
+                <div class="field-head"><label for="drink-time-2">飲んだ時刻</label></div>
+                <input type="time" id="drink-time-2" value="18:00">
+              </div>
+            </div>
+          </div>
+
+          <div class="drink-row">
+            <div class="field">
+              <div class="field-head"><label for="drink-type-3">飲み物 3（任意）</label></div>
+              <select id="drink-type-3">
+                <option value="none" selected>— なし —</option>
+                <option value="coffee">コーヒー（240 ml）— 95 mg</option>
+                <option value="espresso">エスプレッソ（1ショット）— 75 mg</option>
+                <option value="green-tea">緑茶（240 ml）— 30 mg</option>
+                <option value="black-tea">紅茶（240 ml）— 50 mg</option>
+                <option value="energy">エナジードリンク（240 ml）— 80 mg</option>
+                <option value="cola">コーラ（355 ml）— 35 mg</option>
+                <option value="decaf">デカフェコーヒー（240 ml）— 5 mg</option>
+                <option value="custom">カスタム（mg を入力）</option>
+              </select>
+            </div>
+            <div class="drink-extra" id="drink-extra-3" hidden>
+              <div class="field">
+                <div class="field-head"><label for="drink-mg-3">カフェイン量（mg）</label></div>
+                <input type="number" id="drink-mg-3" value="80" inputmode="numeric" step="5" min="0" max="600" autocomplete="off">
+              </div>
+              <div class="field">
+                <div class="field-head"><label for="drink-time-3">飲んだ時刻</label></div>
+                <input type="time" id="drink-time-3" value="20:00">
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="bed-time">就寝時刻</label></div>
+            <input type="time" id="bed-time" value="23:00">
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="half-life">カフェイン半減期</label>
+              <output class="range-val" id="half-life-out" for="half-life">5時間</output>
+            </div>
+            <input type="range" id="half-life" min="3" max="7" step="0.5" value="5">
+            <div class="range-ends" aria-hidden="true"><span>3時間（早い）</span><span class="range-goal">目安 5時間</span><span>7時間（遅い）</span></div>
+          </div>
+        </div>
+        <p class="field-note">カフェイン量の目安：コーヒー約95 mg（240 ml）、エスプレッソ約75 mg（1ショット）、紅茶約50 mg、緑茶約30 mg、コーラ約35 mg（355 ml缶）、エナジードリンク約80 mg（240 ml）。商品やサイズで異なるので、mg を実際の値に書き換えてください。</p>
+      </section>
+
+      <section class="card results" aria-labelledby="results-title">
+        <h2 id="results-title" class="card-title">計算結果</h2>
+        <div class="risk-panel">
+          <span class="stat-label">就寝時に残るカフェイン</span>
+          <span class="badge badge-lg" id="bedtime-badge" data-level="moderate" aria-live="polite">少し残る</span>
+          <p class="risk-desc" id="bedtime-desc">23:00時点でも約46 mgが体内に残っています。人によっては影響を感じる量。30 mg未満にするには、もっと早めに切り上げましょう。</p>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">就寝時の残量</div>
+            <div class="stat-value" id="remaining-value">46 mg</div>
+            <div class="stat-sub" id="total-mg">合計 125 mg から</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">最後のカフェインの目安</div>
+            <div class="stat-value" id="cutoff-value">12:42</div>
+            <div class="stat-sub" id="cutoff-sub">就寝 23:00 の少なくとも10時間18分前</div>
+          </div>
+        </div>
+
+        <h3 class="sub-title" id="chart-title">カフェインの減少カーブ</h3>
+        <figure class="chart">
+          <svg id="decay-chart" viewBox="0 0 360 220" role="img" aria-labelledby="chart-title" aria-describedby="chart-caption">
+            <g id="chart-grid"></g>
+            <path id="chart-fill" class="chart-area" d=""></path>
+            <path id="chart-line" class="chart-line" d=""></path>
+            <g id="chart-dots"></g>
+            <g id="chart-labels"></g>
+          </svg>
+          <figcaption class="chart-caption" id="chart-caption">最初の一杯で合計125 mg → 就寝 23:00 時点で約46 mg（半減期 5時間）。</figcaption>
+        </figure>
+
+        <h3 class="sub-title" id="half-life-title">半減期ごとの残量</h3>
+        <ul class="half-list" id="half-life-list">
+          <li class="half-item"><div class="half-head"><span>18:00（最後の一杯）</span><span>93 mg</span></div><div class="half-bar"><i style="width: 100%"></i></div></li>
+          <li class="half-item"><div class="half-head"><span>1半減期後（23:00）</span><span>46 mg</span></div><div class="half-bar"><i style="width: 50%"></i></div></li>
+          <li class="half-item is-low"><div class="half-head"><span>2半減期後（4:00）</span><span>23 mg</span></div><div class="half-bar"><i style="width: 25%"></i></div></li>
+          <li class="half-item is-low"><div class="half-head"><span>3半減期後（9:00）</span><span>12 mg</span></div><div class="half-bar"><i style="width: 13%"></i></div></li>
+          <li class="half-item is-low"><div class="half-head"><span>4半減期後（14:00）</span><span>6 mg</span></div><div class="half-bar"><i style="width: 6%"></i></div></li>
+        </ul>
+        <p class="field-note">点線は30 mgのライン。これを下回れば、多くの人にとって眠りを妨げる可能性は低いとされる目安です。</p>
+      </section>
+    </div>
+
+    <section class="card cross-link" aria-label="ほかのツール">
+      <h2 class="card-title">Sleep Micro Tools のほかのツール</h2>
+      <p class="tool-desc">カットオフ時刻とセットで使える睡眠周期計算はこちら。</p>
+      <p class="card-cta"><a href="sleep-cycle.html">睡眠周期・就寝時刻 計算ツール →</a></p>
+      <p class="card-cta"><a href="sleep-type.html">1分睡眠・バーンアウトタイプ診断 →</a></p>
+      <p class="card-cta"><a href="humidity-calc.html">寝室の湿度・露点・除湿器の電気代 計算ツール →</a></p>
+      <p class="card-cta"><a href="./">ツール一覧へ →</a></p>
+    </section>
+
+    <section class="card tips" aria-labelledby="about-title">
+      <h2 id="about-title" class="card-title">カフェインの半減期とは</h2>
+      <ul>
+        <li><span><strong>半減期：</strong>体内のカフェインが半分に減るまでの時間。成人ではおおよそ3〜7時間で、5時間が平均的な目安です。</span></li>
+        <li><span><strong>半減期ごとに半分ずつ：</strong>1半減期で半分、2半減期で4分の1、3半減期で8分の1。上のカーブは同じ減り方をなめらかな線で表しています。</span></li>
+        <li><span><strong>個人差が大きい：</strong>妊娠中、経口避妊薬、肝臓の状態、一部の薬はカフェインの排出を遅らせ、喫煙は早めることがあります。自分の傾向がわかっている場合は半減期スライダーを調整してください。</span></li>
+        <li><span><strong>なぜ就寝時に効くか：</strong>カフェインは眠気をためるアデノシンの働きをブロックします。強い覚醒を感じなくても、寝つきを遅らせたり深い眠りを浅くしたりすることがあります。</span></li>
+        <li><span><strong>よく言われる目安：</strong>就寝の8〜10時間前までにカフェインを切り上げるのが一般的。このツールは就寝時に残る量が30 mg未満を目安にしています。</span></li>
+        <li><span><strong>あくまで目安：</strong>飲んだ瞬間に吸収され、単純な1本のカーブで減るモデルです。実際の消化・吸収はもう少しゆっくりで個人差もあります。</span></li>
+      </ul>
+    </section>
+
+    <section class="card faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="card-title">よくある質問</h2>
+      <h3>カフェインは体内にどのくらい残る？</h3>
+      <p>半減期が平均約5時間の場合、コーヒーのカフェインは5時間で半分、10時間で4分の3が抜け、20時間で約94%が抜けます。半減期は人によっておおよそ3〜7時間と幅があります。</p>
+      <h3>就寝前にコーヒーをやめるのは何時間前？</h3>
+      <p>就寝の8〜10時間前までにカフェインを切り上げるのが一般的な目安です。このツールは、飲み物・就寝時刻・半減期から、就寝時の残量が30 mg未満になるカットオフ時刻を計算します。</p>
+      <h3>コーヒー・お茶・エナジードリンクのカフェイン量は？</h3>
+      <p>目安として、コーヒーは240 mlで約95 mg、エスプレッソは1ショットで約75 mg、紅茶約50 mg、緑茶約30 mg、コーラは355 ml缶で約35 mg、エナジードリンクは240 mlで約80 mgです。実際の量は商品やサイズで異なります。</p>
+      <h3>このカフェイン計算ツールは医療アドバイス？</h3>
+      <p>いいえ。平均的な半減期モデルに基づく教育的なウェルネス計算ツールであり、医療アドバイスではありません。カフェインの感じ方には個人差があるので、カフェインや睡眠、服薬について気になるときは医療の専門家に相談してください。</p>
+    </section>
+
+    <section class="notes" aria-label="計算の条件">
+      <p>計算方法：カフェインは1次消失モデル C(t) ＝ C₀ × 0.5^(t / t½) で計算します。C₀ は飲み物のカフェイン量、t は就寝までの時間、t½ は選んだ半減期（初期値5時間）です。各飲み物はすぐに吸収される想定で、推奨カットオフ時刻は、就寝時の残量が30 mg未満になるよう、合計カフェインを飲み終えておきたい時刻です。</p>
+      <p>これは教育的なウェルネス計算ツールであり、医療アドバイスではありません。半減期や睡眠への感受性、飲み物のカフェイン量には個人差があります。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-brand">Sleep Micro Tools</div>
+        <div>ブラウザだけで動く、無料の寝室・睡眠ツール。入力したデータは端末の外に出ません。</div>
+      </div>
+      <nav class="footer-links" aria-label="フッター">
+        <a href="./">ホーム</a>
+        <a href="humidity-calc.html">湿度・電気代計算機</a>
+        <a href="sleep-type.html">睡眠タイプ診断</a>
+        <a href="sleep-cycle.html">睡眠周期計算</a>
+        <a href="caffeine-cutoff.html">カフェイン計算</a>
+      </nav>
+    </div>
+  </footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e0e2a3c95c504fa6a8eeefd4627fb520"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

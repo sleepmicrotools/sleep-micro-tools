@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caffeine Half-Life Calculator — When Does Caffeine Wear Off Before Bed? | Sleep Micro Tools</title>
+  <meta name="description" content="Free caffeine half-life calculator: add your coffees, teas and energy drinks to see how much caffeine is left at bedtime and the time you should stop drinking it. Runs in your browser.">
+  <link rel="canonical" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/caffeine-cutoff.html">
+  <link rel="alternate" hreflang="en" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/caffeine-cutoff.html">
+  <link rel="alternate" hreflang="ja" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/caffeine-cutoff.html">
+  <link rel="alternate" hreflang="x-default" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/caffeine-cutoff.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%234f46e5'/%3E%3Cpath d='M32 8a16 16 0 0 0 24 24 24 24 0 1 1-24-24Z' fill='%23fff'/%3E%3Ccircle cx='47' cy='18' r='3' fill='%23fde68a'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sleep Micro Tools">
+  <meta property="og:title" content="Caffeine Half-Life Calculator — When Does Caffeine Wear Off Before Bed?">
+  <meta property="og:description" content="Add your coffees, teas and energy drinks to see how much caffeine is left at bedtime and when you should stop drinking it.">
+  <meta property="og:url" content="https://sleepmicrotools.github.io/sleep-micro-tools/en/caffeine-cutoff.html">
+  <meta property="og:image" content="https://sleepmicrotools.github.io/sleep-micro-tools/assets/og.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0f1f" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/lang.js" defer></script>
+  <script src="../assets/caffeine-cutoff.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "en",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How long does caffeine stay in your system?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "With an average half-life of about 5 hours, half of a coffee's caffeine is gone after 5 hours, three-quarters after 10 hours and about 94% after 20 hours. Half-life varies from roughly 3 to 7 hours from person to person."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When should I stop drinking coffee before bed?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A common rule of thumb is to finish caffeine about 8 to 10 hours before bedtime so that little of it is left. The calculator works out your own cutoff from your drinks, bedtime and half-life so that under 30 mg remains at bedtime."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much caffeine is in coffee, tea and energy drinks?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Typical amounts: brewed coffee about 95 mg per 8 oz (240 ml) cup, espresso about 75 mg per shot, black tea about 50 mg, green tea about 30 mg, cola about 35 mg per 12 oz can and energy drinks about 80 mg per 8 oz can. Actual amounts vary by brand and serving size."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this caffeine calculator medical advice?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It is an educational wellness calculator based on the average half-life model and it is not medical advice. Caffeine affects people differently, so talk to a health professional if you have questions about caffeine, sleep or your medication."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../" aria-label="Sleep Micro Tools — home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor" opacity=".14"/><path d="M16 4a8 8 0 0 0 12 12 12 12 0 1 1-12-12Z" fill="currentColor"/><circle cx="23" cy="9" r="1.6" fill="currentColor"/></svg>
+        <span class="brand-name">Sleep Micro Tools</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="humidity-calc.html">Humidity</a>
+        <a href="sleep-type.html">Sleep Quiz</a>
+        <a href="sleep-cycle.html">Sleep Cycle</a>
+        <a href="caffeine-cutoff.html" aria-current="page">Caffeine</a>
+        <span class="lang-switch" role="group" aria-label="Language">
+          <a href="caffeine-cutoff.html" lang="en" aria-current="true">EN</a>
+          <a href="../ja/caffeine-cutoff.html" lang="ja" data-set-lang="ja">日本語</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Free tool · No sign-up</p>
+      <h1>Caffeine Half-Life &amp; Bedtime Cutoff Calculator</h1>
+      <p class="lead">Add what you drank, choose your bedtime, and watch the caffeine decay curve update live — with the amount still in your system at bedtime and a sensible cut-off time for your last caffeinated drink.</p>
+    </section>
+
+    <div class="tool-layout">
+      <section class="card" aria-labelledby="inputs-title">
+        <h2 id="inputs-title" class="card-title">Your drinks &amp; bedtime</h2>
+        <div class="fields">
+          <div class="drink-row">
+            <div class="field">
+              <div class="field-head"><label for="drink-type-1">Drink 1</label></div>
+              <select id="drink-type-1">
+                <option value="none">— None —</option>
+                <option value="coffee" selected>Coffee (8 oz / 240 ml) — 95 mg</option>
+                <option value="espresso">Espresso (1 shot) — 75 mg</option>
+                <option value="green-tea">Green tea (8 oz / 240 ml) — 30 mg</option>
+                <option value="black-tea">Black tea (8 oz / 240 ml) — 50 mg</option>
+                <option value="energy">Energy drink (8 oz / 240 ml) — 80 mg</option>
+                <option value="cola">Cola (12 oz / 355 ml) — 35 mg</option>
+                <option value="decaf">Decaf coffee (8 oz / 240 ml) — 5 mg</option>
+                <option value="custom">Custom amount — enter mg</option>
+              </select>
+            </div>
+            <div class="drink-extra" id="drink-extra-1">
+              <div class="field">
+                <div class="field-head"><label for="drink-mg-1">Caffeine (mg)</label></div>
+                <input type="number" id="drink-mg-1" value="95" inputmode="numeric" step="5" min="0" max="600" autocomplete="off">
+              </div>
+              <div class="field">
+                <div class="field-head"><label for="drink-time-1">Time</label></div>
+                <input type="time" id="drink-time-1" value="15:00">
+              </div>
+            </div>
+          </div>
+
+          <div class="drink-row">
+            <div class="field">
+              <div class="field-head"><label for="drink-type-2">Drink 2</label></div>
+              <select id="drink-type-2">
+                <option value="none">— None —</option>
+                <option value="coffee">Coffee (8 oz / 240 ml) — 95 mg</option>
+                <option value="espresso">Espresso (1 shot) — 75 mg</option>
+                <option value="green-tea" selected>Green tea (8 oz / 240 ml) — 30 mg</option>
+                <option value="black-tea">Black tea (8 oz / 240 ml) — 50 mg</option>
+                <option value="energy">Energy drink (8 oz / 240 ml) — 80 mg</option>
+                <option value="cola">Cola (12 oz / 355 ml) — 35 mg</option>
+                <option value="decaf">Decaf coffee (8 oz / 240 ml) — 5 mg</option>
+                <option value="custom">Custom amount — enter mg</option>
+              </select>
+            </div>
+            <div class="drink-extra" id="drink-extra-2">
+              <div class="field">
+                <div class="field-head"><label for="drink-mg-2">Caffeine (mg)</label></div>
+                <input type="number" id="drink-mg-2" value="30" inputmode="numeric" step="5" min="0" max="600" autocomplete="off">
+              </div>
+              <div class="field">
+                <div class="field-head"><label for="drink-time-2">Time</label></div>
+                <input type="time" id="drink-time-2" value="18:00">
+              </div>
+            </div>
+          </div>
+
+          <div class="drink-row">
+            <div class="field">
+              <div class="field-head"><label for="drink-type-3">Drink 3 (optional)</label></div>
+              <select id="drink-type-3">
+                <option value="none" selected>— None —</option>
+                <option value="coffee">Coffee (8 oz / 240 ml) — 95 mg</option>
+                <option value="espresso">Espresso (1 shot) — 75 mg</option>
+                <option value="green-tea">Green tea (8 oz / 240 ml) — 30 mg</option>
+                <option value="black-tea">Black tea (8 oz / 240 ml) — 50 mg</option>
+                <option value="energy">Energy drink (8 oz / 240 ml) — 80 mg</option>
+                <option value="cola">Cola (12 oz / 355 ml) — 35 mg</option>
+                <option value="decaf">Decaf coffee (8 oz / 240 ml) — 5 mg</option>
+                <option value="custom">Custom amount — enter mg</option>
+              </select>
+            </div>
+            <div class="drink-extra" id="drink-extra-3" hidden>
+              <div class="field">
+                <div class="field-head"><label for="drink-mg-3">Caffeine (mg)</label></div>
+                <input type="number" id="drink-mg-3" value="80" inputmode="numeric" step="5" min="0" max="600" autocomplete="off">
+              </div>
+              <div class="field">
+                <div class="field-head"><label for="drink-time-3">Time</label></div>
+                <input type="time" id="drink-time-3" value="20:00">
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="bed-time">Bedtime</label></div>
+            <input type="time" id="bed-time" value="23:00">
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="half-life">Caffeine half-life</label>
+              <output class="range-val" id="half-life-out" for="half-life">5 h</output>
+            </div>
+            <input type="range" id="half-life" min="3" max="7" step="0.5" value="5">
+            <div class="range-ends" aria-hidden="true"><span>3 h (fast)</span><span class="range-goal">Average 5 h</span><span>7 h (slow)</span></div>
+          </div>
+        </div>
+        <p class="field-note">Typical caffeine: brewed coffee ~95 mg per 8 oz cup, espresso ~75 mg per shot, black tea ~50 mg, green tea ~30 mg, cola ~35 mg per 12 oz can, energy drink ~80 mg per 8 oz. Amounts vary by brand and serving — edit the mg to match your cup or can.</p>
+      </section>
+
+      <section class="card results" aria-labelledby="results-title">
+        <h2 id="results-title" class="card-title">Live results</h2>
+        <div class="risk-panel">
+          <span class="stat-label">Caffeine left at bedtime</span>
+          <span class="badge badge-lg" id="bedtime-badge" data-level="moderate" aria-live="polite">Some may remain</span>
+          <p class="risk-desc" id="bedtime-desc">About 46 mg is still in your system at 11:00 PM. Some people notice that much — finish caffeine earlier to get under 30 mg.</p>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">Caffeine at bedtime</div>
+            <div class="stat-value" id="remaining-value">46 mg</div>
+            <div class="stat-sub" id="total-mg">from 125 mg total</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Recommended last-caffeine time</div>
+            <div class="stat-value" id="cutoff-value">12:42 PM</div>
+            <div class="stat-sub" id="cutoff-sub">at least 10 h 18 m before your 11:00 PM bedtime</div>
+          </div>
+        </div>
+
+        <h3 class="sub-title" id="chart-title">Caffeine decay curve</h3>
+        <figure class="chart">
+          <svg id="decay-chart" viewBox="0 0 360 220" role="img" aria-labelledby="chart-title" aria-describedby="chart-caption">
+            <g id="chart-grid"></g>
+            <path id="chart-fill" class="chart-area" d=""></path>
+            <path id="chart-line" class="chart-line" d=""></path>
+            <g id="chart-dots"></g>
+            <g id="chart-labels"></g>
+          </svg>
+          <figcaption class="chart-caption" id="chart-caption">125 mg of caffeine at the first drink → about 46 mg at 11:00 PM bedtime (half-life 5 h).</figcaption>
+        </figure>
+
+        <h3 class="sub-title" id="half-life-title">Remaining after each half-life</h3>
+        <ul class="half-list" id="half-life-list">
+          <li class="half-item"><div class="half-head"><span>At 6:00 PM (last drink)</span><span>93 mg</span></div><div class="half-bar"><i style="width: 100%"></i></div></li>
+          <li class="half-item"><div class="half-head"><span>After 1 half-life (11:00 PM)</span><span>46 mg</span></div><div class="half-bar"><i style="width: 50%"></i></div></li>
+          <li class="half-item is-low"><div class="half-head"><span>After 2 half-lives (4:00 AM)</span><span>23 mg</span></div><div class="half-bar"><i style="width: 25%"></i></div></li>
+          <li class="half-item is-low"><div class="half-head"><span>After 3 half-lives (9:00 AM)</span><span>12 mg</span></div><div class="half-bar"><i style="width: 13%"></i></div></li>
+          <li class="half-item is-low"><div class="half-head"><span>After 4 half-lives (2:00 PM)</span><span>6 mg</span></div><div class="half-bar"><i style="width: 6%"></i></div></li>
+        </ul>
+        <p class="field-note">The dashed line marks 30 mg — a common "mostly cleared" rule of thumb. Below it, caffeine is unlikely to keep most people awake.</p>
+      </section>
+    </div>
+
+    <section class="card cross-link" aria-label="More tools">
+      <h2 class="card-title">Also in Sleep Micro Tools</h2>
+      <p class="tool-desc">Work out the cycle-aligned bedtime that goes with your caffeine cutoff.</p>
+      <p class="card-cta"><a href="sleep-cycle.html">Sleep Cycle &amp; Bedtime Calculator →</a></p>
+      <p class="card-cta"><a href="sleep-type.html">1-Minute Sleep &amp; Burnout Type Quiz →</a></p>
+      <p class="card-cta"><a href="humidity-calc.html">Bedroom Humidity, Dew Point &amp; Dehumidifier Cost Calculator →</a></p>
+      <p class="card-cta"><a href="../">All Sleep Micro Tools →</a></p>
+    </section>
+
+    <section class="card tips" aria-labelledby="about-title">
+      <h2 id="about-title" class="card-title">How a caffeine half-life works</h2>
+      <ul>
+        <li><span><strong>Half-life:</strong> the time it takes your body to clear half of a dose of caffeine. For most adults it is about 3 to 7 hours, so 5 hours is a sensible default.</span></li>
+        <li><span><strong>One half-life at a time:</strong> after 1 half-life half is left, after 2 half-lives a quarter, after 3 half-lives an eighth — the decay curve above shows the same pattern as a smooth line.</span></li>
+        <li><span><strong>It is personal:</strong> pregnancy, oral contraceptives, liver conditions and some medicines can slow caffeine clearance, while smoking can speed it up. Adjust the half-life slider if you know your pattern.</span></li>
+        <li><span><strong>Why bedtime matters:</strong> caffeine blocks adenosine, the chemical that builds sleepiness. Even when you do not feel wired, it can delay sleep onset and lighten deep sleep.</span></li>
+        <li><span><strong>Popular rule of thumb:</strong> many sleep guides suggest finishing caffeine 8 to 10 hours before bed; this calculator uses a 30 mg leftover at bedtime as its "mostly cleared" line.</span></li>
+        <li><span><strong>Use it as a guide:</strong> the model assumes each drink is absorbed immediately and decays in one simple curve — real digestion is a little slower and more variable.</span></li>
+      </ul>
+    </section>
+
+    <section class="card faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="card-title">Frequently asked questions</h2>
+      <h3>How long does caffeine stay in your system?</h3>
+      <p>With an average half-life of about 5 hours, half of a coffee's caffeine is gone after 5 hours, three-quarters after 10 hours and about 94% after 20 hours. Half-life varies from roughly 3 to 7 hours from person to person.</p>
+      <h3>When should I stop drinking coffee before bed?</h3>
+      <p>A common rule of thumb is to finish caffeine about 8 to 10 hours before bedtime so that little of it is left. The calculator works out your own cutoff from your drinks, bedtime and half-life so that under 30 mg remains at bedtime.</p>
+      <h3>How much caffeine is in coffee, tea and energy drinks?</h3>
+      <p>Typical amounts: brewed coffee about 95 mg per 8 oz (240 ml) cup, espresso about 75 mg per shot, black tea about 50 mg, green tea about 30 mg, cola about 35 mg per 12 oz can and energy drinks about 80 mg per 8 oz can. Actual amounts vary by brand and serving size.</p>
+      <h3>Is this caffeine calculator medical advice?</h3>
+      <p>No. It is an educational wellness calculator based on the average half-life model and it is not medical advice. Caffeine affects people differently, so talk to a health professional if you have questions about caffeine, sleep or your medication.</p>
+    </section>
+
+    <section class="notes" aria-label="Notes and assumptions">
+      <p>How it works: caffeine is modelled as first-order decay, C(t) = C₀ × 0.5^(t / t½), where C₀ is the caffeine in a drink, t is the time until bedtime and t½ is the half-life you choose (default 5 hours). Each drink is assumed to be absorbed immediately, and the recommended cutoff is the time by which your total caffeine must be finished for less than 30 mg to remain at bedtime.</p>
+      <p>This is an educational wellness calculator, not medical advice. Half-life, sleep sensitivity and drink strength vary widely between people and products.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-brand">Sleep Micro Tools</div>
+        <div>Free, private, in-browser tools for better nights. Nothing you type leaves your device.</div>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../">Home</a>
+        <a href="humidity-calc.html">Humidity calculator</a>
+        <a href="sleep-type.html">Sleep type quiz</a>
+        <a href="sleep-cycle.html">Sleep cycle calculator</a>
+        <a href="caffeine-cutoff.html">Caffeine cutoff calculator</a>
+      </nav>
+    </div>
+  </footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e0e2a3c95c504fa6a8eeefd4627fb520"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

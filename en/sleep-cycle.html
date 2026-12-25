@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sleep Cycle &amp; Bedtime Calculator — What Time Should I Go to Sleep? | Sleep Micro Tools</title>
+  <meta name="description" content="Free sleep cycle calculator: enter your wake-up time and see the best bedtimes (4–6 cycles of ~90 min) plus a 15-minute fall-asleep buffer. No sign-up, runs in your browser.">
+  <link rel="canonical" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/sleep-cycle.html">
+  <link rel="alternate" hreflang="en" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/sleep-cycle.html">
+  <link rel="alternate" hreflang="ja" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/sleep-cycle.html">
+  <link rel="alternate" hreflang="x-default" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/sleep-cycle.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%234f46e5'/%3E%3Cpath d='M32 8a16 16 0 0 0 24 24 24 24 0 1 1-24-24Z' fill='%23fff'/%3E%3Ccircle cx='47' cy='18' r='3' fill='%23fde68a'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sleep Micro Tools">
+  <meta property="og:title" content="Sleep Cycle &amp; Bedtime Calculator — What Time Should I Go to Sleep?">
+  <meta property="og:description" content="Enter your wake-up time to see the best bedtimes for 4–6 sleep cycles of ~90 minutes, plus a 15-minute fall-asleep buffer.">
+  <meta property="og:url" content="https://sleepmicrotools.github.io/sleep-micro-tools/en/sleep-cycle.html">
+  <meta property="og:image" content="https://sleepmicrotools.github.io/sleep-micro-tools/assets/og.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0f1f" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/lang.js" defer></script>
+  <script src="../assets/sleep-cycle.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "en",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What time should I go to sleep if I need to wake up at 7 AM?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Count backwards from 7:00 AM: 15 minutes to fall asleep plus 90-minute cycles gives about 9:45 PM for 6 cycles, 11:15 PM for 5 cycles, 12:45 AM for 4 cycles and 2:15 AM for 3 cycles. Pick the bedtime closest to when you naturally feel sleepy."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is a 90-minute sleep cycle accurate for everyone?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. 90 minutes is an average — most adults cycle roughly every 80 to 110 minutes, and cycles get shorter toward morning. Treat the result as a handy guide rather than an exact schedule, and adjust the cycle slider if you know your own pattern."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does it take to fall asleep?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most people take about 15 minutes after getting into bed. The calculator adds that buffer before counting cycles; lower the slider if you fall asleep faster, or raise it if you tend to toss and turn."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this sleep cycle calculator medical advice?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It is an educational wellness calculator for planning your bedtime and it is not medical advice. If sleep problems or daytime tiredness persist, talk to a qualified health professional."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../" aria-label="Sleep Micro Tools — home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor" opacity=".14"/><path d="M16 4a8 8 0 0 0 12 12 12 12 0 1 1-12-12Z" fill="currentColor"/><circle cx="23" cy="9" r="1.6" fill="currentColor"/></svg>
+        <span class="brand-name">Sleep Micro Tools</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="humidity-calc.html">Humidity</a>
+        <a href="sleep-type.html">Sleep Quiz</a>
+        <a href="sleep-cycle.html" aria-current="page">Sleep Cycle</a>
+        <a href="caffeine-cutoff.html">Caffeine</a>
+        <span class="lang-switch" role="group" aria-label="Language">
+          <a href="sleep-cycle.html" lang="en" aria-current="true">EN</a>
+          <a href="../ja/sleep-cycle.html" lang="ja" data-set-lang="ja">日本語</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Free tool · No sign-up</p>
+      <h1>Sleep Cycle &amp; Bedtime Calculator</h1>
+      <p class="lead">Waking up between sleep cycles feels easier than waking mid-cycle. Tell the calculator when you want to wake up — or that you are getting into bed now — and see cycle-aligned times right away.</p>
+    </section>
+
+    <div class="tool-layout">
+      <section class="card" aria-labelledby="inputs-title">
+        <h2 id="inputs-title" class="card-title">Your schedule</h2>
+        <div class="fields">
+          <div class="field">
+            <div class="field-head"><span class="stat-label">Plan from</span></div>
+            <div class="mode-seg" role="group" aria-label="Calculation mode">
+              <button type="button" id="mode-wake" aria-pressed="true">I want to wake at…</button>
+              <button type="button" id="mode-now" aria-pressed="false">If I sleep now…</button>
+            </div>
+          </div>
+
+          <div class="field" id="panel-wake">
+            <div class="field-head"><label for="wake-time">Wake-up time</label></div>
+            <input type="time" id="wake-time" value="07:00">
+          </div>
+
+          <div class="field" id="panel-now" hidden>
+            <div class="field-head"><label for="now-time">Time you get into bed</label></div>
+            <input type="time" id="now-time" value="07:00">
+            <p class="field-note">Filled in with your current time — change it to plan a different bedtime.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="latency">Time to fall asleep</label>
+              <output class="range-val" id="latency-out" for="latency">15 min</output>
+            </div>
+            <input type="range" id="latency" min="0" max="60" step="5" value="15">
+            <div class="range-ends" aria-hidden="true"><span>0 min</span><span class="range-goal">Typical 15 min</span><span>60 min</span></div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="cycle-len">Sleep cycle length</label>
+              <output class="range-val" id="cycle-len-out" for="cycle-len">90 min</output>
+            </div>
+            <input type="range" id="cycle-len" min="80" max="110" step="5" value="90">
+            <div class="range-ends" aria-hidden="true"><span>80 min</span><span class="range-goal">Typical 90 min</span><span>110 min</span></div>
+          </div>
+        </div>
+        <p class="field-note">Most adults sleep in cycles of about 90 minutes and take around 15 minutes to fall asleep. Adjust both sliders if you know your own rhythm.</p>
+      </section>
+
+      <section class="card results" aria-labelledby="results-title">
+        <h2 id="results-title" class="card-title">Your sleep plan</h2>
+        <div class="risk-panel">
+          <span class="stat-label" id="status-label">Next bedtime</span>
+          <span class="badge badge-lg" id="status-badge" data-level="low" aria-live="polite">In 1 h 45 m</span>
+          <p class="risk-desc" id="status-desc">Get into bed at 9:45 PM for 6 full cycles and wake up at 7:00 AM.</p>
+        </div>
+        <ul class="time-list" id="cycle-list" aria-live="polite">
+          <li class="time-option" data-state="next"><span class="time-cycles">6 cycles</span><span class="time-main"><strong class="time-clock">9:45 PM</strong><span class="time-note">9 h of sleep</span></span></li>
+          <li class="time-option" data-state="upcoming"><span class="time-cycles">5 cycles</span><span class="time-main"><strong class="time-clock">11:15 PM</strong><span class="time-note">7 h 30 m of sleep</span></span></li>
+          <li class="time-option" data-state="upcoming"><span class="time-cycles">4 cycles</span><span class="time-main"><strong class="time-clock">12:45 AM</strong><span class="time-note">6 h of sleep</span></span></li>
+          <li class="time-option" data-state="upcoming"><span class="time-cycles">3 cycles</span><span class="time-main"><strong class="time-clock">2:15 AM</strong><span class="time-note">4 h 30 m of sleep</span></span></li>
+        </ul>
+        <p class="field-note" id="results-note">Times assume you fall asleep 15 minutes after getting into bed, in 90-minute cycles. Adjust the sliders if your own rhythm differs.</p>
+      </section>
+    </div>
+
+    <section class="card cross-link" aria-label="More tools">
+      <h2 class="card-title">Also in Sleep Micro Tools</h2>
+      <p class="tool-desc">Bring this sleep-cycle calculator to every new tab with <strong>Sleep Cycle New Tab</strong>, our Chrome extension — coming soon to the Chrome Web Store.</p>
+      <p class="card-cta"><a href="caffeine-cutoff.html">Caffeine Half-Life &amp; Bedtime Cutoff Calculator →</a></p>
+      <p class="card-cta"><a href="sleep-type.html">1-Minute Sleep &amp; Burnout Type Quiz →</a></p>
+      <p class="card-cta"><a href="humidity-calc.html">Bedroom Humidity, Dew Point &amp; Dehumidifier Cost Calculator →</a></p>
+      <p class="card-cta"><a href="../">All Sleep Micro Tools →</a></p>
+    </section>
+
+    <section class="card tips" aria-labelledby="about-title">
+      <h2 id="about-title" class="card-title">What is a sleep cycle — and why 90 minutes?</h2>
+      <ul>
+        <li><span><strong>Sleep runs in cycles:</strong> across the night your brain moves through light sleep, deep sleep and REM sleep in repeating waves. Waking at the end of a cycle usually feels easier than waking in the middle of deep sleep.</span></li>
+        <li><span><strong>About 90 minutes each:</strong> most adults cycle roughly every 80 to 110 minutes, so 90 minutes is a sensible default. Early cycles are longer and later ones are shorter.</span></li>
+        <li><span><strong>15 minutes to fall asleep:</strong> the average time from lights out to sleep for adults is about 15 minutes, so the calculator adds that buffer before counting cycles.</span></li>
+        <li><span><strong>4 to 6 cycles:</strong> four cycles give about 6 hours of sleep, five about 7.5 hours and six about 9 hours — most adults need 7 to 9 hours.</span></li>
+        <li><span><strong>Use it as a guide:</strong> a consistent wake-up time and a calm wind-down routine matter more than hitting a minute-perfect bedtime.</span></li>
+      </ul>
+    </section>
+
+    <section class="card faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="card-title">Frequently asked questions</h2>
+      <h3>What time should I go to sleep if I need to wake up at 7 AM?</h3>
+      <p>Count backwards from 7:00 AM: 15 minutes to fall asleep plus 90-minute cycles gives about 9:45 PM for 6 cycles, 11:15 PM for 5 cycles, 12:45 AM for 4 cycles and 2:15 AM for 3 cycles. Pick the bedtime closest to when you naturally feel sleepy.</p>
+      <h3>Is a 90-minute sleep cycle accurate for everyone?</h3>
+      <p>No. 90 minutes is an average — most adults cycle roughly every 80 to 110 minutes, and cycles get shorter toward morning. Treat the result as a handy guide rather than an exact schedule, and adjust the cycle slider if you know your own pattern.</p>
+      <h3>How long does it take to fall asleep?</h3>
+      <p>Most people take about 15 minutes after getting into bed. The calculator adds that buffer before counting cycles; lower the slider if you fall asleep faster, or raise it if you tend to toss and turn.</p>
+      <h3>Is this sleep cycle calculator medical advice?</h3>
+      <p>No. It is an educational wellness calculator for planning your bedtime and it is not medical advice. If sleep problems or daytime tiredness persist, talk to a qualified health professional.</p>
+    </section>
+
+    <section class="notes" aria-label="Notes and assumptions">
+      <p>How it works: recommended bedtime = wake-up time − (number of cycles × cycle length + time to fall asleep). The defaults use 90-minute cycles and a 15-minute fall-asleep buffer; choose the "If I sleep now…" mode to work forwards from your bedtime instead.</p>
+      <p>This is an educational wellness calculator, not medical advice. Sleep cycles, sleep needs and the time it takes to fall asleep vary from person to person.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-brand">Sleep Micro Tools</div>
+        <div>Free, private, in-browser tools for better nights. Nothing you type leaves your device.</div>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../">Home</a>
+        <a href="humidity-calc.html">Humidity calculator</a>
+        <a href="sleep-type.html">Sleep type quiz</a>
+        <a href="sleep-cycle.html">Sleep cycle calculator</a>
+        <a href="caffeine-cutoff.html">Caffeine cutoff calculator</a>
+      </nav>
+    </div>
+  </footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e0e2a3c95c504fa6a8eeefd4627fb520"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
