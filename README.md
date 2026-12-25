@@ -34,6 +34,7 @@ assets/sleep-type.js      Quiz data, scoring + UI glue
 assets/lang.js            Remembers the visitor's EN / 日本語 choice
 assets/og.png             Social preview image (1200×630)
 sitemap.xml, robots.txt   Technical SEO
+indexnow key .txt file    IndexNow key file (search-engine ping)
 ```
 
 ## Run locally
