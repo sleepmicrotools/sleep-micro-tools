@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Long to Air Out a Room in Winter — Ventilation Timer &amp; Calculator | Sleep Micro Tools</title>
+  <meta name="description" content="Free winter ventilation timer: enter room size, indoor/outdoor temperature and humidity to see how many minutes to air out your bedroom, start a countdown, and see the expected humidity and condensation drop. Runs in your browser.">
+  <link rel="canonical" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/airout-timer.html">
+  <link rel="alternate" hreflang="en" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/airout-timer.html">
+  <link rel="alternate" hreflang="ja" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/airout-timer.html">
+  <link rel="alternate" hreflang="x-default" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/airout-timer.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%234f46e5'/%3E%3Cpath d='M32 8a16 16 0 0 0 24 24 24 24 0 1 1-24-24Z' fill='%23fff'/%3E%3Ccircle cx='47' cy='18' r='3' fill='%23fde68a'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sleep Micro Tools">
+  <meta property="og:title" content="How Long to Air Out a Room in Winter — Ventilation Timer &amp; Calculator">
+  <meta property="og:description" content="See how many minutes to air out your bedroom in winter, start a countdown, and check the expected humidity, dew point and condensation change.">
+  <meta property="og:url" content="https://sleepmicrotools.github.io/sleep-micro-tools/en/airout-timer.html">
+  <meta property="og:image" content="https://sleepmicrotools.github.io/sleep-micro-tools/assets/og.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0f1f" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/lang.js" defer></script>
+  <script src="../assets/airout-timer.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "en",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How long should I air out a room in winter?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For a 20 m² bedroom with a 2.4 m ceiling at 20°C and 50% humidity, with one window wide open (about 5 air changes per hour) and 0°C air outside, ventilating for about 13 minutes brings CO₂ from roughly 1,500 to 800 ppm, lowers humidity from 50% to about 32% and drops the dew point from 9.3°C to 2.7°C. Enter your own room values above to get your number."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is it better to open one window or two?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A cross draft through two openings (about 12 air changes per hour) clears the example room in about 6 minutes; one window wide open (about 5 air changes per hour) takes about 13 minutes; a tilted window (about 2 air changes per hour) takes about 32 minutes. In winter, a short wide-open burst loses less heat for the same amount of fresh air. Real air exchange depends on wind, window size and how the openings are arranged."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Won't airing out dry the room too much?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Cold outdoor air holds little moisture: at 0°C and 80% humidity it carries about 3.9 g/m³ of water, against about 8.6 g/m³ at 20°C and 50%. If the room ends up drier than you like after airing, use the humidifier run-time calculator to see how long a humidifier takes to bring it back to 45%."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does my window fog up in winter?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Window glass fogs when the indoor dew point is higher than the glass surface temperature. In the example room the estimated glass temperature is about 11°C and the dew point starts at 9.3°C, which is close enough for condensation to form. Airing lowers the dew point to about 2.7°C, well below the glass temperature. This is general guidance, not medical advice. For dew point and mold risk in more detail, see the humidity calculator."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../" aria-label="Sleep Micro Tools — home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor" opacity=".14"/><path d="M16 4a8 8 0 0 0 12 12 12 12 0 1 1-12-12Z" fill="currentColor"/><circle cx="23" cy="9" r="1.6" fill="currentColor"/></svg>
+        <span class="brand-name">Sleep Micro Tools</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="humidity-calc.html">Humidity</a>
+        <a href="humidifier-runtime.html">Humidifier</a>
+        <a href="airout-timer.html" aria-current="page">Air Out</a>
+        <a href="sleep-type.html">Sleep Quiz</a>
+        <a href="sleep-cycle.html">Sleep Cycle</a>
+        <a href="caffeine-cutoff.html">Caffeine</a>
+        <span class="lang-switch" role="group" aria-label="Language">
+          <a href="airout-timer.html" lang="en" aria-current="true">EN</a>
+          <a href="../ja/airout-timer.html" lang="ja" data-set-lang="ja">日本語</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Free tool · No sign-up</p>
+      <h1>Winter Air-Out Timer</h1>
+      <p class="lead">Stuffy bedroom? Enter your room and the weather outside to see how many minutes to air it out — then start the countdown and close the window at zero.</p>
+    </section>
+
+    <div class="tool-layout">
+      <section class="card" aria-labelledby="inputs-title">
+        <h2 id="inputs-title" class="card-title">Your room &amp; the weather</h2>
+        <div class="fields">
+          <div class="field">
+            <div class="field-head">
+              <label for="area" id="area-label">Room area (m²)</label>
+              <div class="seg" id="area-toggle" role="group" aria-label="Area unit">
+                <button type="button" id="area-unit-m2" aria-pressed="true">m²</button>
+                <button type="button" id="area-unit-ft2" aria-pressed="false">sq ft</button>
+              </div>
+            </div>
+            <input type="number" id="area" value="20" inputmode="decimal" step="0.5" min="3" max="200" autocomplete="off">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <div class="field-head"><label for="height">Ceiling height (m)</label></div>
+              <input type="number" id="height" value="2.4" inputmode="decimal" step="0.1" min="1.8" max="4" autocomplete="off">
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="tin" id="tin-label">Indoor temperature (°C)</label>
+                <div class="seg" id="temp-toggle" role="group" aria-label="Temperature unit">
+                  <button type="button" id="temp-unit-c" aria-pressed="true">°C</button>
+                  <button type="button" id="temp-unit-f" aria-pressed="false">°F</button>
+                </div>
+              </div>
+              <input type="number" id="tin" value="20" inputmode="decimal" step="0.5" min="5" max="40" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="rh">Indoor humidity</label>
+              <output class="range-val" id="rh-out" for="rh">50%</output>
+            </div>
+            <input type="range" id="rh" min="20" max="95" step="1" value="50">
+            <div class="range-ends" aria-hidden="true"><span>20%</span><span class="range-goal">After airing: 40%</span><span>95%</span></div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="tout" id="tout-label">Outdoor temperature (°C)</label></div>
+            <input type="number" id="tout" value="0" inputmode="decimal" step="0.5" min="-30" max="35" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <div class="field-head">
+              <label for="rhout">Outdoor humidity</label>
+              <output class="range-val" id="rhout-out" for="rhout">80%</output>
+            </div>
+            <input type="range" id="rhout" min="20" max="100" step="1" value="80">
+            <div class="range-ends" aria-hidden="true"><span>20%</span><span>Winter outside is often 70–90%</span><span>100%</span></div>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="ach">Window opening (air changes per hour)</label></div>
+            <select id="ach">
+              <option value="2">Window tilted — about 2 air changes/h</option>
+              <option value="5" selected>One window wide open — about 5 air changes/h</option>
+              <option value="12">Cross draft (two openings) — about 12 air changes/h</option>
+              <option value="custom">Custom — enter air changes/h below</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="ach-custom">Air changes per hour (ACH)</label></div>
+            <input type="number" id="ach-custom" value="5" inputmode="decimal" step="0.5" min="0.5" max="30" autocomplete="off">
+          </div>
+        </div>
+        <p class="field-note">Air changes per hour (ACH) is a rough assumption for how many times the room's air is swapped each hour: a tilted window is about 2, a single wide-open window about 5, and a cross draft through two openings about 12. Real exchange depends on wind, window size and layout. Cold outdoor air holds little moisture even at high humidity. Fixed assumptions: outdoor CO₂ 420 ppm, closed-bedroom CO₂ 1,500 ppm, target CO₂ 800 ppm, humidity goal 40%.</p>
+      </section>
+
+      <section class="card results" aria-labelledby="results-title">
+        <h2 id="results-title" class="card-title">Your air-out plan</h2>
+
+        <div class="main-result">
+          <span class="stat-label" id="rec-label">Ventilate for</span>
+          <div class="rec-value" id="rec-value">13 minutes</div>
+          <p class="stat-sub" id="rec-sub">One window wide open (5 air changes/h) · CO₂ about 1,500 → 800 ppm</p>
+          <p class="field-note" id="rec-hint">Open wider than this and it's faster — a cross draft (two openings) does it in about 6 min.</p>
+        </div>
+
+        <div class="risk-panel" aria-live="polite">
+          <span class="stat-label">Window condensation risk · before → after</span>
+          <div class="cond-row" id="cond-badges">
+            <span class="badge badge-lg" id="cond-before" data-level="moderate">Moderate</span>
+            <span class="cond-arrow" aria-hidden="true">→</span>
+            <span class="badge badge-lg" id="cond-after" data-level="low">Low</span>
+          </div>
+          <p class="risk-desc" id="cond-desc">Dew point 9.3°C → 2.7°C (estimated window glass 11.0°C) — window-fogging risk: Moderate → Low.</p>
+          <p class="risk-desc" id="cond-warn" hidden>Outdoor air holds more moisture than your room — airing won't dry it.</p>
+          <p class="field-note"><a href="humidity-calc.html">Check your dew point &amp; window condensation risk →</a></p>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">Humidity after</div>
+            <div class="stat-value" id="rh-after-value">50% → 32%</div>
+            <div class="stat-sub" id="rh-after-sub">once the room warms back to 20°C</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Dew point</div>
+            <div class="stat-value" id="dew-value">9.3°C → 2.7°C</div>
+            <div class="stat-sub" id="dew-sub">estimate · estimated window glass 11.0°C</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">CO₂ after</div>
+            <div class="stat-value" id="co2-value">≈ 800 ppm</div>
+            <div class="stat-sub" id="co2-sub">estimated from ~1,500 ppm (closed bedroom)</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Moisture removed</div>
+            <div class="stat-value" id="moisture-value">0.15 L</div>
+            <div class="stat-sub" id="moisture-sub">moisture lost from the room air, as liquid water</div>
+          </div>
+          <div class="stat stat--wide">
+            <div class="stat-label">Heat going out (reference)</div>
+            <div class="stat-value" id="heat-value">≈ 0.35 kWh</div>
+            <div class="stat-sub" id="heat-sub">reference only — heat carried out with the vented air</div>
+          </div>
+        </div>
+
+        <div class="timer-panel" id="timer-panel">
+          <span class="stat-label" id="timer-label">Countdown timer</span>
+          <span class="timer-clock" id="timer-clock" role="timer" aria-label="Countdown">13:00</span>
+          <div class="timer-track" aria-hidden="true"><div class="timer-bar" id="timer-bar"></div></div>
+          <div class="timer-btns">
+            <button type="button" class="btn btn-primary" id="timer-start">Start 13-min timer</button>
+            <button type="button" class="btn btn-ghost" id="timer-reset">Reset</button>
+          </div>
+          <label class="timer-sound" for="timer-sound"><input type="checkbox" id="timer-sound" checked> Beep &amp; vibrate when done</label>
+          <p class="timer-status" id="timer-status" aria-live="polite">Ready — open the window, then press start.</p>
+        </div>
+
+        <p class="field-note" id="after-link"><a id="humidifier-link" href="humidifier-runtime.html?area=20&amp;height=2.4&amp;temp=20&amp;rh=32&amp;target=45&amp;out=250&amp;ach=0.5">Room dried out? See how long a humidifier takes to bring it back →</a></p>
+
+        <div class="action-row">
+          <a class="btn btn-ghost btn-sm" id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer">Share this result on X</a>
+        </div>
+        <p class="field-note" id="results-note">The share link carries your inputs only — no personal data.</p>
+      </section>
+    </div>
+
+    <section class="card cross-link" aria-label="More tools">
+      <h2 class="card-title">Also in Sleep Micro Tools</h2>
+      <p class="tool-desc">Aired the room out and now it feels dry? Add the moisture back, or look closer at dew point and condensation.</p>
+      <p class="card-cta"><a href="humidity-calc.html">Bedroom Humidity, Dew Point &amp; Dehumidifier Cost Calculator →</a></p>
+      <p class="card-cta"><a href="humidifier-runtime.html">Humidifier Run Time &amp; Water Calculator →</a></p>
+      <p class="card-cta"><a href="sleep-cycle.html">Sleep Cycle &amp; Bedtime Calculator →</a></p>
+      <p class="card-cta"><a href="caffeine-cutoff.html">Caffeine Half-Life &amp; Bedtime Cutoff Calculator →</a></p>
+      <p class="card-cta"><a href="sleep-type.html">1-Minute Sleep &amp; Burnout Type Quiz →</a></p>
+      <p class="card-cta"><a href="../">All Sleep Micro Tools →</a></p>
+      <p class="kit-quiet">Prefer it on paper? <a href="https://sleepmicrotools.gumroad.com/l/sleep-reset-kit?utm_source=sleepmicrotools&amp;utm_medium=tool_footer&amp;utm_campaign=sleep_reset_kit_v1_1" target="_blank" rel="noopener noreferrer">Printable 30-Day Sleep Reset Kit ($14) →</a></p>
+    </section>
+
+    <section class="card tips" aria-labelledby="about-title">
+      <h2 id="about-title" class="card-title">How the winter air-out time is worked out</h2>
+      <ul>
+        <li><span><strong>Air is treated as well mixed:</strong> each air change replaces part of the room's air, so a gas or vapour approaches outdoor levels on the curve C(t) = C_out + (C_in − C_out) × e^(−ACH·t). With outdoor CO₂ at 420 ppm and a closed bedroom starting near 1,500 ppm, reaching 800 ppm at 5 air changes per hour takes ln(1,080 ÷ 380) ÷ 5 = 0.21 hours, about 12.5 minutes — rounded up to 13.</span></li>
+        <li><span><strong>Moisture follows the same curve:</strong> absolute humidity (g/m³) falls from 8.6 to the 40% goal of about 6.9 in roughly 5.4 minutes at the same 5 ACH, because 0°C air at 80% outside holds only about 3.9 g/m³. CO₂ therefore sets the timer, and the larger of the two times is used.</span></li>
+        <li><span><strong>Short and wide beats long and narrow:</strong> the same fresh air in less time means less heat leaves with it. Heat going out is a reference figure only: 1.2 kg/m³ × 1.005 kJ/kg·K × room volume × ACH × minutes × (indoor − outdoor), which is about 0.35 kWh for the example room.</span></li>
+        <li><span><strong>Dew point and window glass:</strong> the estimated inner glass temperature is outdoor + 0.55 × (indoor − outdoor) for typical double glazing, the same estimate used by the humidity calculator. Windows fog when the indoor dew point rises above the glass temperature; in the example it starts at 9.3°C against a glass surface near 11°C, and airing brings it down to about 2.7°C.</span></li>
+        <li><span><strong>One window or two:</strong> a cross draft through two openings is much faster than one tilted window — 6 minutes against 32 for the example room — but the real air-change rate depends on wind, window size and how the openings are arranged.</span></li>
+        <li><span><strong>Treat it as a guide:</strong> these are well-mixed estimates with a fixed closed-bedroom CO₂ assumption (1,500 ppm). Furniture, open doors, people and cooking all change the real numbers, so adjust for your own room.</span></li>
+      </ul>
+    </section>
+
+    <section class="card faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="card-title">Frequently asked questions</h2>
+      <h3>How long should I air out a room in winter?</h3>
+      <p>For a 20 m² bedroom with a 2.4 m ceiling at 20°C and 50% humidity, with one window wide open (about 5 air changes per hour) and 0°C air outside, ventilating for about 13 minutes brings CO₂ from roughly 1,500 to 800 ppm, lowers humidity from 50% to about 32% and drops the dew point from 9.3°C to 2.7°C. Enter your own room values above to get your number.</p>
+      <h3>Is it better to open one window or two?</h3>
+      <p>A cross draft through two openings (about 12 air changes per hour) clears the example room in about 6 minutes; one window wide open (about 5 air changes per hour) takes about 13 minutes; a tilted window (about 2 air changes per hour) takes about 32 minutes. In winter, a short wide-open burst loses less heat for the same amount of fresh air. Real air exchange depends on wind, window size and how the openings are arranged.</p>
+      <h3>Won't airing out dry the room too much?</h3>
+      <p>Cold outdoor air holds little moisture: at 0°C and 80% humidity it carries about 3.9 g/m³ of water, against about 8.6 g/m³ at 20°C and 50%. If the room ends up drier than you like after airing, use the humidifier run-time calculator to see how long a humidifier takes to bring it back to 45%.</p>
+      <h3>Why does my window fog up in winter?</h3>
+      <p>Window glass fogs when the indoor dew point is higher than the glass surface temperature. In the example room the estimated glass temperature is about 11°C and the dew point starts at 9.3°C, which is close enough for condensation to form. Airing lowers the dew point to about 2.7°C, well below the glass temperature. This is general guidance, not medical advice. For dew point and mold risk in more detail, see the humidity calculator.</p>
+    </section>
+
+    <section class="notes" aria-label="Notes and assumptions">
+      <p>How it works: air is treated as well mixed, C(t) = C_out + (C_in − C_out) × e^(−ACH·t). Saturation vapour pressure es(T) = 6.112 × exp(17.62 × T / (243.12 + T)) hPa; absolute humidity AH = 216.7 × (RH/100 × es) / (273.15 + T) g/m³; dew point from gamma = ln(RH/100) + 17.62 × T / (243.12 + T) and Td = 243.12 × gamma / (17.62 − gamma), or the same with vapour pressure e = AH × (273.15 + T) / 216.7 after airing. Estimated window-glass temperature = outdoor + 0.55 × (indoor − outdoor); condensation level is high when the dew point is at or above the glass, moderate within 2.5°C below, otherwise low. Recommended time = the larger of the CO₂ time (1,500 → 800 ppm, outdoor 420 ppm) and the humidity time (down to 40% RH), rounded up to a whole minute and capped at 60. Humidity after assumes the room is back at the indoor temperature. Defaults: 20 m², 2.4 m ceiling, 20°C / 50% indoors, 0°C / 80% outdoors, one window wide open (5 ACH). 1 ft² = 0.0929 m².</p>
+      <p>This is general ventilation and humidity guidance, not medical advice. Real air exchange varies with wind, window size, insulation and layout, and the ACH values are illustrative assumptions. CO₂ figures are an estimate from a model that assumes a closed bedroom at 1,500 ppm.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-brand">Sleep Micro Tools</div>
+        <div>Free, private, in-browser tools for better nights. Nothing you type leaves your device.</div>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../">Home</a>
+        <a href="humidity-calc.html">Humidity calculator</a>
+        <a href="humidifier-runtime.html">Humidifier runtime calculator</a>
+        <a href="airout-timer.html">Winter air-out timer</a>
+        <a href="sleep-type.html">Sleep type quiz</a>
+        <a href="sleep-cycle.html">Sleep cycle calculator</a>
+        <a href="caffeine-cutoff.html">Caffeine cutoff calculator</a>
+      </nav>
+    </div>
+  </footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e0e2a3c95c504fa6a8eeefd4627fb520"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -44,6 +44,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/humidifier-runtime.html"/>
   </url>
   <url>
+    <loc>https://sleepmicrotools.github.io/sleep-micro-tools/en/airout-timer.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/airout-timer.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/airout-timer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/airout-timer.html"/>
+  </url>
+  <url>
+    <loc>https://sleepmicrotools.github.io/sleep-micro-tools/ja/airout-timer.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/airout-timer.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/airout-timer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/airout-timer.html"/>
+  </url>
+  <url>
     <loc>https://sleepmicrotools.github.io/sleep-micro-tools/en/sleep-type.html</loc>
     <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/sleep-type.html"/>
