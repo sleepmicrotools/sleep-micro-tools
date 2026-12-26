@@ -1,6 +1,6 @@
 # Sleep Micro Tools
 
-Seven small, free, 100% client-side micro-tools for better nights — static HTML, CSS and vanilla JS served from GitHub Pages. No backend, no accounts, no tracking. The only third-party request the site itself makes is a single cookieless Cloudflare Web Analytics beacon (no cookies, no personal data).
+Seven small, free, 100% client-side micro-tools for better nights, plus a small Guides section (long-form how-to articles that link into the tools) — static HTML, CSS and vanilla JS served from GitHub Pages. No backend, no accounts, no tracking. The only third-party request the site itself makes is a single cookieless Cloudflare Web Analytics beacon (no cookies, no personal data).
 
 Live: <https://sleepmicrotools.github.io/sleep-micro-tools/>
 
@@ -16,6 +16,15 @@ Live: <https://sleepmicrotools.github.io/sleep-micro-tools/>
 | Sleep cycle & bedtime calculator | `en/sleep-cycle.html` | `ja/sleep-cycle.html` |
 | Caffeine half-life & bedtime cutoff calculator | `en/caffeine-cutoff.html` | `ja/caffeine-cutoff.html` |
 
+### Guides (EN / JA)
+
+| Guide | English | 日本語 |
+| --- | --- | --- |
+| Baby wake windows by age (0–24 months) — chart, next-nap formula, day example | `en/baby-wake-windows-guide.html` | `ja/baby-wake-windows-guide.html` |
+| When to stop drinking coffee before bed — caffeine half-life math | `en/caffeine-cutoff-sleep-guide.html` | `ja/caffeine-cutoff-sleep-guide.html` |
+
+Each guide is a static article page (no calculator script): same head contract as the tool pages (canonical, hreflang en/ja/x-default, OG, inline SVG favicon, Cloudflare beacon), a visible FAQ that matches its `FAQPage` JSON-LD, a not-medical-advice disclaimer, and a cross-link card that points back into the matching calculator. The two hub pages carry a quiet `Guides` list of two links at the bottom; `wake-window.html` and `caffeine-cutoff.html` (EN + JA) link back to their guide.
+
 Landing pages: `index.html` (English; first-time Japanese-language visitors are sent to `ja/` automatically) and `ja/index.html`. A privacy policy for the Sleep Cycle New Tab Chrome extension lives at `privacy/`.
 
 ### Paid kit link (optional)
@@ -27,8 +36,9 @@ One optional outbound link points to the paid **Sleep Reset Kit ($14)** on Gumro
 | Quiz result card (inside `#view-result`, EN + JA `sleep-type.html`) | `quiz_result` |
 | Landing-page strip below the free tool grid (EN + JA hub) | `hub_card` |
 | One quiet text link at the end of the cross-link card (`sleep-cycle.html`, `caffeine-cutoff.html`, `humidifier-runtime.html`, `airout-timer.html`, `wake-window.html`, EN + JA) | `tool_footer` |
+| One quiet line at the end of the cross-link card on the caffeine cutoff guide (EN + JA `caffeine-cutoff-sleep-guide.html` only; the wake-window guides carry no promo link) | `guide_cta` |
 
-The humidity calculator and `privacy/` carry no promo link. `verify.py` allow-lists only this exact product URL + these three UTMs; every other external anchor remains forbidden.
+The humidity calculator and `privacy/` carry no promo link. `verify.py` allow-lists only this exact product URL + these four UTMs; every other external anchor remains forbidden.
 
 ## How it works
 
@@ -61,6 +71,10 @@ en/sleep-cycle.html         Tool #3 — English
 ja/sleep-cycle.html         Tool #3 — Japanese
 en/caffeine-cutoff.html     Tool #4 — English
 ja/caffeine-cutoff.html     Tool #4 — Japanese
+en/baby-wake-windows-guide.html        Guide — baby wake windows (EN)
+ja/baby-wake-windows-guide.html        Guide — baby wake windows (JA)
+en/caffeine-cutoff-sleep-guide.html    Guide — caffeine cutoff (EN)
+ja/caffeine-cutoff-sleep-guide.html    Guide — caffeine cutoff (JA)
 privacy/index.html          Privacy policy — Sleep Cycle New Tab extension
 assets/style.css            Shared styles (light + dark via prefers-color-scheme)
 assets/humidity-calc.js     Tool #1 logic + UI glue
