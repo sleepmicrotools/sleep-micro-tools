@@ -47,9 +47,11 @@ The second approved outbound link is the free **1-Page Sleep & Bedroom Quick Che
 | Where | `utm_medium` |
 | --- | --- |
 | Landing pages below the quiet Guides list (EN + JA hub) | `lead_magnet` |
-| End of the cross-link card, right after the kit-quiet line (`sleep-cycle.html`, `caffeine-cutoff.html`, `wake-window.html`, `airout-timer.html`, EN + JA) | `lead_magnet` |
+| Bottom of the results card, directly below the result box (EN `wake-window.html`) | `lead_magnet` |
+| Inside the quiz result card, after the $14 Kit CTA (EN `sleep-type.html`) | `lead_magnet` |
+| End of the cross-link card, right after the kit-quiet line (`sleep-cycle.html`, `caffeine-cutoff.html`, JA `wake-window.html`, `airout-timer.html`, EN + JA) | `lead_magnet` |
 
-Every checklist link carries `utm_source=sleepmicrotools&utm_medium=lead_magnet&utm_campaign=free_checklist` and `target="_blank" rel="noopener noreferrer"`. The humidity calculator, sleep-type quiz, guides and `privacy/` carry no checklist link.
+Every checklist link carries `utm_source=sleepmicrotools&utm_medium=lead_magnet&utm_campaign=free_checklist` and `target="_blank" rel="noopener noreferrer"`. The humidity calculator, the Japanese sleep-type quiz, guides and `privacy/` carry no checklist link.
 
 ### Installable (PWA)
 
@@ -66,7 +68,7 @@ Every checklist link carries `utm_source=sleepmicrotools&utm_medium=lead_magnet&
 - **Sleep cycle calculator** — `bedtime = wake-up time − (cycles × cycle length + fall-asleep latency)`; `wake-up = bedtime + latency + cycles × cycle length`. Defaults: 90-minute cycles (80–110), 15-minute latency (0–60), 6/5/4/3 cycles for a set wake time and 4/5/6 cycles for "sleep now". Each bedtime is marked next / upcoming / passed against the current time.
 - **Caffeine cutoff calculator** — first-order decay `C(t) = C₀ × 0.5^(t / t½)` with an adjustable 3–7 h half-life (default 5 h), up to three drinks from presets (coffee 95 mg, espresso 75, green tea 30, black tea 50, energy drink 80, cola 35, decaf 5) or a custom mg amount, remaining mg at bedtime, a "mostly cleared" 30 mg threshold (low < 30 ≤ moderate < 60 ≤ high), the recommended cutoff time (`t½ × log₂(total / 30)` hours before bed) and an inline SVG decay curve with intake markers.
 - Pure calculation helpers are exposed on `globalThis.HumidityCalc`, `globalThis.HumidifierRuntime`, `globalThis.AiroutTimer`, `globalThis.WakeWindowCalc`, `globalThis.SleepTypeQuiz`, `globalThis.SleepCycleCalc` and `globalThis.CaffeineCalc` so they can be tested outside the browser.
-- New tool pages include visible FAQ sections with matching `FAQPage` JSON-LD.
+- New tool pages include visible FAQ sections with matching `FAQPage` JSON-LD. The English hub (`index.html`) and the English sleep-type quiz (`en/sleep-type.html`) also carry a short 3-question FAQ with matching JSON-LD, and the 3 CTR-tuned pages (`index.html`, `en/sleep-type.html`, `en/wake-window.html`) open with a 2-line core answer (`.quick-answer`) right under the h1.
 
 ## Structure
 

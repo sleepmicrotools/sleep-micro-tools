@@ -298,6 +298,28 @@ h1 {
   font-size: clamp(0.98rem, 2.6vw, 1.1rem);
 }
 
+/* Top 2-line core answer: a short, quiet summary right under the h1 */
+.quick-answer {
+  max-width: 68ch;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--brand);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--brand-soft);
+  color: var(--ink);
+  font-size: clamp(0.94rem, 2.4vw, 1.02rem);
+  line-height: 1.5;
+}
+
+.quick-answer strong {
+  color: var(--brand-strong);
+}
+
+/* FAQ card at the bottom of the English hub */
+.hub-faq {
+  margin-top: 20px;
+}
+
 .card {
   padding: clamp(16px, 3.5vw, 24px);
   border: 1px solid var(--line);
