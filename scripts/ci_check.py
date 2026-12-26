@@ -72,6 +72,11 @@ REQUIRED = [
     "assets/sleep-cycle.js",
     "assets/caffeine-cutoff.js",
     "assets/lang.js",
+    "assets/icon-192.png",
+    "assets/icon-512.png",
+    "assets/icon-maskable-512.png",
+    "assets/apple-touch-icon.png",
+    "manifest.webmanifest",
     "sitemap.xml",
     "robots.txt",
     ".nojekyll",
@@ -311,6 +316,55 @@ def test_sitemap_beacon() -> list[str]:
     return urls
 
 
+def test_manifest() -> None:
+    """Web App Manifest + icon files + <link rel="manifest"> on every HTML page."""
+    mpath = os.path.join(ROOT, "manifest.webmanifest")
+    try:
+        m = json.loads(open(mpath, encoding="utf-8").read())
+        parsed = True
+    except Exception as exc:  # noqa: BLE001
+        parsed = False
+        check("manifest.webmanifest parses as JSON", False, str(exc))
+    if not parsed:
+        return
+    core = all(m.get(k) for k in ("name", "short_name", "start_url", "display", "theme_color", "background_color", "icons"))
+    check(
+        "manifest.webmanifest has name, short_name, start_url, display, colors and icons",
+        core and m.get("display") == "standalone",
+        "display=%s start_url=%s icons=%d" % (m.get("display"), m.get("start_url"), len(m.get("icons") or [])),
+    )
+    missing_icons = []
+    sizes = set()
+    for icon in m.get("icons") or []:
+        sizes.add(icon.get("sizes"))
+        src = icon.get("src", "")
+        relp = src[len("/sleep-micro-tools/"):] if src.startswith("/sleep-micro-tools/") else src
+        if not os.path.isfile(os.path.join(ROOT, relp)):
+            missing_icons.append(src)
+    check(
+        "manifest icon files exist (192, 512, maskable 512)",
+        not missing_icons and {"192x192", "512x512"} <= sizes,
+        "missing=%s sizes=%s" % (missing_icons, sorted(sizes)) if (missing_icons or not {"192x192", "512x512"} <= sizes) else "",
+    )
+
+    bad = []
+    for f in walk_files():
+        if not f.endswith(".html"):
+            continue
+        r = rel(f)
+        text = open(f, encoding="utf-8").read()
+        if 'rel="manifest"' not in text:
+            bad.append("%s: no manifest link" % r)
+            continue
+        prefix = "" if r == "index.html" else "../"
+        href = prefix + "manifest.webmanifest"
+        if ('rel="manifest" href="%s"' % href) not in text:
+            bad.append("%s: manifest href != %s" % (r, href))
+        if ('rel="apple-touch-icon" href="%sassets/apple-touch-icon.png"' % prefix) not in text:
+            bad.append("%s: apple-touch-icon missing" % r)
+    check("every HTML page links manifest.webmanifest + apple-touch-icon", not bad, "; ".join(bad[:5]))
+
+
 def test_forbidden_hangul() -> None:
     forbidden_hits = []
     hangul_hits = []
@@ -407,6 +461,7 @@ def main() -> int:
         return 2
     test_inventory()
     test_sitemap_beacon()
+    test_manifest()
     test_forbidden_hangul()
     inline_scripts = test_html()
     test_inline_js(inline_scripts)

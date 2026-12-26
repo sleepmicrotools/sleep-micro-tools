@@ -40,6 +40,22 @@ One optional outbound link points to the paid **Sleep Reset Kit ($14)** on Gumro
 
 The humidity calculator and `privacy/` carry no promo link. `verify.py` allow-lists only this exact product URL + these four UTMs; every other external anchor remains forbidden.
 
+### Free $0 checklist (lead magnet)
+
+The second approved outbound link is the free **1-Page Sleep & Bedroom Quick Checklist** on Gumroad (`https://sleepmicrotools.gumroad.com/l/sleep-checklist`, $0+ pay-what-you-want, 1-page A4 PDF, email delivery). One quiet line (`.free-checklist`) sits on:
+
+| Where | `utm_medium` |
+| --- | --- |
+| Landing pages below the quiet Guides list (EN + JA hub) | `lead_magnet` |
+| End of the cross-link card, right after the kit-quiet line (`sleep-cycle.html`, `caffeine-cutoff.html`, `wake-window.html`, `airout-timer.html`, EN + JA) | `lead_magnet` |
+
+Every checklist link carries `utm_source=sleepmicrotools&utm_medium=lead_magnet&utm_campaign=free_checklist` and `target="_blank" rel="noopener noreferrer"`. The humidity calculator, sleep-type quiz, guides and `privacy/` carry no checklist link.
+
+### Installable (PWA)
+
+- `manifest.webmanifest` (name `Sleep Micro Tools`, `display: standalone`, `start_url` / `scope` `/sleep-micro-tools/`, theme `#4f46e5`, icons 192/512 + maskable 512 from the inline SVG favicon's moon mark). All 21 pages link it plus `assets/apple-touch-icon.png` (180×180).
+- One quiet line (`.a2hs-note`) at the bottom of the footer on the 2 hubs + 14 tool pages: in the browser menu choose “Add to Home screen” (or “Install app”); Japanese pages mirror it with 「ホーム画面に追加」／「アプリをインストール」. Guides and `privacy/` carry no hint line. No popups, banners or install prompts exist on the site.
+
 ## How it works
 
 - **Baby wake window & nap calculator** — 10 age bands from 0–1 month to 18–24 months, each with a wake-window range (low / high / mid-range typical window), a typical nap length and typical naps per day: 0–1m 35–60 min · 1–2m 45–75 · 2–3m 60–90 · 3–4m 75–120 · 4–6m 105–150 · 6–8m 150–180 · 8–10m 180–210 · 10–12m 180–240 · 12–18m 240–360 · 18–24m 270–360. Inputs: age band, last wake-up time (`type=time`, default 07:00) and optional naps done today (0–6). Next nap window = last wake-up + low end .. + high end (typical start = + mid-range window); remaining naps = max(0, typical naps − naps done); each nap runs mid-range window after the previous wake time for a typical nap length; bedtime = end of the last remaining nap (or the last wake-up) + mid-range window, with a range from + low end to + high end; estimated morning wake-up = last wake-up − naps done × (mid-range window + typical nap length); typical awake time = (typical naps + 1) × mid-range window. Under 3 months (`roundTheClock`) sleep is spread over 24 hours, so the next three sleep windows are listed and no bedtime is estimated. Results: wake-window range, next nap window, a day timeline, typical naps / nap length / bedtime / awake time, a one-tap Copy result button (Clipboard API + `execCommand` fallback, textarea fallback) and a Share on X link. Share link carries `?age=&wake=&naps=`. General reference only, not medical advice — the visible disclaimer, FAQ and notes say so.
@@ -86,6 +102,11 @@ assets/sleep-cycle.js       Tool #3 logic + UI glue
 assets/caffeine-cutoff.js   Tool #4 logic + chart + UI glue
 assets/lang.js              Remembers the visitor's EN / 日本語 choice
 assets/og.png               Social preview image (1200×630)
+assets/icon-192.png         PWA icon (192×192)
+assets/icon-512.png         PWA icon (512×512)
+assets/icon-maskable-512.png PWA maskable icon (512×512, full-bleed)
+assets/apple-touch-icon.png apple-touch-icon (180×180, full-bleed)
+manifest.webmanifest        Web App Manifest (standalone, /sleep-micro-tools/)
 sitemap.xml, robots.txt     Technical SEO
 indexnow key .txt file      IndexNow key file (search-engine ping)
 .github/workflows/ci.yml    GitHub Actions: static checks + IndexNow ping on push to main
