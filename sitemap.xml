@@ -99,4 +99,18 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/caffeine-cutoff.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/caffeine-cutoff.html"/>
   </url>
+  <url>
+    <loc>https://sleepmicrotools.github.io/sleep-micro-tools/en/wake-window.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/wake-window.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/wake-window.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/wake-window.html"/>
+  </url>
+  <url>
+    <loc>https://sleepmicrotools.github.io/sleep-micro-tools/ja/wake-window.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/wake-window.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/wake-window.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/wake-window.html"/>
+  </url>
 </urlset>

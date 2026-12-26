@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sleep Micro Tools｜睡眠周期・カフェイン・湿度・加湿器・換気の無料ツール</title>
-  <meta name="description" content="登録不要・ブラウザだけで動く無料ツール6選。寝室の湿度・露点・結露リスク・除湿器の電気代がわかる計算機、加湿器の運転時間と必要水量の計算ツール、冬の換気タイマー、1分でできる睡眠・バーンアウトタイプ診断、睡眠周期に合わせた就寝時刻の計算ツール、カフェイン半減期と就寝前カットオフの計算ツール。">
+  <title>Sleep Micro Tools｜睡眠周期・カフェイン・湿度・加湿器・換気・赤ちゃんの覚醒時間の無料ツール</title>
+  <meta name="description" content="登録不要・ブラウザだけで動く無料ツール7選。寝室の湿度・露点・結露リスク・除湿器の電気代がわかる計算機、加湿器の運転時間と必要水量の計算ツール、冬の換気タイマー、赤ちゃんの月齢別の覚醒時間（ウェイクウィンドウ）と次の昼寝・就寝目安の計算ツール、1分でできる睡眠・バーンアウトタイプ診断、睡眠周期に合わせた就寝時刻の計算ツール、カフェイン半減期と就寝前カットオフの計算ツール。">
   <link rel="canonical" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/">
   <link rel="alternate" hreflang="en" href="https://sleepmicrotools.github.io/sleep-micro-tools/">
   <link rel="alternate" hreflang="ja" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Sleep Micro Tools">
   <meta property="og:title" content="Sleep Micro Tools — 寝室と睡眠の無料ツール">
-  <meta property="og:description" content="寝室の湿度・露点・除湿器の電気代がわかる計算機、加湿器の運転時間・必要水量の計算、冬の換気タイマー、1分睡眠タイプ診断、睡眠周期・就寝時刻計算、カフェイン半減期・就寝前カットオフ計算。無料・登録不要・ブラウザ完結。">
+  <meta property="og:description" content="寝室の湿度・露点・除湿器の電気代がわかる計算機、加湿器の運転時間・必要水量の計算、冬の換気タイマー、赤ちゃんの覚醒時間・昼寝計算、1分睡眠タイプ診断、睡眠周期・就寝時刻計算、カフェイン半減期・就寝前カットオフ計算。無料・登録不要・ブラウザ完結。">
   <meta property="og:url" content="https://sleepmicrotools.github.io/sleep-micro-tools/ja/">
   <meta property="og:image" content="https://sleepmicrotools.github.io/sleep-micro-tools/assets/og.png">
   <meta property="og:locale" content="ja_JP">
@@ -40,6 +40,7 @@
         <a href="sleep-type.html">睡眠タイプ診断</a>
         <a href="sleep-cycle.html">睡眠周期</a>
         <a href="caffeine-cutoff.html">カフェイン</a>
+        <a href="wake-window.html">赤ちゃん</a>
         <span class="lang-switch" role="group" aria-label="言語">
           <a href="../" lang="en" data-set-lang="en">EN</a>
           <a href="./" lang="ja" aria-current="true">日本語</a>
@@ -52,7 +53,7 @@
     <section class="home-hero">
       <p class="eyebrow">無料・プライベート・ブラウザ完結</p>
       <h1>いい眠りのための、小さな道具。</h1>
-      <p class="lead">寝室と眠りのための、無料ミニツール6選。部屋の湿りすぎ（と除湿器の電気代）を確かめる計算機、加湿器の運転時間と必要水量の計算、冬に寝室を何分換気すればよいかを計る換気タイマー、1分でできる睡眠タイプ診断、睡眠周期に合わせた就寝時刻の計算、そして就寝時にカフェインがどれだけ残るかの計算。登録もダウンロードも不要で、すべてブラウザの中で動きます。</p>
+      <p class="lead">寝室と眠りのための、無料ミニツール7選。部屋の湿りすぎ（と除湿器の電気代）を確かめる計算機、加湿器の運転時間と必要水量の計算、冬に寝室を何分換気すればよいかを計る換気タイマー、赤ちゃんの月齢別の覚醒時間と次の昼寝・就寝目安の計算、1分でできる睡眠タイプ診断、睡眠周期に合わせた就寝時刻の計算、そして就寝時にカフェインがどれだけ残るかの計算。登録もダウンロードも不要で、すべてブラウザの中で動きます。</p>
     </section>
 
     <section aria-label="ツール">
@@ -116,6 +117,16 @@
           <p class="tool-desc">部屋の広さと外気の条件から、冬に寝室を何分換気すればよいかを計算。カウントダウンタイマー付きで、換気後の湿度・露点・結露リスクの変化もわかります。</p>
           <span class="card-cta">タイマーをひらく →</span>
         </a>
+
+        <a class="tool-card tool-card--baby" href="wake-window.html">
+          <span class="tool-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="13.2" r="7.4"/><path d="M8.7 12.3c.8.9 1.8.9 2.6 0M12.7 12.3c.8.9 1.8.9 2.6 0"/><path d="M10.3 16.3c1.1.8 2.3.8 3.4 0"/><path d="M9.4 6.2c.5-1.5 1.5-2.3 2.9-2.6"/></svg>
+          </span>
+          <p class="tool-tag">計算ツール</p>
+          <h2 class="tool-title">赤ちゃんの覚醒時間・昼寝計算ツール</h2>
+          <p class="tool-desc">月齢と最後に起きた時刻から、覚醒時間（ウェイクウィンドウ）の目安、次の昼寝の時間帯、その日の流れと就寝目安を計算します。</p>
+          <span class="card-cta">計算機をひらく →</span>
+        </a>
       </div>
 
       <ul class="features" aria-label="Sleep Micro Tools の特徴">
@@ -146,6 +157,7 @@
         <a href="humidity-calc.html">湿度・電気代計算機</a>
         <a href="humidifier-runtime.html">加湿器の運転時間計算</a>
         <a href="airout-timer.html">冬の換気タイマー</a>
+        <a href="wake-window.html">赤ちゃんの覚醒時間計算</a>
         <a href="sleep-type.html">睡眠タイプ診断</a>
         <a href="sleep-cycle.html">睡眠周期計算</a>
         <a href="caffeine-cutoff.html">カフェイン計算</a>

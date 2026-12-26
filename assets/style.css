@@ -19,6 +19,8 @@
   --violet-soft: #f0eafe;
   --sky: #0369a1;
   --sky-soft: #e0f2fe;
+  --rose: #b0356f;
+  --rose-soft: #fbe6f1;
   --ok: #157a45;
   --ok-bg: #dff5e8;
   --warn: #8a5a00;
@@ -55,6 +57,8 @@
     --violet-soft: #2a2150;
     --sky: #7dd3fc;
     --sky-soft: #0c2b40;
+    --rose: #f39ac9;
+    --rose-soft: #3a1b2d;
     --ok: #6ee7a8;
     --ok-bg: #0f3524;
     --warn: #f5cf72;
@@ -390,6 +394,11 @@ h1 {
 .tool-card--airout .tool-icon {
   background: var(--ok-bg);
   color: var(--ok);
+}
+
+.tool-card--baby .tool-icon {
+  background: var(--rose-soft);
+  color: var(--rose);
 }
 
 .tool-tag {
@@ -1876,6 +1885,93 @@ input[type="range"] {
 
 .timer-panel.is-done .timer-clock {
   color: var(--ok);
+}
+
+/* ---------- Baby wake window & nap calculator (Tool #7) ---------- */
+
+.next-panel {
+  display: grid;
+  gap: 2px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px dashed var(--line-2);
+}
+
+.next-value {
+  font-size: clamp(1.7rem, 6.5vw, 2.2rem);
+}
+
+.wake-disclaimer {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line-2);
+  border-left: 4px solid var(--warn);
+  border-radius: 10px;
+  background: var(--card-2);
+  color: var(--ink-2);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.timeline {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tl-row {
+  display: grid;
+  grid-template-columns: minmax(98px, auto) minmax(0, 1fr);
+  gap: 4px 12px;
+  align-items: baseline;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card-2);
+}
+
+.tl-time {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.tl-main {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.tl-main strong {
+  font-size: 0.9rem;
+}
+
+.tl-note {
+  color: var(--ink-3);
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.tl-row.is-next {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+
+.tl-row.is-next .tl-note {
+  color: var(--ink-2);
+}
+
+.tl-row--bed {
+  border-style: dashed;
+}
+
+@media (max-width: 420px) {
+  .tl-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

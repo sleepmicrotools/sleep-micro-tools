@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>赤ちゃんの覚醒時間（ウェイクウィンドウ）・昼寝計算ツール｜月齢別の次の昼寝と就寝目安 | Sleep Micro Tools</title>
+  <meta name="description" content="赤ちゃんの月齢と最後に起きた時刻から、月齢別の覚醒時間（ウェイクウィンドウ）の目安、次の昼寝の時間帯、その日の流れと就寝目安を計算。登録不要・ブラウザ内で完結。一般的な目安で医療アドバイスではありません。">
+  <link rel="canonical" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/wake-window.html">
+  <link rel="alternate" hreflang="en" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/wake-window.html">
+  <link rel="alternate" hreflang="ja" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/wake-window.html">
+  <link rel="alternate" hreflang="x-default" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/wake-window.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%234f46e5'/%3E%3Cpath d='M32 8a16 16 0 0 0 24 24 24 24 0 1 1-24-24Z' fill='%23fff'/%3E%3Ccircle cx='47' cy='18' r='3' fill='%23fde68a'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sleep Micro Tools">
+  <meta property="og:title" content="赤ちゃんの覚醒時間（ウェイクウィンドウ）・昼寝計算ツール">
+  <meta property="og:description" content="月齢と最後に起きた時刻を入れるだけで、覚醒時間の目安・次の昼寝の時間帯・その日の流れ・就寝目安がわかります。無料・登録不要・ブラウザ完結。">
+  <meta property="og:url" content="https://sleepmicrotools.github.io/sleep-micro-tools/ja/wake-window.html">
+  <meta property="og:image" content="https://sleepmicrotools.github.io/sleep-micro-tools/assets/og.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0f1f" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/lang.js" defer></script>
+  <script src="../assets/wake-window.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ja",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "ウェイクウィンドウ（覚醒時間）とは？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "起きてから次に眠るまでの間に、赤ちゃんがご機嫌でいられる時間の目安です。医療の基準ではなく、育児睡眠ガイドでよく使われる考え方で、同じ月齢の赤ちゃんでも20〜30分以上違うことがあり、同じ赤ちゃんでも日によって変わります。月齢ごとの範囲を目安に、あくびや目をこする、ぼんやりするなどの眠気サインも合わせて見てください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "4か月の赤ちゃんの覚醒時間はどのくらい？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "4〜6か月では、昼寝と昼寝の間の覚醒時間は約1時間45分〜2時間30分、昼寝は1日3〜4回が一般的な目安です。07:00に起きて今日の昼寝がまだ0回の場合は、次の昼寝の時間帯は08:45〜09:30、就寝目安は約18:20と表示されます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "次の昼寝はいつ頃？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "最後に起きた時刻に、その月齢の覚醒時間を足して求めます。次の昼寝の時間帯は「最後に起きた時刻＋範囲の下限」から「最後に起きた時刻＋範囲の上限」までです。たとえば4〜6か月で07:00に起きた場合は08:45〜09:30。時間帯の後半に向けて部屋を暗くするなど寝る準備を始め、眠気サインが出たら早めに寝かせましょう。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "今日の昼寝がもう終わっている場合は？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "その日の昼寝回数が月齢の目安の回数に達すると、計算ツールは昼寝を追加せず、就寝の時間帯を表示します。最後に起きた時刻に覚醒時間を足した範囲です。3か月未満は昼夜の区別がまだはっきりしないため、昼寝も夜の睡眠も同じ覚醒時間の目安を使います。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "就寝目安はどうやって計算している？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "最後に起きた時刻から、残りの昼寝の回数だけ「範囲の真ん中の覚醒時間」と「ふつうの昼寝の長さ」を足していき、最後の昼寝が終わった時刻にさらに覚醒時間を足して就寝目安としています。あくまで大まかな目安なので、赤ちゃんの機嫌が良ければ早めでも遅めでも構いません。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../" aria-label="Sleep Micro Tools ホーム">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor" opacity=".14"/><path d="M16 4a8 8 0 0 0 12 12 12 12 0 1 1-12-12Z" fill="currentColor"/><circle cx="23" cy="9" r="1.6" fill="currentColor"/></svg>
+        <span class="brand-name">Sleep Micro Tools</span>
+      </a>
+      <nav class="nav" aria-label="メイン">
+        <a href="humidity-calc.html">湿度計算</a>
+        <a href="humidifier-runtime.html">加湿器</a>
+        <a href="airout-timer.html">換気</a>
+        <a href="sleep-type.html">睡眠タイプ診断</a>
+        <a href="sleep-cycle.html">睡眠周期</a>
+        <a href="caffeine-cutoff.html">カフェイン</a>
+        <a href="wake-window.html" aria-current="page">赤ちゃん</a>
+        <span class="lang-switch" role="group" aria-label="言語">
+          <a href="../en/wake-window.html" lang="en" data-set-lang="en">EN</a>
+          <a href="wake-window.html" lang="ja" aria-current="true">日本語</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <p class="eyebrow">無料ツール・登録不要</p>
+      <h1>赤ちゃんの覚醒時間・昼寝計算ツール</h1>
+      <p class="lead">赤ちゃんの月齢と最後に起きた時刻を入れると、その月齢の目安の覚醒時間（ウェイクウィンドウ）、次の昼寝の時間帯、そして就寝までの大まかな流れがわかります。</p>
+    </section>
+
+    <div class="tool-layout">
+      <section class="card" aria-labelledby="inputs-title">
+        <h2 id="inputs-title" class="card-title">赤ちゃんの一日</h2>
+        <div class="fields">
+          <div class="field">
+            <div class="field-head"><label for="age">月齢</label></div>
+            <select id="age">
+              <option value="0-1m">0〜1か月</option>
+              <option value="1-2m">1〜2か月</option>
+              <option value="2-3m">2〜3か月</option>
+              <option value="3-4m">3〜4か月</option>
+              <option value="4-6m" selected>4〜6か月</option>
+              <option value="6-8m">6〜8か月</option>
+              <option value="8-10m">8〜10か月</option>
+              <option value="10-12m">10〜12か月</option>
+              <option value="12-18m">12〜18か月</option>
+              <option value="18-24m">18〜24か月</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <div class="field-head"><label for="wake-time">最後に起きた時刻</label></div>
+              <input type="time" id="wake-time" value="07:00" autocomplete="off">
+            </div>
+            <div class="field">
+              <div class="field-head"><label for="naps-done">今日の昼寝回数</label></div>
+              <input type="number" id="naps-done" value="0" inputmode="numeric" step="1" min="0" max="6" autocomplete="off">
+            </div>
+          </div>
+        </div>
+        <p class="field-note">覚醒時間と昼寝回数は、育児睡眠ガイドでよく紹介されている目安の範囲で、医療の基準ではありません。「今日の昼寝回数」は、朝に起きてから終わった昼寝の回数です。朝起きた直後は0のままで。3か月未満は昼夜の区別がまだ曖昧で1日中こま切れに眠るため、就寝時刻は出さず、この先の睡眠の時間帯を数回分だけ表示します。</p>
+      </section>
+
+      <section class="card results" aria-labelledby="results-title">
+        <h2 id="results-title" class="card-title">覚醒時間と次の昼寝</h2>
+
+        <div class="main-result">
+          <span class="stat-label" id="ww-label">覚醒時間（ウェイクウィンドウ）・4〜6か月</span>
+          <div class="rec-value" id="ww-value">1時間45分〜2時間30分</div>
+          <p class="stat-sub" id="ww-sub">4〜6か月・昼寝3〜4回/日・昼寝の長さ45〜90分</p>
+        </div>
+
+        <div class="next-panel" aria-live="polite">
+          <span class="stat-label" id="next-label">次の昼寝の目安・1回目の昼寝</span>
+          <div class="rec-value next-value" id="next-value">08:45〜09:30</div>
+          <p class="stat-sub" id="next-sub">目安の開始 約09:05・07:00に起きた場合</p>
+          <p class="field-note" id="next-hint">今日は昼寝が約3回・このあと2回、就寝は約18:20の見込みです。</p>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">昼寝の回数</div>
+            <div class="stat-value" id="naps-value">3〜4</div>
+            <div class="stat-sub" id="naps-sub">回/日（この月齢の目安）</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">昼寝の長さ</div>
+            <div class="stat-value" id="naplen-value">45〜90分</div>
+            <div class="stat-sub" id="naplen-sub">1回あたりの目安</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">就寝目安</div>
+            <div class="stat-value" id="bedtime-value">約18:20</div>
+            <div class="stat-sub" id="bedtime-sub">範囲 18:00〜18:45</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">起きている時間（合計）</div>
+            <div class="stat-value" id="awake-value">8時間20分</div>
+            <div class="stat-sub" id="awake-sub">1日に起きている合計（目安）</div>
+          </div>
+        </div>
+
+        <h3 class="sub-title">今日の流れ（目安）</h3>
+        <ol class="timeline" id="timeline">
+          <li class="tl-row tl-row--wake"><span class="tl-time">07:00</span><span class="tl-main"><strong>起きた</strong><span class="tl-note">朝の起床</span></span></li>
+          <li class="tl-row tl-row--nap is-next"><span class="tl-time">09:05〜10:05</span><span class="tl-main"><strong>昼寝 1 · 次</strong><span class="tl-note">時間帯 08:45〜09:30</span></span></li>
+          <li class="tl-row tl-row--nap"><span class="tl-time">12:10〜13:10</span><span class="tl-main"><strong>昼寝 2</strong><span class="tl-note">約1時間の昼寝</span></span></li>
+          <li class="tl-row tl-row--nap"><span class="tl-time">15:15〜16:15</span><span class="tl-main"><strong>昼寝 3</strong><span class="tl-note">約1時間の昼寝</span></span></li>
+          <li class="tl-row tl-row--bed"><span class="tl-time">18:20</span><span class="tl-main"><strong>就寝</strong><span class="tl-note">時間帯 18:00〜18:45</span></span></li>
+        </ol>
+        <p class="field-note">覚醒時間の範囲の真ん中と、月齢ごとのふつうの昼寝の長さで組み立てています。赤ちゃんの眠気サインを優先してください。</p>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-primary" id="btn-copy">結果をコピー</button>
+          <a class="btn btn-ghost btn-sm" id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer">Xでシェア</a>
+        </div>
+        <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
+        <textarea class="copy-fallback" id="copy-fallback" hidden readonly aria-label="コピー用のテキスト"></textarea>
+        <p class="field-note" id="results-note">コピー・シェア用のリンクには入力値（月齢・起床時刻・昼寝回数）だけが含まれ、個人情報は含まれません。時刻は0時をまたぐと翌日として扱います。</p>
+        <p class="wake-disclaimer" id="disclaimer">一般的な目安であり、医療アドバイスではありません。赤ちゃんの眠気サインはそれぞれ違います。気になる場合は小児科医に相談してください。</p>
+      </section>
+    </div>
+
+    <section class="card cross-link" aria-label="More tools">
+      <h2 class="card-title">Sleep Micro Tools のほかのツール</h2>
+      <p class="tool-desc">赤ちゃんの部屋の環境も大切です。赤ちゃんの部屋の湿度は40〜60%前後が目安といわれ、こもった空気は短い換気で入れ替えられます。</p>
+      <p class="card-cta"><a href="humidity-calc.html">寝室の湿度・露点・除湿器の電気代 計算ツール →</a></p>
+      <p class="card-cta"><a href="airout-timer.html">冬の換気タイマー（換気は何分？）→</a></p>
+      <p class="card-cta"><a href="sleep-cycle.html">睡眠周期・就寝時刻 計算ツール（大人・保護者の方に）→</a></p>
+      <p class="card-cta"><a href="./">ツール一覧へ →</a></p>
+      <p class="kit-quiet">紙で使いたい方は： <a href="https://sleepmicrotools.gumroad.com/l/sleep-reset-kit?utm_source=sleepmicrotools&amp;utm_medium=tool_footer&amp;utm_campaign=sleep_reset_kit_v1_1" target="_blank" rel="noopener noreferrer">印刷用・30日スリープ・リセット・キット（$14）→</a></p>
+    </section>
+
+    <section class="card tips" aria-labelledby="about-title">
+      <h2 id="about-title" class="card-title">覚醒時間（ウェイクウィンドウ）の目安と計算方法</h2>
+      <ul>
+        <li><span><strong>医療の基準ではなく、計画のための目安：</strong>ウェイクウィンドウ（覚醒時間）は「起きてから次に眠るまでにご機嫌でいられる時間」の目安で、月齢ごとに研究で決まっている数値ではありません。同じ月齢でも赤ちゃんによって20〜30分以上違うことがあり、同じ赤ちゃんでも日によって変わります。範囲は目安として使い、あくび・目をこする・ぼんやりするなどの眠気サインを優先してください。</span></li>
+        <li><span><strong>範囲の出どころ：</strong>育児睡眠ガイドでよく紹介されている目安 — 0〜1か月 35〜60分・1〜2か月 45〜75分・2〜3か月 60〜90分・3〜4か月 75〜120分・4〜6か月 1時間45分〜2時間30分・6〜8か月 2時間30分〜3時間・8〜10か月 3〜3時間30分・10〜12か月 3〜4時間・12〜18か月 4〜6時間・18〜24か月 4時間30分〜6時間。</span></li>
+        <li><span><strong>次の昼寝の時間帯：</strong>最後に起きた時刻に範囲の下限・上限を足したものです。下限は早めに寝かせてもよい時刻、上限は寝かせ遅れになりやすい時刻の目安です。</span></li>
+        <li><span><strong>その日の流れ：</strong>範囲の真ん中を「ふつうの覚醒時間」、月齢ごとのふつうの昼寝の長さを使って組み立てます。今日すでに終わった昼寝の回数を目安の回数から引き、最後の昼寝が終わった時刻にさらに覚醒時間を足したものが就寝目安です。</span></li>
+        <li><span><strong>3か月未満：</strong>昼夜の区別がまだはっきりせず1日中こま切れに眠るため、就寝時刻は出さず、この先の睡眠の時間帯を数回分だけ表示します。</span></li>
+        <li><span><strong>赤ちゃんに合わせて調整：</strong>昼寝がいつもより短かった・長かった、朝のスタートが早かった・遅かった場合は時刻がずれます。時計より赤ちゃんの様子を優先してください。</span></li>
+      </ul>
+    </section>
+
+    <section class="card faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="card-title">よくある質問</h2>
+      <h3>ウェイクウィンドウ（覚醒時間）とは？</h3>
+      <p>起きてから次に眠るまでの間に、赤ちゃんがご機嫌でいられる時間の目安です。医療の基準ではなく、育児睡眠ガイドでよく使われる考え方で、同じ月齢の赤ちゃんでも20〜30分以上違うことがあり、同じ赤ちゃんでも日によって変わります。月齢ごとの範囲を目安に、あくびや目をこする、ぼんやりするなどの眠気サインも合わせて見てください。</p>
+      <h3>4か月の赤ちゃんの覚醒時間はどのくらい？</h3>
+      <p>4〜6か月では、昼寝と昼寝の間の覚醒時間は約1時間45分〜2時間30分、昼寝は1日3〜4回が一般的な目安です。07:00に起きて今日の昼寝がまだ0回の場合は、次の昼寝の時間帯は08:45〜09:30、就寝目安は約18:20と表示されます。</p>
+      <h3>次の昼寝はいつ頃？</h3>
+      <p>最後に起きた時刻に、その月齢の覚醒時間を足して求めます。次の昼寝の時間帯は「最後に起きた時刻＋範囲の下限」から「最後に起きた時刻＋範囲の上限」までです。たとえば4〜6か月で07:00に起きた場合は08:45〜09:30。時間帯の後半に向けて部屋を暗くするなど寝る準備を始め、眠気サインが出たら早めに寝かせましょう。</p>
+      <h3>今日の昼寝がもう終わっている場合は？</h3>
+      <p>その日の昼寝回数が月齢の目安の回数に達すると、計算ツールは昼寝を追加せず、就寝の時間帯を表示します。最後に起きた時刻に覚醒時間を足した範囲です。3か月未満は昼夜の区別がまだはっきりしないため、昼寝も夜の睡眠も同じ覚醒時間の目安を使います。</p>
+      <h3>就寝目安はどうやって計算している？</h3>
+      <p>最後に起きた時刻から、残りの昼寝の回数だけ「範囲の真ん中の覚醒時間」と「ふつうの昼寝の長さ」を足していき、最後の昼寝が終わった時刻にさらに覚醒時間を足して就寝目安としています。あくまで大まかな目安なので、赤ちゃんの機嫌が良ければ早めでも遅めでも構いません。</p>
+    </section>
+
+    <section class="notes" aria-label="計算の条件">
+      <p>計算方法：次の昼寝の下限 ＝ 最後に起きた時刻 ＋ 範囲の下限、上限 ＝ 最後に起きた時刻 ＋ 範囲の上限、目安の開始 ＝ 最後に起きた時刻 ＋ 範囲の真ん中。残りの昼寝回数 ＝ max(0, 月齢の目安の昼寝回数 − 今日の昼寝回数)。各昼寝は「前の起床時刻 ＋ 真ん中の覚醒時間」から「ふつうの昼寝の長さ」だけ続くものとし、就寝（目安）＝ 最後の昼寝が終わった時刻（残りの昼寝がなければ最後に起きた時刻）＋ 真ん中の覚醒時間、範囲は ＋下限〜＋上限。朝の起床時刻の推定 ＝ 最後に起きた時刻 −（今日の昼寝回数 ×（真ん中の覚醒時間 ＋ ふつうの昼寝の長さ））。1日に起きている合計 ＝（目安の昼寝回数 ＋ 1）× 真ん中の覚醒時間。3か月未満は昼夜の区別がまだ曖昧なため、この先3回分の睡眠の時間帯だけを表示し、就寝時刻は出しません。時刻は24時間制の現地時刻で、0時をまたぐ場合は翌日として丸めています。初期値は4〜6か月・07:00・昼寝0回。</p>
+      <p>これは一般的な睡眠計画の参考情報であり、医療アドバイスではありません。覚醒時間の範囲は育児睡眠ガイドで紹介されている慣習的な目安で、臨床的な基準や診断ではありません。赤ちゃんの眠気サインや必要な睡眠はそれぞれ違います。睡眠・授乳・発育の気がかりは小児科医に相談してください。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-brand">Sleep Micro Tools</div>
+        <div>ブラウザだけで動く、無料の寝室・睡眠ツール。入力したデータは端末の外に出ません。</div>
+      </div>
+      <nav class="footer-links" aria-label="フッター">
+        <a href="./">ホーム</a>
+        <a href="humidity-calc.html">湿度・電気代計算機</a>
+        <a href="humidifier-runtime.html">加湿器の運転時間計算</a>
+        <a href="airout-timer.html">冬の換気タイマー</a>
+        <a href="wake-window.html">赤ちゃんの覚醒時間計算</a>
+        <a href="sleep-type.html">睡眠タイプ診断</a>
+        <a href="sleep-cycle.html">睡眠周期計算</a>
+        <a href="caffeine-cutoff.html">カフェイン計算</a>
+      </nav>
+    </div>
+  </footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e0e2a3c95c504fa6a8eeefd4627fb520"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

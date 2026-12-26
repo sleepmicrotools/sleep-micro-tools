@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baby Wake Window &amp; Nap Calculator — Next Nap &amp; Bedtime by Age | Sleep Micro Tools</title>
+  <meta name="description" content="Free baby wake window calculator: enter your baby's age, last wake-up time and naps done today to see the typical wake window, the next nap window, a simple day schedule and an estimated bedtime. 100% in your browser — general reference only, not medical advice.">
+  <link rel="canonical" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/wake-window.html">
+  <link rel="alternate" hreflang="en" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/wake-window.html">
+  <link rel="alternate" hreflang="ja" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/wake-window.html">
+  <link rel="alternate" hreflang="x-default" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/wake-window.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%234f46e5'/%3E%3Cpath d='M32 8a16 16 0 0 0 24 24 24 24 0 1 1-24-24Z' fill='%23fff'/%3E%3Ccircle cx='47' cy='18' r='3' fill='%23fde68a'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sleep Micro Tools">
+  <meta property="og:title" content="Baby Wake Window &amp; Nap Calculator — Next Nap &amp; Bedtime by Age">
+  <meta property="og:description" content="Pick your baby's age and last wake-up time to see the typical wake window, next nap window, a rough day schedule and estimated bedtime.">
+  <meta property="og:url" content="https://sleepmicrotools.github.io/sleep-micro-tools/en/wake-window.html">
+  <meta property="og:image" content="https://sleepmicrotools.github.io/sleep-micro-tools/assets/og.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0f1f" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/lang.js" defer></script>
+  <script src="../assets/wake-window.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a wake window?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A wake window is the time a baby can comfortably stay awake between one sleep and the next. It is a common planning heuristic rather than a clinical standard: babies the same age can differ by 20–30 minutes or more, and the same baby varies from day to day. Use the age range as a guide and watch for sleepy cues such as yawning, eye rubbing and staring off."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long is the wake window for a 4-month-old?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For 4–6 months, common reference ranges give about 1 h 45 m to 2 h 30 m between naps, with 3–4 naps a day. With a 07:00 wake-up and 0 naps done, this calculator shows a next nap window of 08:45–09:30 and an estimated bedtime around 18:20."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should the next nap be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add the age's wake window to the time your baby last woke up. The next nap window runs from last wake-up plus the low end of the range to last wake-up plus the high end — for example, a 4–6 month old who woke at 07:00 has a window of 08:45–09:30. Start winding down toward the end of the window, and bring the nap earlier if you see sleepy cues."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if my baby has already taken all their naps today?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When the naps done today reach the typical number for the age, the calculator stops adding naps and shows a bedtime window instead: the last wake-up plus the wake window. Under 3 months, sleep is still spread around the clock, so any sleep — nap or night — uses the same window."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the bedtime estimate worked out?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Bedtime is estimated by adding the remaining typical naps after the last wake-up, using the middle of the wake window for each stretch awake and a typical nap length, then one final wake window before bed. It is a rough reference — an earlier or later bedtime is fine if your baby is coping well."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../" aria-label="Sleep Micro Tools — home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor" opacity=".14"/><path d="M16 4a8 8 0 0 0 12 12 12 12 0 1 1-12-12Z" fill="currentColor"/><circle cx="23" cy="9" r="1.6" fill="currentColor"/></svg>
+        <span class="brand-name">Sleep Micro Tools</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="humidity-calc.html">Humidity</a>
+        <a href="humidifier-runtime.html">Humidifier</a>
+        <a href="airout-timer.html">Air Out</a>
+        <a href="sleep-type.html">Sleep Quiz</a>
+        <a href="sleep-cycle.html">Sleep Cycle</a>
+        <a href="caffeine-cutoff.html">Caffeine</a>
+        <a href="wake-window.html" aria-current="page">Baby</a>
+        <span class="lang-switch" role="group" aria-label="Language">
+          <a href="wake-window.html" lang="en" aria-current="true">EN</a>
+          <a href="../ja/wake-window.html" lang="ja" data-set-lang="ja">日本語</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Free tool · No sign-up</p>
+      <h1>Baby Wake Window &amp; Nap Calculator</h1>
+      <p class="lead">Enter your baby's age and when they last woke up to see how long they can comfortably stay awake, when the next nap window opens, and a rough plan for the rest of the day through bedtime.</p>
+    </section>
+
+    <div class="tool-layout">
+      <section class="card" aria-labelledby="inputs-title">
+        <h2 id="inputs-title" class="card-title">Your baby's day</h2>
+        <div class="fields">
+          <div class="field">
+            <div class="field-head"><label for="age">Baby's age</label></div>
+            <select id="age">
+              <option value="0-1m">0–1 month</option>
+              <option value="1-2m">1–2 months</option>
+              <option value="2-3m">2–3 months</option>
+              <option value="3-4m">3–4 months</option>
+              <option value="4-6m" selected>4–6 months</option>
+              <option value="6-8m">6–8 months</option>
+              <option value="8-10m">8–10 months</option>
+              <option value="10-12m">10–12 months</option>
+              <option value="12-18m">12–18 months</option>
+              <option value="18-24m">18–24 months</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <div class="field-head"><label for="wake-time">Last wake-up time</label></div>
+              <input type="time" id="wake-time" value="07:00" autocomplete="off">
+            </div>
+            <div class="field">
+              <div class="field-head"><label for="naps-done">Naps done today</label></div>
+              <input type="number" id="naps-done" value="0" inputmode="numeric" step="1" min="0" max="6" autocomplete="off">
+            </div>
+          </div>
+        </div>
+        <p class="field-note">Wake windows and nap counts are common reference ranges from parenting sleep guides — not a clinical standard. "Naps done today" is how many naps have finished since the morning wake-up; leave it at 0 right after the morning wake-up. Under 3 months, sleep is spread around the clock, so the calculator shows the next few sleep windows instead of a bedtime.</p>
+      </section>
+
+      <section class="card results" aria-labelledby="results-title">
+        <h2 id="results-title" class="card-title">Your wake window &amp; next nap</h2>
+
+        <div class="main-result">
+          <span class="stat-label" id="ww-label">Wake window · 4–6 months</span>
+          <div class="rec-value" id="ww-value">1 h 45 m – 2 h 30 m</div>
+          <p class="stat-sub" id="ww-sub">4–6 months · 3–4 naps a day · nap length 45–90 min</p>
+        </div>
+
+        <div class="next-panel" aria-live="polite">
+          <span class="stat-label" id="next-label">Next nap window · Nap 1</span>
+          <div class="rec-value next-value" id="next-value">08:45 – 09:30</div>
+          <p class="stat-sub" id="next-sub">Typical start about 09:05 · from your 07:00 wake-up</p>
+          <p class="field-note" id="next-hint">Nap 1 of about 3 today · then bedtime around 18:20.</p>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">Typical naps</div>
+            <div class="stat-value" id="naps-value">3–4</div>
+            <div class="stat-sub" id="naps-sub">naps a day at this age</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Typical nap length</div>
+            <div class="stat-value" id="naplen-value">45–90 min</div>
+            <div class="stat-sub" id="naplen-sub">typical length of one nap</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Estimated bedtime</div>
+            <div class="stat-value" id="bedtime-value">~18:20</div>
+            <div class="stat-sub" id="bedtime-sub">range 18:00 – 18:45</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Awake time (typical)</div>
+            <div class="stat-value" id="awake-value">8 h 20 m</div>
+            <div class="stat-sub" id="awake-sub">typical awake time in the day</div>
+          </div>
+        </div>
+
+        <h3 class="sub-title">Today at a glance</h3>
+        <ol class="timeline" id="timeline">
+          <li class="tl-row tl-row--wake"><span class="tl-time">07:00</span><span class="tl-main"><strong>Wake up</strong><span class="tl-note">morning wake-up</span></span></li>
+          <li class="tl-row tl-row--nap is-next"><span class="tl-time">09:05 – 10:05</span><span class="tl-main"><strong>Nap 1 · next</strong><span class="tl-note">window 08:45 – 09:30</span></span></li>
+          <li class="tl-row tl-row--nap"><span class="tl-time">12:10 – 13:10</span><span class="tl-main"><strong>Nap 2</strong><span class="tl-note">about 1 h nap</span></span></li>
+          <li class="tl-row tl-row--nap"><span class="tl-time">15:15 – 16:15</span><span class="tl-main"><strong>Nap 3</strong><span class="tl-note">about 1 h nap</span></span></li>
+          <li class="tl-row tl-row--bed"><span class="tl-time">18:20</span><span class="tl-main"><strong>Bedtime</strong><span class="tl-note">window 18:00 – 18:45</span></span></li>
+        </ol>
+        <p class="field-note">Uses the middle of the wake window and a typical nap length for each nap; your baby's sleepy cues come first.</p>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-primary" id="btn-copy">Copy result</button>
+          <a class="btn btn-ghost btn-sm" id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer">Share on X</a>
+        </div>
+        <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
+        <textarea class="copy-fallback" id="copy-fallback" hidden readonly aria-label="Result text to copy"></textarea>
+        <p class="field-note" id="results-note">Copy and share links carry only your inputs (age, wake-up time, naps done) — no personal data. Times wrap past midnight.</p>
+        <p class="wake-disclaimer" id="disclaimer">General reference only — not medical advice. Every baby's sleep cues vary; consult a pediatrician for concerns.</p>
+      </section>
+    </div>
+
+    <section class="card cross-link" aria-label="More tools">
+      <h2 class="card-title">Also in Sleep Micro Tools</h2>
+      <p class="tool-desc">A baby's room is part of the picture too: around 40–60% relative humidity is a common comfort range for a baby's room, and stuffy air clears with a short air-out.</p>
+      <p class="card-cta"><a href="humidity-calc.html">Bedroom Humidity, Dew Point &amp; Dehumidifier Cost Calculator →</a></p>
+      <p class="card-cta"><a href="airout-timer.html">Winter Air-Out Timer — How Long to Air Out a Room →</a></p>
+      <p class="card-cta"><a href="sleep-cycle.html">Sleep Cycle &amp; Bedtime Calculator (for parents) →</a></p>
+      <p class="card-cta"><a href="../">All Sleep Micro Tools →</a></p>
+      <p class="kit-quiet">Prefer it on paper? <a href="https://sleepmicrotools.gumroad.com/l/sleep-reset-kit?utm_source=sleepmicrotools&amp;utm_medium=tool_footer&amp;utm_campaign=sleep_reset_kit_v1_1" target="_blank" rel="noopener noreferrer">Printable 30-Day Sleep Reset Kit ($14) →</a></p>
+    </section>
+
+    <section class="card tips" aria-labelledby="about-title">
+      <h2 id="about-title" class="card-title">How the calculator works</h2>
+      <ul>
+        <li><span><strong>A planning heuristic, not a clinical standard:</strong> wake windows are a common way to plan naps, and no study has pinned them down for each age. Babies the same age can differ by 20–30 minutes or more, and the same baby varies from day to day. Use the range as a window to watch for sleepy cues — yawning, eye rubbing, staring off.</span></li>
+        <li><span><strong>Where the ranges come from:</strong> common reference ranges from parenting sleep guides — 0–1 month 35–60 min · 1–2 months 45–75 min · 2–3 months 60–90 min · 3–4 months 75–120 min · 4–6 months 1 h 45 m – 2 h 30 m · 6–8 months 2 h 30 m – 3 h · 8–10 months 3 h – 3 h 30 m · 10–12 months 3 h – 4 h · 12–18 months 4 h – 6 h · 18–24 months 4 h 30 m – 6 h.</span></li>
+        <li><span><strong>Next nap window:</strong> last wake-up plus the low and high ends of the range. The fast end is the earliest you might offer a nap; the slow end is the latest before overtiredness tends to build.</span></li>
+        <li><span><strong>The rest of the day:</strong> the timeline uses the middle of the range as a typical wake window and a typical nap length for the age. Naps already done today are subtracted from the typical nap count, and bedtime is the end of the last nap plus one more wake window.</span></li>
+        <li><span><strong>Under 3 months:</strong> sleep is spread around the clock rather than split into naps and one night, so the calculator lists the next few sleep windows instead of a bedtime.</span></li>
+        <li><span><strong>Shift the times with your baby:</strong> if naps ran shorter or longer than typical, or the morning started earlier or later, the estimate moves — follow your baby's cues over the clock.</span></li>
+      </ul>
+    </section>
+
+    <section class="card faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="card-title">Frequently asked questions</h2>
+      <h3>What is a wake window?</h3>
+      <p>A wake window is the time a baby can comfortably stay awake between one sleep and the next. It is a common planning heuristic rather than a clinical standard: babies the same age can differ by 20–30 minutes or more, and the same baby varies from day to day. Use the age range as a guide and watch for sleepy cues such as yawning, eye rubbing and staring off.</p>
+      <h3>How long is the wake window for a 4-month-old?</h3>
+      <p>For 4–6 months, common reference ranges give about 1 h 45 m to 2 h 30 m between naps, with 3–4 naps a day. With a 07:00 wake-up and 0 naps done, this calculator shows a next nap window of 08:45–09:30 and an estimated bedtime around 18:20.</p>
+      <h3>When should the next nap be?</h3>
+      <p>Add the age's wake window to the time your baby last woke up. The next nap window runs from last wake-up plus the low end of the range to last wake-up plus the high end — for example, a 4–6 month old who woke at 07:00 has a window of 08:45–09:30. Start winding down toward the end of the window, and bring the nap earlier if you see sleepy cues.</p>
+      <h3>What if my baby has already taken all their naps today?</h3>
+      <p>When the naps done today reach the typical number for the age, the calculator stops adding naps and shows a bedtime window instead: the last wake-up plus the wake window. Under 3 months, sleep is still spread around the clock, so any sleep — nap or night — uses the same window.</p>
+      <h3>How is the bedtime estimate worked out?</h3>
+      <p>Bedtime is estimated by adding the remaining typical naps after the last wake-up, using the middle of the wake window for each stretch awake and a typical nap length, then one final wake window before bed. It is a rough reference — an earlier or later bedtime is fine if your baby is coping well.</p>
+    </section>
+
+    <section class="notes" aria-label="Notes and assumptions">
+      <p>How it works: next nap earliest = last wake-up + low end of the wake window; latest = last wake-up + high end; typical start = last wake-up + mid-range window. Remaining naps = max(0, typical naps − naps done today). Each nap starts at the previous wake time + mid-range window and lasts a typical nap length for the age. Bedtime (typical) = end of the last remaining nap (or the last wake-up if no naps remain) + mid-range window, with a range from + low end to + high end. Estimated morning wake-up = last wake-up − (naps done × (mid-range window + typical nap length)). Typical awake time = (typical naps + 1) × mid-range window. Under 3 months (round-the-clock sleep) the next three sleep windows are shown instead and no bedtime is estimated. All times are local wall-clock times on a 24-hour clock and wrap past midnight. Defaults: 4–6 months, 07:00 wake-up, 0 naps done.</p>
+      <p>This is general sleep-planning reference only and not medical advice. Wake-window ranges are conventions collected from parenting sleep guides, not a clinical standard or a diagnosis. Every baby's sleep cues and needs differ — talk to your pediatrician about your baby's sleep, feeding or growth.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-brand">Sleep Micro Tools</div>
+        <div>Free, private, in-browser tools for better nights. Nothing you type leaves your device.</div>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../">Home</a>
+        <a href="humidity-calc.html">Humidity calculator</a>
+        <a href="humidifier-runtime.html">Humidifier runtime calculator</a>
+        <a href="airout-timer.html">Winter air-out timer</a>
+        <a href="wake-window.html">Baby wake window calculator</a>
+        <a href="sleep-type.html">Sleep type quiz</a>
+        <a href="sleep-cycle.html">Sleep cycle calculator</a>
+        <a href="caffeine-cutoff.html">Caffeine cutoff calculator</a>
+      </nav>
+    </div>
+  </footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e0e2a3c95c504fa6a8eeefd4627fb520"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
