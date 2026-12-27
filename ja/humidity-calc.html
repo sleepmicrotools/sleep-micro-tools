@@ -268,9 +268,10 @@
 (function () {
   var btn = document.getElementById('btn-share-card');
   if (!btn) return;
-  function val(id, fallback) {
+  function val(id, fallback, min, max) {
     var v = parseFloat(document.getElementById(id).value);
-    return isFinite(v) ? v : fallback;
+    if (!isFinite(v)) v = fallback;
+    return Math.min(max, Math.max(min, v));
   }
   btn.addEventListener('click', function () {
     if (typeof ShareCard === 'undefined') return;
@@ -278,9 +279,9 @@
     var isF = !!(f && f.getAttribute('aria-pressed') === 'true');
     function toC(v) { return isF ? (v - 32) * 5 / 9 : v; }
     ShareCard.share('humidity', {
-      indoorC: toC(val('in-temp', isF ? 68 : 20)),
-      rh: val('in-rh', 55),
-      outdoorC: toC(val('out-temp', isF ? 41 : 5))
+      indoorC: toC(val('in-temp', isF ? 68 : 20, isF ? 41 : 5, isF ? 104 : 40)),
+      rh: val('in-rh', 55, 20, 95),
+      outdoorC: toC(val('out-temp', isF ? 41 : 5, isF ? -4 : -20, isF ? 113 : 45))
     }, { lang: document.documentElement.lang === 'ja' ? 'ja' : 'en' });
   });
 })();
