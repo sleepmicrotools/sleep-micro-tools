@@ -21,6 +21,8 @@
   --sky-soft: #e0f2fe;
   --rose: #b0356f;
   --rose-soft: #fbe6f1;
+  --sunset: #c2410c;
+  --sunset-soft: #ffedd5;
   --ok: #157a45;
   --ok-bg: #dff5e8;
   --warn: #8a5a00;
@@ -59,6 +61,8 @@
     --sky-soft: #0c2b40;
     --rose: #f39ac9;
     --rose-soft: #3a1b2d;
+    --sunset: #fdba74;
+    --sunset-soft: #3a2210;
     --ok: #6ee7a8;
     --ok-bg: #0f3524;
     --warn: #f5cf72;
@@ -421,6 +425,11 @@ h1 {
 .tool-card--baby .tool-icon {
   background: var(--rose-soft);
   color: var(--rose);
+}
+
+.tool-card--jetlag .tool-icon {
+  background: var(--sunset-soft);
+  color: var(--sunset);
 }
 
 .tool-tag {

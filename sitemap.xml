@@ -141,4 +141,18 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/caffeine-cutoff-sleep-guide.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/caffeine-cutoff-sleep-guide.html"/>
   </url>
+  <url>
+    <loc>https://sleepmicrotools.github.io/sleep-micro-tools/en/jet-lag.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/jet-lag.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/jet-lag.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/jet-lag.html"/>
+  </url>
+  <url>
+    <loc>https://sleepmicrotools.github.io/sleep-micro-tools/ja/jet-lag.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/jet-lag.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/jet-lag.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/jet-lag.html"/>
+  </url>
 </urlset>

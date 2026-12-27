@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>時差ぼけプランナー｜光と睡眠のスケジュール計算ツール | Sleep Micro Tools</title>
+  <meta name="description" content="出発地と到着地のタイムゾーン、普段の就寝・起床時刻、出発までの日数を選ぶと、時差の方向と時間数、光を浴びる・避ける時間帯、目標の就寝・起床時刻を日別に表示します。無料・登録不要・ブラウザ内で完結。一般的な目安で医療アドバイスではありません。">
+  <link rel="canonical" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/jet-lag.html">
+  <link rel="alternate" hreflang="en" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/jet-lag.html">
+  <link rel="alternate" hreflang="ja" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/jet-lag.html">
+  <link rel="alternate" hreflang="x-default" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/jet-lag.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%234f46e5'/%3E%3Cpath d='M32 8a16 16 0 0 0 24 24 24 24 0 1 1-24-24Z' fill='%23fff'/%3E%3Ccircle cx='47' cy='18' r='3' fill='%23fde68a'/%3E%3C/svg%3E">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sleep Micro Tools">
+  <meta property="og:title" content="時差ぼけプランナー｜光と睡眠のスケジュール計算ツール">
+  <meta property="og:description" content="出発地と到着地のタイムゾーン、普段の就寝・起床時刻、出発までの日数から、時差の方向と時間数、フライト前後7日間の光の浴び方・避け方と目標の就寝・起床時刻の目安を表示します。無料・登録不要・ブラウザ完結。">
+  <meta property="og:url" content="https://sleepmicrotools.github.io/sleep-micro-tools/ja/jet-lag.html">
+  <meta property="og:image" content="https://sleepmicrotools.github.io/sleep-micro-tools/assets/og.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0f1f" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/lang.js" defer></script>
+  <script src="../assets/jet-lag.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "時差ぼけプランナー｜光と睡眠のスケジュール計算ツール",
+  "url": "https://sleepmicrotools.github.io/sleep-micro-tools/ja/jet-lag.html",
+  "description": "出発地と到着地のタイムゾーンから時差の方向と時間数を判定し、7日間の光と睡眠のスケジュールを表示する無料ツール。",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ja",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "時差ぼけ（ジェットラグ）とは？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "時差ぼけは、時差のある地域へ移動したときに体内時計と現地の時刻がずれることです。ずれが大きいほど、また東へ移動するほど、眠気や目覚めが現地に合うまでに時間がかかりがちです。一時的な不快感で、診断ではありません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "東行きと西行き、どちらがつらい？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "一般的には、時計が進む東行き（就寝・起床を早める）のほうがつらいとされます。体内時計は1日あたり東行きで約1時間早める、西行きで最大約1.5時間遅らせられるとよく言われます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "このプランナーはどうやってスケジュールを作る？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "出発地と到着地のUTCオフセットを比べ、差を時計回りの短いほう（最大12時間）に丸めて向きを判定します。そのうえで出発前後の日にちに分けて少しずつずらし、各日について目標の就寝・起床時刻と、光を浴びる2時間・光を避ける2時間の目安を表示します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "光はいつ浴びて、いつ避ければいい？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "東行き（早める）の場合は、目標の起床時刻から朝の光を浴び、目標の就寝時刻の前2時間は明るい光を避けます。西行き（遅らせる）の場合は逆で、就寝前の夕方に光を浴び、起床直後の2時間は明るい光を避けます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "時差が12時間を超えるときは？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "時計回りの短いほうで計算します。たとえば東京（UTC+9）からロサンゼルス（UTC−8）は現地の時計で17時間遅れですが、体内時計のずれは東行き7時間（早める）として表示します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "医療アドバイスですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。タイムゾーンの計算と、光・睡眠のタイミングのよくある目安をもとにした一般的なウェルネス情報であり、医療アドバイスではありません。持病がある場合や睡眠のことで気になることが続く場合は、医師に相談してください。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Sleep Micro Tools ホーム">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor" opacity=".14"/><path d="M16 4a8 8 0 0 0 12 12 12 12 0 1 1-12-12Z" fill="currentColor"/><circle cx="23" cy="9" r="1.6" fill="currentColor"/></svg>
+        <span class="brand-name">Sleep Micro Tools</span>
+      </a>
+      <nav class="nav" aria-label="メイン">
+        <a href="humidity-calc.html">湿度計算</a>
+        <a href="humidifier-runtime.html">加湿器</a>
+        <a href="airout-timer.html">換気</a>
+        <a href="sleep-type.html">睡眠タイプ診断</a>
+        <a href="sleep-cycle.html">睡眠周期</a>
+        <a href="caffeine-cutoff.html">カフェイン</a>
+        <a href="wake-window.html">赤ちゃん</a>
+        <a href="jet-lag.html" aria-current="page">時差</a>
+        <span class="lang-switch" role="group" aria-label="言語">
+          <a href="../en/jet-lag.html" lang="en" data-set-lang="en">EN</a>
+          <a href="jet-lag.html" lang="ja" aria-current="true">日本語</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <p class="eyebrow">無料ツール・登録不要</p>
+      <h1>時差ぼけプランナー</h1>
+      <p class="quick-answer"><strong>ひとことで：</strong>出発地と到着地のタイムゾーンと普段の就寝・起床時刻を選ぶと、時差の方向（東行き／西行き）と時間数、そして出発3日前から出発3日後までの7日間の「光を浴びる・避ける時間帯」と「目標の就寝・起床時刻」が日別にわかります。</p>
+      <p class="lead">いつもどおりの就寝・起床時刻と、出発地・到着地のタイムゾーン、出発まであと何日かを入力するだけ。体内時計のずれの向きと大きさを計算し、出発の数日前から到着の3日後までの光と睡眠のスケジュールを1日ずつ組み立てます。タイムゾーンの計算だけで、登録は不要。入力した内容はブラウザの外に出ません。</p>
+    </section>
+
+    <div class="tool-layout">
+      <section class="card" aria-labelledby="inputs-title">
+        <h2 id="inputs-title" class="card-title">フライトと普段の睡眠</h2>
+        <div class="fields">
+          <div class="field-row">
+            <div class="field">
+              <div class="field-head"><label for="from-tz">出発地（タイムゾーン）</label></div>
+              <select id="from-tz">
+              <optgroup label="アメリカ大陸">
+                <option value="-600">ホノルル（UTC−10）</option>
+                <option value="-540">アンカレジ（UTC−9）</option>
+                <option value="-480">ロサンゼルス（UTC−8）</option>
+                <option value="-420">デンバー（UTC−7）</option>
+                <option value="-360">シカゴ（UTC−6）</option>
+                <option value="-360">メキシコシティ（UTC−6）</option>
+                <option value="-300">ニューヨーク（UTC−5）</option>
+                <option value="-300">トロント（UTC−5）</option>
+                <option value="-240">ハリファックス（UTC−4）</option>
+                <option value="-180">サンパウロ（UTC−3）</option>
+                <option value="-180">ブエノスアイレス（UTC−3）</option>
+              </optgroup>
+              <optgroup label="ヨーロッパ・アフリカ">
+                <option value="0">ロンドン（UTC+0）</option>
+                <option value="0">リスボン（UTC+0）</option>
+                <option value="0">ダブリン（UTC+0）</option>
+                <option value="60">パリ（UTC+1）</option>
+                <option value="60">ベルリン（UTC+1）</option>
+                <option value="60">ローマ（UTC+1）</option>
+                <option value="60">マドリード（UTC+1）</option>
+                <option value="60">アムステルダム（UTC+1）</option>
+                <option value="60">ストックホルム（UTC+1）</option>
+                <option value="60">ラゴス（UTC+1）</option>
+                <option value="120">アテネ（UTC+2）</option>
+                <option value="120">カイロ（UTC+2）</option>
+                <option value="120">ヘルシンキ（UTC+2）</option>
+                <option value="120">ヨハネスブルグ（UTC+2）</option>
+                <option value="180">イスタンブール（UTC+3）</option>
+                <option value="180">モスクワ（UTC+3）</option>
+                <option value="180">リヤド（UTC+3）</option>
+                <option value="180">ナイロビ（UTC+3）</option>
+              </optgroup>
+              <optgroup label="アジア">
+                <option value="240">ドバイ（UTC+4）</option>
+                <option value="300">カラチ（UTC+5）</option>
+                <option value="330">ムンバイ（UTC+5:30）</option>
+                <option value="330">デリー（UTC+5:30）</option>
+                <option value="360">ダッカ（UTC+6）</option>
+                <option value="420">バンコク（UTC+7）</option>
+                <option value="420">ジャカルタ（UTC+7）</option>
+                <option value="480">シンガポール（UTC+8）</option>
+                <option value="480">香港（UTC+8）</option>
+                <option value="480">北京（UTC+8）</option>
+                <option value="480">上海（UTC+8）</option>
+                <option value="480">台北（UTC+8）</option>
+                <option value="540" selected>ソウル（UTC+9）</option>
+                <option value="540">東京（UTC+9）</option>
+                <option value="540">大阪（UTC+9）</option>
+              </optgroup>
+              <optgroup label="オセアニア">
+                <option value="480">パース（UTC+8）</option>
+                <option value="600">シドニー（UTC+10）</option>
+                <option value="600">ブリスベン（UTC+10）</option>
+                <option value="720">オークランド（UTC+12）</option>
+              </optgroup>
+              </select>
+            </div>
+            <div class="field">
+              <div class="field-head"><label for="to-tz">到着地（タイムゾーン）</label></div>
+              <select id="to-tz">
+              <optgroup label="アメリカ大陸">
+                <option value="-600">ホノルル（UTC−10）</option>
+                <option value="-540">アンカレジ（UTC−9）</option>
+                <option value="-480" selected>ロサンゼルス（UTC−8）</option>
+                <option value="-420">デンバー（UTC−7）</option>
+                <option value="-360">シカゴ（UTC−6）</option>
+                <option value="-360">メキシコシティ（UTC−6）</option>
+                <option value="-300">ニューヨーク（UTC−5）</option>
+                <option value="-300">トロント（UTC−5）</option>
+                <option value="-240">ハリファックス（UTC−4）</option>
+                <option value="-180">サンパウロ（UTC−3）</option>
+                <option value="-180">ブエノスアイレス（UTC−3）</option>
+              </optgroup>
+              <optgroup label="ヨーロッパ・アフリカ">
+                <option value="0">ロンドン（UTC+0）</option>
+                <option value="0">リスボン（UTC+0）</option>
+                <option value="0">ダブリン（UTC+0）</option>
+                <option value="60">パリ（UTC+1）</option>
+                <option value="60">ベルリン（UTC+1）</option>
+                <option value="60">ローマ（UTC+1）</option>
+                <option value="60">マドリード（UTC+1）</option>
+                <option value="60">アムステルダム（UTC+1）</option>
+                <option value="60">ストックホルム（UTC+1）</option>
+                <option value="60">ラゴス（UTC+1）</option>
+                <option value="120">アテネ（UTC+2）</option>
+                <option value="120">カイロ（UTC+2）</option>
+                <option value="120">ヘルシンキ（UTC+2）</option>
+                <option value="120">ヨハネスブルグ（UTC+2）</option>
+                <option value="180">イスタンブール（UTC+3）</option>
+                <option value="180">モスクワ（UTC+3）</option>
+                <option value="180">リヤド（UTC+3）</option>
+                <option value="180">ナイロビ（UTC+3）</option>
+              </optgroup>
+              <optgroup label="アジア">
+                <option value="240">ドバイ（UTC+4）</option>
+                <option value="300">カラチ（UTC+5）</option>
+                <option value="330">ムンバイ（UTC+5:30）</option>
+                <option value="330">デリー（UTC+5:30）</option>
+                <option value="360">ダッカ（UTC+6）</option>
+                <option value="420">バンコク（UTC+7）</option>
+                <option value="420">ジャカルタ（UTC+7）</option>
+                <option value="480">シンガポール（UTC+8）</option>
+                <option value="480">香港（UTC+8）</option>
+                <option value="480">北京（UTC+8）</option>
+                <option value="480">上海（UTC+8）</option>
+                <option value="480">台北（UTC+8）</option>
+                <option value="540">ソウル（UTC+9）</option>
+                <option value="540">東京（UTC+9）</option>
+                <option value="540">大阪（UTC+9）</option>
+              </optgroup>
+              <optgroup label="オセアニア">
+                <option value="480">パース（UTC+8）</option>
+                <option value="600">シドニー（UTC+10）</option>
+                <option value="600">ブリスベン（UTC+10）</option>
+                <option value="720">オークランド（UTC+12）</option>
+              </optgroup>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <div class="field-head"><label for="bed-time">普段の就寝時刻</label></div>
+              <input type="time" id="bed-time" value="23:00" autocomplete="off">
+            </div>
+            <div class="field">
+              <div class="field-head"><label for="wake-time">普段の起床時刻</label></div>
+              <input type="time" id="wake-time" value="07:00" autocomplete="off">
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-head"><label for="days-before">出発まであと何日？</label></div>
+            <select id="days-before">
+              <option value="0">今日（出発日）</option>
+              <option value="1">1日後</option>
+              <option value="2">2日後</option>
+              <option value="3" selected>3日後</option>
+              <option value="4">4日後</option>
+              <option value="5">5日後</option>
+              <option value="6">6日後</option>
+              <option value="7">7日以上先</option>
+            </select>
+          </div>
+        </div>
+        <p class="field-note">タイムゾーンは標準時のUTCオフセットで計算しています（夏時間は考慮しません）。フライトの日に近い都市、または同じオフセットの都市を選んでください。プランは常に「出発3日前〜出発3日後」の7日間で、「出発まであと何日？」は今日の行をハイライトするだけに使います。</p>
+      </section>
+
+      <section class="card results" aria-labelledby="results-title">
+        <h2 id="results-title" class="card-title">あなたの時差ぼけプラン</h2>
+
+        <div class="main-result">
+          <span class="stat-label" id="dir-label">体内時計のずれ（時差）</span>
+          <div class="rec-value" id="dir-value">東行き・7時間早める</div>
+          <p class="stat-sub" id="dir-sub">現地の時計は出発地より17時間遅れている · 体内時計は短い方向へ7時間早める</p>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">体内時計のペース</div>
+            <div class="stat-value" id="pace-value">1日1時間 早める</div>
+            <div class="stat-sub" id="pace-sub">体内時計の目安のペース</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">合わせるまでの日数</div>
+            <div class="stat-value" id="days-value">7日</div>
+            <div class="stat-sub" id="days-sub">現地時間に完全に合わせるまで</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">出発日の就寝目標</div>
+            <div class="stat-value" id="firstbed-value">02:00</div>
+            <div class="stat-sub" id="firstbed-sub">到着地の現地時間</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">出発日の起床目標</div>
+            <div class="stat-value" id="firstwake-value">10:00</div>
+            <div class="stat-sub" id="firstwake-sub">到着地の現地時間</div>
+          </div>
+        </div>
+
+        <h3 class="sub-title" id="plan-title">光と睡眠のスケジュール・7日間</h3>
+        <p class="field-note" id="plan-note">各行は目標の睡眠時間帯（就寝〜起床）。時刻は、出発前は出発地（自宅）、出発日以降は到着地の現地時間です。</p>
+        <ol class="timeline" id="plan">
+          <li class="tl-row tl-row--jl is-next"><span class="tl-time">22:00 – 06:00</span><span class="tl-main"><strong>3日前 · 今日</strong><span class="tl-note">ずれ 1時間</span><span class="tl-note">光を浴びる 06:00〜08:00 · 光を避ける 20:00〜22:00</span></span></li>
+          <li class="tl-row tl-row--jl"><span class="tl-time">21:00 – 05:00</span><span class="tl-main"><strong>2日前</strong><span class="tl-note">ずれ 2時間</span><span class="tl-note">光を浴びる 05:00〜07:00 · 光を避ける 19:00〜21:00</span></span></li>
+          <li class="tl-row tl-row--jl"><span class="tl-time">20:00 – 04:00</span><span class="tl-main"><strong>1日前</strong><span class="tl-note">ずれ 3時間</span><span class="tl-note">光を浴びる 04:00〜06:00 · 光を避ける 18:00〜20:00</span></span></li>
+          <li class="tl-row tl-row--jl tl-row--bed"><span class="tl-time">02:00 – 10:00</span><span class="tl-main"><strong>出発日</strong><span class="tl-note">ずれ 4時間</span><span class="tl-note">光を浴びる 10:00〜12:00 · 光を避ける 00:00〜02:00</span></span></li>
+          <li class="tl-row tl-row--jl"><span class="tl-time">01:00 – 09:00</span><span class="tl-main"><strong>1日後</strong><span class="tl-note">ずれ 5時間</span><span class="tl-note">光を浴びる 09:00〜11:00 · 光を避ける 23:00〜01:00</span></span></li>
+          <li class="tl-row tl-row--jl"><span class="tl-time">00:00 – 08:00</span><span class="tl-main"><strong>2日後</strong><span class="tl-note">ずれ 6時間</span><span class="tl-note">光を浴びる 08:00〜10:00 · 光を避ける 22:00〜00:00</span></span></li>
+          <li class="tl-row tl-row--jl"><span class="tl-time">23:00 – 07:00</span><span class="tl-main"><strong>3日後</strong><span class="tl-note">完了（現地時間に一致）</span><span class="tl-note">光を浴びる 07:00〜09:00 · 光を避ける 21:00〜23:00</span></span></li>
+        </ol>
+        <p class="field-note">目安のペースは、東行きで1日あたり約1時間早める、西行きで1日あたり最大約1.5時間遅らせる、というよく言われる値です。詳しくは下の「このプランナーの計算方法」をご覧ください。</p>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-primary" id="btn-copy">結果をコピー</button>
+          <a class="btn btn-ghost btn-sm" id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer">Xでシェア</a>
+        </div>
+        <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
+        <textarea class="copy-fallback" id="copy-fallback" hidden readonly aria-label="コピーする結果テキスト"></textarea>
+        <p class="field-note" id="results-note">コピー・共有リンクに含まれるのは入力内容（タイムゾーン・睡眠時刻・出発までの日数）だけです。個人情報は含まれません。時刻は0時をまたぐと翌日として扱います。</p>
+        <p class="wake-disclaimer" id="disclaimer">一般的な目安であり、医療アドバイスではありません。光と睡眠のタイミングの提案は一般的なウェルネス情報です。睡眠や体調で気になることがあれば医師に相談してください。</p>
+      </section>
+    </div>
+
+    <section class="card cross-link" aria-label="More tools">
+      <h2 class="card-title">Sleep Micro Tools のほかのツール</h2>
+      <p class="tool-desc">時差は睡眠時間帯ごと動かします。旅行のほかの場面には、睡眠周期やカフェインの計算、赤ちゃんの昼寝計算、帰ってきた寝室の湿度チェックが使えます。</p>
+      <p class="card-cta"><a href="sleep-cycle.html">睡眠周期・就寝時刻 計算ツール →</a></p>
+      <p class="card-cta"><a href="caffeine-cutoff.html">カフェイン半減期・就寝前カットオフ計算ツール →</a></p>
+      <p class="card-cta"><a href="wake-window.html">赤ちゃんの覚醒時間・昼寝計算ツール →</a></p>
+      <p class="card-cta"><a href="humidity-calc.html">寝室の湿度・露点・除湿器の電気代 計算ツール →</a></p>
+      <p class="card-cta"><a href="./">ツール一覧へ →</a></p>
+      <p class="kit-quiet">紙で使いたい方は：<a href="https://sleepmicrotools.gumroad.com/l/sleep-reset-kit?utm_source=sleepmicrotools&amp;utm_medium=tool_footer&amp;utm_campaign=sleep_reset_kit_v1_1" target="_blank" rel="noopener noreferrer">印刷用・30日スリープ・リセット・キット（$14）→</a></p>
+      <p class="free-checklist">無料の1ページチェックリスト：<a href="https://sleepmicrotools.gumroad.com/l/sleep-checklist?utm_source=sleepmicrotools&amp;utm_medium=lead_magnet&amp;utm_campaign=free_checklist" target="_blank" rel="noopener noreferrer">睡眠・寝室クイックチェックリスト（PDF・$0）→</a></p>
+    </section>
+
+    <section class="card tips" aria-labelledby="about-title">
+      <h2 id="about-title" class="card-title">このプランナーの計算方法</h2>
+      <ul>
+        <li><span><strong>ずれの向きと大きさ：</strong>到着地のUTCオフセットから出発地のUTCオフセットを引き、時計回りの短いほうに丸めます（体内時計のずれは最大12時間）。正なら東行き（現地の時計が進んでいる＝就寝・起床を早める）、負なら西行き（遅らせる）です。東京（UTC+9）→ロサンゼルス（UTC−8）は現地の時計で17時間遅れなので、東行き7時間早めるとして表示します。</span></li>
+        <li><span><strong>進めるペース：</strong>東行きは1日あたり約1時間早める、西行きは1日あたり最大約1.5時間遅らせる、という睡眠タイミングの目安でよく言われる値です（決まった法則ではありません）。合わせるまでの日数＝ずれ÷ペース（切り上げ）。</span></li>
+        <li><span><strong>日ごとの目標：</strong>プランは出発3日前（それより出発が近ければ今日）から出発3日後の範囲です。出発前は出発地の時刻で、目標の就寝・起床が東行きなら1日1時間ずつ早く、西行きなら遅くなります。出発日以降は到着地の現地時刻で、普段の時刻に近づくまで動き続けます。出発日の夜が到着地での最初の夜です。</span></li>
+        <li><span><strong>光：</strong>東行き（早める）の場合、目標の起床時刻から2時間、明るい光を浴び、目標の就寝時刻の前2時間は明るい光を避けます。西行き（遅らせる）の場合は逆で、就寝前の2時間に明るい光を浴び、起床直後の2時間は明るい光を避けます。日光でも明るい照明でも外に出るだけでも光として数え、薄暗い照明やカーテンは避けるに入ります。</span></li>
+        <li><span><strong>含まないこと：</strong>タイムゾーンの計算と光・睡眠のタイミングだけを使った一般的なウェルネス情報で、薬やサプリメントの話は含みません。フライトの時間帯、食事、昼寝、個人の睡眠欲求はそれぞれ違います。持病がある場合は医師に相談してください。</span></li>
+      </ul>
+    </section>
+
+    <section class="card faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="card-title">よくある質問</h2>
+      <h3>時差ぼけ（ジェットラグ）とは？</h3>
+      <p>時差ぼけは、時差のある地域へ移動したときに体内時計と現地の時刻がずれることです。ずれが大きいほど、また東へ移動するほど、眠気や目覚めが現地に合うまでに時間がかかりがちです。一時的な不快感で、診断ではありません。</p>
+      <h3>東行きと西行き、どちらがつらい？</h3>
+      <p>一般的には、時計が進む東行き（就寝・起床を早める）のほうがつらいとされます。体内時計は1日あたり東行きで約1時間早める、西行きで最大約1.5時間遅らせられるとよく言われます。</p>
+      <h3>このプランナーはどうやってスケジュールを作る？</h3>
+      <p>出発地と到着地のUTCオフセットを比べ、差を時計回りの短いほう（最大12時間）に丸めて向きを判定します。そのうえで出発前後の日にちに分けて少しずつずらし、各日について目標の就寝・起床時刻と、光を浴びる2時間・光を避ける2時間の目安を表示します。</p>
+      <h3>光はいつ浴びて、いつ避ければいい？</h3>
+      <p>東行き（早める）の場合は、目標の起床時刻から朝の光を浴び、目標の就寝時刻の前2時間は明るい光を避けます。西行き（遅らせる）の場合は逆で、就寝前の夕方に光を浴び、起床直後の2時間は明るい光を避けます。</p>
+      <h3>時差が12時間を超えるときは？</h3>
+      <p>時計回りの短いほうで計算します。たとえば東京（UTC+9）からロサンゼルス（UTC−8）は現地の時計で17時間遅れですが、体内時計のずれは東行き7時間（早める）として表示します。</p>
+      <h3>医療アドバイスですか？</h3>
+      <p>いいえ。タイムゾーンの計算と、光・睡眠のタイミングのよくある目安をもとにした一般的なウェルネス情報であり、医療アドバイスではありません。持病がある場合や睡眠のことで気になることが続く場合は、医師に相談してください。</p>
+    </section>
+
+    <section class="notes" aria-label="計算の前提">
+      <p>計算方法：diff ＝ 到着地のUTCオフセット − 出発地のUTCオフセット を（−12時間, +12時間] に丸める。正＝東行き（前進）、負＝西行き（後退）、0＝時差なし。ずれ＝|diff|。ペース＝東行き1日60分、西行き1日90分。合わせるまでの日数＝⌈ずれ÷ペース⌉。プランの日は −min(出発までの日数, 3) 〜 +3（0日目が出発日）。i日目に適用するずれ＝min(ずれ, i×ペース)。出発前（日 < 0）の目標就寝・起床＝普段の時刻 − 適用ずれ（出発地の時刻）。出発日以降の目標＝普段の時刻 ＋ (diff − 適用ずれ)（到着地の現地時刻）。光の時間帯は2時間：東行きは「浴びる＝起床〜起床+2時間」「避ける＝就寝−2時間〜就寝」、西行きは「浴びる＝就寝−2時間〜就寝」「避ける＝起床〜起床+2時間」。時刻はすべて24時間制の現地時刻で、0時をまたぐと翌日として扱います。初期値：東京（UTC+9）→ロサンゼルス（UTC−8）、就寝23:00、起床07:00、出発まで3日。</p>
+      <p>これは睡眠タイミングの一般的な参考情報であり、医療アドバイスではありません。薬やサプリメントの話は含みません。体内時計や必要な睡眠は人それぞれです。睡眠や体調で気になることがあれば医師に相談してください。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-brand">Sleep Micro Tools</div>
+        <div>ブラウザだけで動く、無料の寝室・睡眠ツール。入力したデータは端末の外に出ません。</div>
+      </div>
+      <nav class="footer-links" aria-label="フッター">
+        <a href="./">ホーム</a>
+        <a href="humidity-calc.html">湿度・電気代計算機</a>
+        <a href="humidifier-runtime.html">加湿器の運転時間計算</a>
+        <a href="airout-timer.html">冬の換気タイマー</a>
+        <a href="wake-window.html">赤ちゃんの覚醒時間計算</a>
+        <a href="jet-lag.html">時差ぼけプランナー</a>
+        <a href="sleep-type.html">睡眠タイプ診断</a>
+        <a href="sleep-cycle.html">睡眠周期計算</a>
+        <a href="caffeine-cutoff.html">カフェイン計算</a>
+      </nav>
+    </div>
+    <p class="wrap a2hs-note">よく使うなら、ブラウザのメニューから「ホーム画面に追加」（または「アプリをインストール」）を選ぶと、1タップで開けます。</p>
+  </footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e0e2a3c95c504fa6a8eeefd4627fb520"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

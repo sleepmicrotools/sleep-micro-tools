@@ -1,6 +1,6 @@
 # Sleep Micro Tools
 
-Seven small, free, 100% client-side micro-tools for better nights, plus a small Guides section (long-form how-to articles that link into the tools) — static HTML, CSS and vanilla JS served from GitHub Pages. No backend, no accounts, no tracking. The only third-party request the site itself makes is a single cookieless Cloudflare Web Analytics beacon (no cookies, no personal data).
+Eight small, free, 100% client-side micro-tools for better nights, plus a small Guides section (long-form how-to articles that link into the tools) — static HTML, CSS and vanilla JS served from GitHub Pages. No backend, no accounts, no tracking. The only third-party request the site itself makes is a single cookieless Cloudflare Web Analytics beacon (no cookies, no personal data).
 
 Live: <https://sleepmicrotools.github.io/sleep-micro-tools/>
 
@@ -12,6 +12,7 @@ Live: <https://sleepmicrotools.github.io/sleep-micro-tools/>
 | Humidifier run time & water need calculator | `en/humidifier-runtime.html` | `ja/humidifier-runtime.html` |
 | Winter air-out timer (how long to air out a room) | `en/airout-timer.html` | `ja/airout-timer.html` |
 | Baby wake window & nap calculator | `en/wake-window.html` | `ja/wake-window.html` |
+| Jet lag planner — light & sleep schedule | `en/jet-lag.html` | `ja/jet-lag.html` |
 | 1-minute sleep & burnout type quiz | `en/sleep-type.html` | `ja/sleep-type.html` |
 | Sleep cycle & bedtime calculator | `en/sleep-cycle.html` | `ja/sleep-cycle.html` |
 | Caffeine half-life & bedtime cutoff calculator | `en/caffeine-cutoff.html` | `ja/caffeine-cutoff.html` |
@@ -35,7 +36,7 @@ One optional outbound link points to the paid **Sleep Reset Kit ($14)** on Gumro
 | --- | --- |
 | Quiz result card (inside `#view-result`, EN + JA `sleep-type.html`) | `quiz_result` |
 | Landing-page strip below the free tool grid (EN + JA hub) | `hub_card` |
-| One quiet text link at the end of the cross-link card (`sleep-cycle.html`, `caffeine-cutoff.html`, `humidifier-runtime.html`, `airout-timer.html`, `wake-window.html`, EN + JA) | `tool_footer` |
+| One quiet text link at the end of the cross-link card (`sleep-cycle.html`, `caffeine-cutoff.html`, `humidifier-runtime.html`, `airout-timer.html`, `wake-window.html`, `jet-lag.html`, EN + JA) | `tool_footer` |
 | One quiet line at the end of the cross-link card on the caffeine cutoff guide (EN + JA `caffeine-cutoff-sleep-guide.html` only; the wake-window guides carry no promo link) | `guide_cta` |
 
 The humidity calculator and `privacy/` carry no promo link. `verify.py` allow-lists only this exact product URL + these four UTMs; every other external anchor remains forbidden.
@@ -49,17 +50,18 @@ The second approved outbound link is the free **1-Page Sleep & Bedroom Quick Che
 | Landing pages below the quiet Guides list (EN + JA hub) | `lead_magnet` |
 | Bottom of the results card, directly below the result box (EN `wake-window.html`) | `lead_magnet` |
 | Inside the quiz result card, after the $14 Kit CTA (EN `sleep-type.html`) | `lead_magnet` |
-| End of the cross-link card, right after the kit-quiet line (`sleep-cycle.html`, `caffeine-cutoff.html`, JA `wake-window.html`, `airout-timer.html`, EN + JA) | `lead_magnet` |
+| End of the cross-link card, right after the kit-quiet line (`sleep-cycle.html`, `caffeine-cutoff.html`, JA `wake-window.html`, `airout-timer.html`, `jet-lag.html`, EN + JA) | `lead_magnet` |
 
 Every checklist link carries `utm_source=sleepmicrotools&utm_medium=lead_magnet&utm_campaign=free_checklist` and `target="_blank" rel="noopener noreferrer"`. The humidity calculator, the Japanese sleep-type quiz, guides and `privacy/` carry no checklist link.
 
 ### Installable (PWA)
 
-- `manifest.webmanifest` (name `Sleep Micro Tools`, `display: standalone`, `start_url` / `scope` `/sleep-micro-tools/`, theme `#4f46e5`, icons 192/512 + maskable 512 from the inline SVG favicon's moon mark). All 21 pages link it plus `assets/apple-touch-icon.png` (180×180).
-- One quiet line (`.a2hs-note`) at the bottom of the footer on the 2 hubs + 14 tool pages: in the browser menu choose “Add to Home screen” (or “Install app”); Japanese pages mirror it with 「ホーム画面に追加」／「アプリをインストール」. Guides and `privacy/` carry no hint line. No popups, banners or install prompts exist on the site.
+- `manifest.webmanifest` (name `Sleep Micro Tools`, `display: standalone`, `start_url` / `scope` `/sleep-micro-tools/`, theme `#4f46e5`, icons 192/512 + maskable 512 from the inline SVG favicon's moon mark). All 23 pages link it plus `assets/apple-touch-icon.png` (180×180).
+- One quiet line (`.a2hs-note`) at the bottom of the footer on the 2 hubs + 16 tool pages: in the browser menu choose “Add to Home screen” (or “Install app”); Japanese pages mirror it with 「ホーム画面に追加」／「アプリをインストール」. Guides and `privacy/` carry no hint line. No popups, banners or install prompts exist on the site.
 
 ## How it works
 
+- **Jet lag planner (Tool #8)** — `diff = arrival UTC offset − departure UTC offset`, wrapped into (−12 h, +12 h] (positive = eastbound / advance, negative = westbound / delay, 0 = no shift). Pace = 1 h per day earlier eastbound, 1.5 h per day later westbound; days to adjust = ⌈shift ÷ pace⌉. Plan days run from −min(days until departure, 3) to +3 (day 0 = departure day); on the i-th shown day applied = min(shift, i × pace). Before departure (days < 0) target bedtime/wake = usual − applied in home time; from departure day on, target = usual + (diff − applied) in destination local time. Light windows are 2 h anchored to that day's target sleep times: eastbound seek [wake, wake + 2 h] and avoid [bed − 2 h, bed]; westbound seek [bed − 2 h, bed] and avoid [wake, wake + 2 h]. Inputs: departure time zone (`#from-tz`, major cities as standard UTC offsets), arrival time zone (`#to-tz`), usual bedtime (`type=time`, default 23:00), usual wake-up time (default 07:00) and days until departure (0–7, default 3). Outputs: direction + shift, destination clock note (with the shorter-way note when |diff| > 12 h), pace, days to adjust, departure-day bedtime and wake-up, a 7-day timeline, Copy result (Clipboard API + `execCommand` fallback) and Share on X. Share link carries `?from=&to=&bed=&wake=&days=`. The page carries `WebApplication` + `FAQPage` JSON-LD. General reference only, not medical advice — no medicines or supplements are mentioned.
 - **Baby wake window & nap calculator** — 10 age bands from 0–1 month to 18–24 months, each with a wake-window range (low / high / mid-range typical window), a typical nap length and typical naps per day: 0–1m 35–60 min · 1–2m 45–75 · 2–3m 60–90 · 3–4m 75–120 · 4–6m 105–150 · 6–8m 150–180 · 8–10m 180–210 · 10–12m 180–240 · 12–18m 240–360 · 18–24m 270–360. Inputs: age band, last wake-up time (`type=time`, default 07:00) and optional naps done today (0–6). Next nap window = last wake-up + low end .. + high end (typical start = + mid-range window); remaining naps = max(0, typical naps − naps done); each nap runs mid-range window after the previous wake time for a typical nap length; bedtime = end of the last remaining nap (or the last wake-up) + mid-range window, with a range from + low end to + high end; estimated morning wake-up = last wake-up − naps done × (mid-range window + typical nap length); typical awake time = (typical naps + 1) × mid-range window. Under 3 months (`roundTheClock`) sleep is spread over 24 hours, so the next three sleep windows are listed and no bedtime is estimated. Results: wake-window range, next nap window, a day timeline, typical naps / nap length / bedtime / awake time, a one-tap Copy result button (Clipboard API + `execCommand` fallback, textarea fallback) and a Share on X link. Share link carries `?age=&wake=&naps=`. General reference only, not medical advice — the visible disclaimer, FAQ and notes say so.
 - **Winter air-out timer** — well-mixed decay `C(t) = C_out + (C_in − C_out) · e^(−ACH·t)` with the same Magnus saturation vapour pressure and absolute humidity as the humidifier tool. CO₂ time = `ln((1500 − 420)/(800 − 420)) / ACH` h; humidity time = `ln((AH_in − AH_out)/(AH_goal − AH_out)) / ACH` h down to 40% RH; recommended time = the larger, rounded up and capped at 60 minutes (marked slow above 30). After airing it shows RH (once the room is back at the indoor temperature), dew point before/after, window condensation risk (estimated glass temperature `outdoor + 0.55 × (indoor − outdoor)`, high ≤ 0°C margin, moderate ≤ 2.5°C), CO₂ after, moisture removed (L) and heat going out (kWh, reference only). A countdown timer runs on an absolute `Date.now()` deadline (250 ms tick, accurate while the tab is hidden) with WebAudio beeps and `navigator.vibrate` at zero; inputs keep the running timer length until Reset. Inputs: area (m² / sq ft, or ㎡ / 畳 in Japanese), ceiling height, indoor/outdoor temperature (EN has °C/°F), indoor/outdoor humidity, window opening presets 2 / 5 / 12 ACH + custom (0.5–30). Share link carries `?area=&h=&tin=&rh=&tout=&rhout=&ach=`; the result links to the humidifier tool with `?area=&height=&temp=&rh=<after>&target=45&out=250&ach=0.5`.
 - **Humidifier run time & water need calculator** — Magnus saturation vapour pressure `es(T) = 6.112 × exp(17.62·T/(243.12+T))` hPa and absolute humidity `AH = 216.7 × (RH/100 × es) / (273.15 + T)` g/m³. Boost water = (AH target − AH now) × area × ceiling height ÷ 1000 L, boost minutes = litres ÷ output × 60; maintenance load = (AH target − AH now) × ACH × area × ceiling height ÷ 1000 L/h, minutes per hour = maintenance L/h ÷ output × 60; tank runtime = tank litres ÷ maintenance L/h with an 8-hour overnight badge. Inputs: area (m² / sq ft, or ㎡ / 畳 in Japanese), ceiling height, room temperature (EN has °C/°F), current and target RH (warning badge above 60%), output presets (ultrasonic 250, evaporative 300, warm mist 400 mL/h + custom), ventilation 0.3 / 0.5 / 1.0 ACH and a 1.0–6.0 L tank slider. Share link carries `?area=&height=&temp=&rh=&target=&out=&ach=&tank=`.
@@ -67,7 +69,7 @@ Every checklist link carries `utm_source=sleepmicrotools&utm_medium=lead_magnet&
 - **Sleep type quiz** — 8 multiple-choice questions, 4 archetypes (Owl Strategist, Restless Sprinter, Deep Hibernator, Twilight Drifter; localized in Japanese). The share link carries only the result type (`?r=owl`) — never individual answers. A "Copy result & share link" button uses the Clipboard API with a `execCommand` fallback for webviews.
 - **Sleep cycle calculator** — `bedtime = wake-up time − (cycles × cycle length + fall-asleep latency)`; `wake-up = bedtime + latency + cycles × cycle length`. Defaults: 90-minute cycles (80–110), 15-minute latency (0–60), 6/5/4/3 cycles for a set wake time and 4/5/6 cycles for "sleep now". Each bedtime is marked next / upcoming / passed against the current time.
 - **Caffeine cutoff calculator** — first-order decay `C(t) = C₀ × 0.5^(t / t½)` with an adjustable 3–7 h half-life (default 5 h), up to three drinks from presets (coffee 95 mg, espresso 75, green tea 30, black tea 50, energy drink 80, cola 35, decaf 5) or a custom mg amount, remaining mg at bedtime, a "mostly cleared" 30 mg threshold (low < 30 ≤ moderate < 60 ≤ high), the recommended cutoff time (`t½ × log₂(total / 30)` hours before bed) and an inline SVG decay curve with intake markers.
-- Pure calculation helpers are exposed on `globalThis.HumidityCalc`, `globalThis.HumidifierRuntime`, `globalThis.AiroutTimer`, `globalThis.WakeWindowCalc`, `globalThis.SleepTypeQuiz`, `globalThis.SleepCycleCalc` and `globalThis.CaffeineCalc` so they can be tested outside the browser.
+- Pure calculation helpers are exposed on `globalThis.HumidityCalc`, `globalThis.HumidifierRuntime`, `globalThis.AiroutTimer`, `globalThis.WakeWindowCalc`, `globalThis.JetLagCalc`, `globalThis.SleepTypeQuiz`, `globalThis.SleepCycleCalc` and `globalThis.CaffeineCalc` so they can be tested outside the browser.
 - New tool pages include visible FAQ sections with matching `FAQPage` JSON-LD. The English hub (`index.html`) and the English sleep-type quiz (`en/sleep-type.html`) also carry a short 3-question FAQ with matching JSON-LD, and the 3 CTR-tuned pages (`index.html`, `en/sleep-type.html`, `en/wake-window.html`) open with a 2-line core answer (`.quick-answer`) right under the h1.
 
 ## Structure
@@ -83,6 +85,8 @@ en/airout-timer.html        Tool #6 — English
 ja/airout-timer.html        Tool #6 — Japanese
 en/wake-window.html         Tool #7 — English
 ja/wake-window.html         Tool #7 — Japanese
+en/jet-lag.html             Tool #8 — English
+ja/jet-lag.html             Tool #8 — Japanese
 en/sleep-type.html          Tool #2 — English
 ja/sleep-type.html          Tool #2 — Japanese
 en/sleep-cycle.html         Tool #3 — English
@@ -99,6 +103,7 @@ assets/humidity-calc.js     Tool #1 logic + UI glue
 assets/humidifier-runtime.js Tool #5 logic + UI glue
 assets/airout-timer.js      Tool #6 logic + countdown timer + UI glue
 assets/wake-window.js       Tool #7 logic + day timeline + copy/share + UI glue
+assets/jet-lag.js           Tool #8 logic + 7-day light & sleep plan + copy/share + UI glue
 assets/sleep-type.js        Tool #2 quiz data, scoring + UI glue
 assets/sleep-cycle.js       Tool #3 logic + UI glue
 assets/caffeine-cutoff.js   Tool #4 logic + chart + UI glue
