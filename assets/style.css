@@ -912,6 +912,24 @@ input[type="range"] {
   font-weight: 600;
 }
 
+/* One quiet "More tools & guides" line in the hub footer (Field Ops Blueprint, Korean edition) */
+.footer-more {
+  margin: 12px 0 0;
+  color: var(--ink-3);
+  font-size: 0.82rem;
+}
+
+.footer-more a {
+  color: var(--ink-2);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer-more a:hover {
+  color: var(--brand);
+}
+
 /* ---------- Buttons ---------- */
 
 .btn {
@@ -2228,6 +2246,37 @@ input[type="range"] {
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px solid var(--line);
+}
+
+/* Result-slot Sleep Reset Kit CTA: one quiet, result-matched line + button
+   directly below the $0 checklist (14 calculator tool pages, 2026-12-27) */
+
+.card.results .kit-quiet {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  line-height: 1.55;
+}
+
+.card.results .kit-quiet a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0 14px;
+  border: 1.5px solid var(--brand);
+  border-radius: 12px;
+  color: var(--brand);
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.card.results .kit-quiet a:hover {
+  background: var(--brand);
+  color: var(--card);
 }
 
 /* "Next tools" mini-links at the bottom of each result card (2–3 related tools) */

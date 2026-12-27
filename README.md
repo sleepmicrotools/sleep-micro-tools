@@ -36,10 +36,12 @@ One optional outbound link points to the paid **Sleep Reset Kit ($14)** on Gumro
 | --- | --- |
 | Quiz result card (inside `#view-result`, EN + JA `sleep-type.html`) | `quiz_result` |
 | Landing-page strip below the free tool grid (EN + JA hub) | `hub_card` |
-| One quiet text link at the end of the cross-link card (`sleep-cycle.html`, `caffeine-cutoff.html`, `humidifier-runtime.html`, `airout-timer.html`, `wake-window.html`, `jet-lag.html`, EN + JA) | `tool_footer` |
+| One result-matched quiet line + `See the $14 kit →` / `$14キットを見る →` button at the end of the results card, directly below the $0 checklist line — all 14 calculator tool pages (`humidity-calc`, `sleep-cycle`, `caffeine-cutoff`, `humidifier-runtime`, `airout-timer`, `wake-window`, `jet-lag`, EN + JA, 2026-12-27) | `tool_footer` |
 | One quiet line at the end of the cross-link card on the caffeine cutoff guide (EN + JA `caffeine-cutoff-sleep-guide.html` only; the wake-window guides carry no promo link) | `guide_cta` |
 
-The humidity calculator and `privacy/` carry no $14 kit link (since 2026-12-27 the humidity pages carry only the separate $0 checklist line below). `verify.py` allow-lists only this exact product URL + these four UTMs; every other external anchor remains forbidden.
+Since 2026-12-27 every one of the 16 tool pages carries exactly one $14 kit link (the quiz result card on `sleep-type`, the results-slot line on the 14 calculators); `privacy/` carries no $14 kit link. `verify.py` allow-lists only this exact product URL + these four UTMs; every other external anchor remains forbidden.
+
+One quiet footer line (`p.footer-more`, `More tools & guides`) on the two hubs only links the **Field Ops Automation Blueprint** (Korean edition, `https://sleepmicrotools.gumroad.com/l/field-ops-automation-blueprint`, tagged `utm_source=sleepmicrotools&utm_medium=footer_more&utm_campaign=field_ops_blueprint`). It never appears in the sleep tool results or the cross-link cards (different audience).
 
 ### Free $0 checklist (lead magnet)
 
