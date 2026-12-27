@@ -2211,6 +2211,19 @@ input[type="range"] {
   color: var(--brand);
 }
 
+/* Result → free checklist bridge: one quiet line directly above .free-checklist (16 tool pages) */
+.bridge-line {
+  margin: 14px 0 0;
+  color: var(--ink-2);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.bridge-line + .free-checklist {
+  margin-top: 2px;
+}
+
 .hub-guides + .free-checklist {
   margin-top: 14px;
   padding-top: 12px;
