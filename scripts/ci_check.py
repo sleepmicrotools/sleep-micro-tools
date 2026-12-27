@@ -82,6 +82,7 @@ REQUIRED = [
     "manifest.webmanifest",
     "sitemap.xml",
     "robots.txt",
+    "llms.txt",
     ".nojekyll",
     INDEXNOW_KEY + ".txt",
 ]
@@ -432,6 +433,64 @@ def test_html() -> list[tuple[str, str, str]]:
     return inline_scripts
 
 
+def test_jsonld_coverage(urls: list[str]) -> None:
+    """Every sitemap page carries at least one JSON-LD block: a schema.org @context
+    and an @type; a FAQPage holds at least 3 questions. (FAQ text must match the
+    visible page - checked by verify.py.)"""
+    missing: list[str] = []
+    bad: list[str] = []
+    blocks_total = 0
+    for loc in urls:
+        if not loc.startswith(SITE_BASE):
+            continue
+        path = loc[len(SITE_BASE):]
+        target = os.path.join(ROOT, path)
+        if path == "" or path.endswith("/"):
+            target = os.path.join(target, "index.html")
+        if not os.path.isfile(target):
+            continue
+        p = PageScan()
+        p.feed(open(target, encoding="utf-8").read())
+        p.close()
+        r = rel(target)
+        if not p.ld_json:
+            missing.append(r)
+            continue
+        for i, body in enumerate(p.ld_json, 1):
+            blocks_total += 1
+            try:
+                data = json.loads(body)
+            except Exception as exc:  # noqa: BLE001
+                bad.append("%s #%d: json %s" % (r, i, exc))
+                continue
+            if isinstance(data, dict) and "@graph" in data:
+                items = data["@graph"] if isinstance(data["@graph"], list) else [data["@graph"]]
+                root_ctx = data.get("@context")
+            else:
+                items = data if isinstance(data, list) else [data]
+                root_ctx = None
+            for item in items:
+                if not isinstance(item, dict):
+                    bad.append("%s #%d: not an object" % (r, i))
+                    continue
+                ctx = str(item.get("@context") or root_ctx or "")
+                if "schema.org" not in ctx:
+                    bad.append("%s #%d: @context" % (r, i))
+                typ = item.get("@type")
+                if isinstance(typ, list):
+                    typ = typ[0] if typ else ""
+                if not typ:
+                    bad.append("%s #%d: missing @type" % (r, i))
+                elif typ == "FAQPage" and len(item.get("mainEntity") or []) < 3:
+                    bad.append("%s #%d: FAQPage mainEntity=%d" % (r, i, len(item.get("mainEntity") or [])))
+    check(
+        "every sitemap page has JSON-LD",
+        not missing,
+        ("missing=%s" % missing) if missing else "%d blocks across %d pages" % (blocks_total, len(urls)),
+    )
+    check("JSON-LD blocks carry schema.org @context and @type", not bad, "; ".join(bad[:6]) if bad else "")
+
+
 def test_inline_js(inline_scripts: list[tuple[str, str, str]]) -> None:
     node = shutil.which("node")
     if not node:
@@ -463,10 +522,11 @@ def main() -> int:
         print("site directory not found:", ROOT)
         return 2
     test_inventory()
-    test_sitemap_beacon()
+    urls = test_sitemap_beacon()
     test_manifest()
     test_forbidden_hangul()
     inline_scripts = test_html()
+    test_jsonld_coverage(urls)
     test_inline_js(inline_scripts)
 
     failed = [r for r in results if not r[1]]

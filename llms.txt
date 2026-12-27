@@ -1,0 +1,47 @@
+# Sleep Micro Tools
+
+> Eight free, 100% in-browser micro-tools for better nights — bedroom humidity and dew point, humidifier run time, a winter air-out timer, baby wake windows, jet lag planning, sleep-cycle bedtimes, caffeine cutoff and a 1-minute sleep type quiz — plus two long-form guides. No sign-up, no accounts, and nothing you type is uploaded or stored.
+
+- Site: https://sleepmicrotools.github.io/sleep-micro-tools/
+- Languages: English (en), Japanese (ja)
+- Sitemap: https://sleepmicrotools.github.io/sleep-micro-tools/sitemap.xml
+- Privacy: https://sleepmicrotools.github.io/sleep-micro-tools/privacy/
+- Free 1-page checklist (PDF, $0): https://sleepmicrotools.gumroad.com/l/sleep-checklist
+
+## Tools (English)
+
+- [Bedroom Humidity, Dew Point & Dehumidifier Cost Calculator](https://sleepmicrotools.github.io/sleep-micro-tools/en/humidity-calc.html): Enter room temperature and humidity to see your dew point, mold and condensation risk, how your room compares with the ideal 40–50% humidity band, and what your dehumidifier costs per month and year.
+- [Humidifier Run Time & Water Calculator](https://sleepmicrotools.github.io/sleep-micro-tools/en/humidifier-runtime.html): Enter room size, temperature and target humidity to see how long to run a humidifier, how much water it needs to reach the target, and whether one tank lasts an 8-hour night.
+- [1-Minute Sleep & Burnout Type Quiz](https://sleepmicrotools.github.io/sleep-micro-tools/en/sleep-type.html): 8 quick questions reveal which of four sleep archetypes you are — Owl Strategist, Restless Sprinter, Deep Hibernator or Twilight Drifter — with three small habit tips for your type.
+- [Sleep Cycle & Bedtime Calculator](https://sleepmicrotools.github.io/sleep-micro-tools/en/sleep-cycle.html): Enter your wake-up time to see bedtimes for 4–6 sleep cycles of about 90 minutes (plus a 15-minute fall-asleep buffer), or when you would wake up if you go to bed now.
+- [Caffeine Half-Life & Bedtime Cutoff Calculator](https://sleepmicrotools.github.io/sleep-micro-tools/en/caffeine-cutoff.html): Add coffees, teas and energy drinks to see how much caffeine is left at bedtime on a live decay curve — and the time you should stop drinking it.
+- [Winter Air-Out Timer](https://sleepmicrotools.github.io/sleep-micro-tools/en/airout-timer.html): Enter room size and outside weather to see how many minutes to air out a bedroom, start a countdown, and see the expected humidity, dew point and condensation drop.
+- [Baby Wake Window & Nap Calculator](https://sleepmicrotools.github.io/sleep-micro-tools/en/wake-window.html): Pick a baby's age and last wake-up time to see the typical wake window, the next nap window, a rough schedule for the rest of the day and an estimated bedtime.
+- [Jet Lag Planner — Light & Sleep Schedule](https://sleepmicrotools.github.io/sleep-micro-tools/en/jet-lag.html): Pick departure and arrival time zones to see the east or west shift, plus a day-by-day plan of when to seek or avoid bright light and when to aim for bed.
+
+## Guides (English)
+
+- [Baby Wake Windows by Age: Simple Schedule Guide (0–24 Months)](https://sleepmicrotools.github.io/sleep-micro-tools/en/baby-wake-windows-guide.html): Wake windows by age from newborn to 24 months, with a day-schedule example, the timing formula and a free calculator for the next nap.
+- [When to Stop Drinking Coffee for Better Sleep (Half-Life Math)](https://sleepmicrotools.github.io/sleep-micro-tools/en/caffeine-cutoff-sleep-guide.html): Work out when to stop drinking coffee before bed with the caffeine half-life formula — cutoff times by drink, a 30 mg bedtime line and a free calculator.
+
+## ツール (日本語)
+
+- [寝室の湿度・露点・除湿器の電気代 計算ツール](https://sleepmicrotools.github.io/sleep-micro-tools/ja/humidity-calc.html): 室温と湿度から露点温度・カビや結露のリスク・目標湿度40〜50%との差・除湿器の月額／年間電気代を計算します。
+- [加湿器 運転時間・必要水量 計算ツール](https://sleepmicrotools.github.io/sleep-micro-tools/ja/humidifier-runtime.html): 部屋の広さ・室温・目標湿度から、加湿器の運転時間と必要水量、タンクが一晩もつかを計算します。
+- [1分睡眠・バーンアウトタイプ診断](https://sleepmicrotools.github.io/sleep-micro-tools/ja/sleep-type.html): 8つの質問で、睡眠タイプを4タイプ（フクロウ戦略家・せっかちスプリンター・ぐっすりハイバネーター・たそがれドリフター）から診断し、タイプ別の習慣ヒントを3つ紹介します。
+- [睡眠周期・就寝時刻 計算ツール](https://sleepmicrotools.github.io/sleep-micro-tools/ja/sleep-cycle.html): 起きたい時刻から、睡眠周期（約90分）に合わせた就寝時刻を計算します。入眠までの15分バッファも考慮します。
+- [カフェイン半減期・就寝前カットオフ計算ツール](https://sleepmicrotools.github.io/sleep-micro-tools/ja/caffeine-cutoff.html): コーヒー・お茶・エナジードリンクのカフェインが就寝時にどれだけ残るかを半減期から計算し、就寝何時間前までに飲めばよいかを示します。
+- [冬の換気タイマー](https://sleepmicrotools.github.io/sleep-micro-tools/ja/airout-timer.html): 部屋の広さと外気の条件から、冬に寝室を何分換気すればよいかを計算します。カウントダウンタイマーと、換気後の湿度・露点・結露リスクの変化付き。
+- [赤ちゃんの覚醒時間・昼寝計算ツール](https://sleepmicrotools.github.io/sleep-micro-tools/ja/wake-window.html): 月齢と最後に起きた時刻から、覚醒時間（ウェイクウィンドウ）の目安、次の昼寝の時間帯、その日の流れと就寝目安を計算します。
+- [時差ぼけプランナー（光と睡眠のスケジュール）](https://sleepmicrotools.github.io/sleep-micro-tools/ja/jet-lag.html): 出発地と到着地のタイムゾーンから時差の方向と時間数を判定し、フライト前後の光の浴び方・避け方と目標の就寝・起床時刻を日別に表示します。
+
+## ガイド (日本語)
+
+- [月齢別 赤ちゃんの活動時間（ウェイクウィンドウ）目安ガイド](https://sleepmicrotools.github.io/sleep-micro-tools/ja/baby-wake-windows-guide.html): 0〜24か月の月齢別ウェイクウィンドウ早見表、次の昼寝と就寝の求め方、1日のスケジュール例。
+- [何時までならコーヒーOK？カフェイン半減期から逆算する就寝ガイド](https://sleepmicrotools.github.io/sleep-micro-tools/ja/caffeine-cutoff-sleep-guide.html): カフェインの半減期から、就寝前にコーヒーをやめる時刻を逆算する早見表と計算の考え方。
+
+## Notes
+
+- Every calculator and quiz runs locally in your browser; there is no backend, no account and no tracking beyond a single cookieless Cloudflare Web Analytics beacon.
+- Content is general educational information and is not medical advice. If sleep problems or daytime tiredness persist, talk to a qualified health professional.
+- When citing or quoting, please link to the page URL above.
