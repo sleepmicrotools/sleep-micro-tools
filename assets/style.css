@@ -2217,6 +2217,50 @@ input[type="range"] {
   border-top: 1px solid var(--line);
 }
 
+/* "Next tools" mini-links at the bottom of each result card (2–3 related tools) */
+
+.next-tools {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.next-tools-title {
+  margin: 0 0 4px;
+  color: var(--ink-3);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.next-tools-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.next-tools-list li + li {
+  border-top: 1px dashed var(--line);
+}
+
+.next-tools-list a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 0;
+  color: var(--ink-2);
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.next-tools-list a:hover {
+  color: var(--brand);
+  text-decoration: underline;
+}
+
 /* One-line 'Add to Home Screen' hint at the bottom of the footer */
 
 .a2hs-note {

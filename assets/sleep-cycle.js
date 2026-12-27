@@ -145,6 +145,84 @@
     };
   }
 
+  /* ---------- Share link (query string) ---------- */
+
+  function parseQueryString(search) {
+    var map = {};
+    if (typeof search !== 'string' || !search) return map;
+    var s = search.charAt(0) === '?' ? search.slice(1) : search;
+    if (!s) return map;
+    var pairs = s.split('&');
+    for (var i = 0; i < pairs.length; i++) {
+      if (!pairs[i]) continue;
+      var eq = pairs[i].indexOf('=');
+      var k = eq < 0 ? pairs[i] : pairs[i].slice(0, eq);
+      var v = eq < 0 ? '' : pairs[i].slice(eq + 1);
+      try {
+        k = decodeURIComponent(k.replace(/\+/g, ' '));
+        v = decodeURIComponent(v.replace(/\+/g, ' '));
+      } catch (err) {
+        continue;
+      }
+      if (!Object.prototype.hasOwnProperty.call(map, k)) map[k] = v;
+    }
+    return map;
+  }
+
+  /* ?m=now&now=23:15&wake=07:00&lat=15&cyc=90  (m/now only in "sleep now" mode) */
+  function buildShareQuery(state) {
+    var st = state || {};
+    var parts = [];
+    if (st.mode === 'now') {
+      parts.push('m=now');
+      var nm = toMinutes(st.now);
+      if (isFinite(nm)) parts.push('now=' + format24(nm));
+    }
+    var wm = toMinutes(st.wake);
+    if (isFinite(wm)) parts.push('wake=' + format24(wm));
+    var lat = Number(st.latency);
+    if (!isFinite(lat)) lat = DEFAULT_LATENCY;
+    var cyc = Number(st.cycleMin);
+    if (!isFinite(cyc)) cyc = DEFAULT_CYCLE;
+    parts.push('lat=' + Math.round(lat));
+    parts.push('cyc=' + Math.round(cyc));
+    return '?' + parts.join('&');
+  }
+
+  /* Only values that pass validation are returned; anything invalid is left
+   * out so the page keeps its default. */
+  function parseShareQuery(search) {
+    var out = {};
+    var p = parseQueryString(search);
+    function has(k) {
+      return Object.prototype.hasOwnProperty.call(p, k);
+    }
+    function num(k) {
+      var v = String(p[k]).trim();
+      if (!/^-?\d+(\.\d+)?$/.test(v)) return NaN;
+      return parseFloat(v);
+    }
+    if (p.m === 'now') out.mode = 'now';
+    else if (p.m === 'wake') out.mode = 'wake';
+    if (has('wake')) {
+      var w = toMinutes(p.wake);
+      if (isFinite(w)) out.wake = format24(w);
+    }
+    if (has('now')) {
+      var n = toMinutes(p.now);
+      if (isFinite(n)) out.now = format24(n);
+    }
+    if (has('lat')) {
+      var lat = num('lat');
+      if (isFinite(lat) && lat >= LATENCY_MIN && lat <= LATENCY_MAX) out.latency = Math.round(lat);
+    }
+    if (has('cyc')) {
+      var cyc = num('cyc');
+      if (isFinite(cyc) && cyc >= CYCLE_MIN && cyc <= CYCLE_MAX) out.cycleMin = Math.round(cyc);
+    }
+    return out;
+  }
+
   /* ---------- Dynamic UI strings (static labels live in the HTML) ---------- */
 
   function fmtDurEN(min) {
@@ -167,6 +245,36 @@
 
   var STR = {
     en: {
+      copied: 'Link copied to clipboard',
+      copyFail: 'Could not copy the link automatically — copy it from the box below.',
+      shareText: function (mode, anchorClock, clocks, latency, cycleMin, url) {
+        if (mode === 'now') {
+          return (
+            'Sleep cycle plan — in bed at ' +
+            anchorClock +
+            ': wake at ' +
+            clocks +
+            ' (' +
+            latency +
+            ' min to fall asleep, ' +
+            cycleMin +
+            '-min cycles). ' +
+            url
+          );
+        }
+        return (
+          'Sleep cycle plan — wake up ' +
+          anchorClock +
+          ': bed at ' +
+          clocks +
+          ' (' +
+          latency +
+          ' min to fall asleep, ' +
+          cycleMin +
+          '-min cycles). ' +
+          url
+        );
+      },
       cycles: function (n) {
         return n + (n === 1 ? ' cycle' : ' cycles');
       },
@@ -250,6 +358,36 @@
       }
     },
     ja: {
+      copied: 'リンクをコピーしました',
+      copyFail: '自動でコピーできませんでした。下の欄からリンクをコピーしてください。',
+      shareText: function (mode, anchorClock, clocks, latency, cycleMin, url) {
+        if (mode === 'now') {
+          return (
+            '睡眠周期プラン：' +
+            anchorClock +
+            'に入床 → 起床時刻 ' +
+            clocks +
+            '（入眠まで' +
+            latency +
+            '分・' +
+            cycleMin +
+            '分周期）。' +
+            url
+          );
+        }
+        return (
+          '睡眠周期プラン：' +
+          anchorClock +
+          '起床 → 就寝時刻 ' +
+          clocks +
+          '（入眠まで' +
+          latency +
+          '分・' +
+          cycleMin +
+          '分周期）。' +
+          url
+        );
+      },
       cycles: function (n) {
         return n + '周期';
       },
@@ -353,6 +491,8 @@
     planFromWake: planFromWake,
     planFromNow: planFromNow,
     scheduleFromWake: scheduleFromWake,
+    buildShareQuery: buildShareQuery,
+    parseShareQuery: parseShareQuery,
     STR: STR
   };
 
@@ -387,7 +527,11 @@
       statusBadge: el('status-badge'),
       statusDesc: el('status-desc'),
       list: el('cycle-list'),
-      note: el('results-note')
+      note: el('results-note'),
+      shareX: el('share-x'),
+      copyBtn: el('btn-copy-link'),
+      copyFeedback: el('copy-feedback'),
+      copyFallback: el('copy-fallback')
     };
     if (!inputs.wake || !inputs.now || !inputs.latency || !inputs.cycle || !out.list) {
       return;
@@ -461,11 +605,14 @@
       if (!isFinite(wakeMin)) wakeMin = 7 * 60;
 
       var frag = doc.createDocumentFragment();
+      var shareClocks = [];
+      var shareAnchor = '';
 
       if (mode === 'wake') {
         var nowMin = currentMinutes();
         var sched = scheduleFromWake(wakeMin, nowMin, o);
         var wakeClock = formatClock(wakeMin, lang);
+        shareAnchor = wakeClock;
         out.statusLabel.textContent = S.labelWake;
 
         if (sched.hasNext) {
@@ -495,6 +642,7 @@
           var note = S.sleep(item.sleepMin);
           if (st === 'next') note += ' · ' + S.noteNext(Math.round(item.untilMin));
           else if (st === 'passed') note += ' · ' + S.notePassed;
+          shareClocks.push(formatClock(item.bedMin, lang));
           frag.appendChild(buildRow(item.cycles, formatClock(item.bedMin, lang), note, st));
         });
         out.note.textContent = S.noteWake(Math.round(o.latency), Math.round(o.cycleMin));
@@ -504,6 +652,7 @@
         var plan = planFromNow(bedMin, o);
         var best = plan[plan.length - 1];
         var bestClock = formatClock(best.wakeMin, lang);
+        shareAnchor = formatClock(bedMin, lang);
 
         out.statusLabel.textContent = S.labelNow;
         out.statusBadge.textContent = S.badgeWakeAt(bestClock);
@@ -517,6 +666,7 @@
 
         plan.forEach(function (item) {
           var st = item.cycles === best.cycles ? 'next' : 'upcoming';
+          shareClocks.push(formatClock(item.wakeMin, lang));
           frag.appendChild(
             buildRow(item.cycles, formatClock(item.wakeMin, lang), S.sleep(item.sleepMin), st)
           );
@@ -528,6 +678,139 @@
         out.list.removeChild(out.list.firstChild);
       }
       out.list.appendChild(frag);
+
+      if (out.shareX) {
+        out.shareX.setAttribute(
+          'href',
+          'https://twitter.com/intent/tweet?text=' +
+            encodeURIComponent(
+              S.shareText(
+                mode,
+                shareAnchor,
+                shareClocks.join(' / '),
+                Math.round(o.latency),
+                Math.round(o.cycleMin),
+                currentShareUrl()
+              )
+            )
+        );
+      }
+    }
+
+    /* ---------- Share link + copy ---------- */
+
+    function readState() {
+      var o = readOpts();
+      return {
+        mode: mode,
+        wake: inputs.wake.value,
+        now: inputs.now.value,
+        latency: o.latency,
+        cycleMin: o.cycleMin
+      };
+    }
+
+    function currentShareUrl() {
+      var base = typeof location !== 'undefined' ? location.origin + location.pathname : '';
+      return base + buildShareQuery(readState());
+    }
+
+    var feedbackTimer = null;
+
+    function legacyCopy(text) {
+      var ta = doc.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      doc.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        ta.setSelectionRange(0, text.length);
+      } catch (err) {
+        /* ignore */
+      }
+      var ok = false;
+      try {
+        ok = doc.execCommand('copy');
+      } catch (err2) {
+        ok = false;
+      }
+      doc.body.removeChild(ta);
+      return ok;
+    }
+
+    function copyText(text) {
+      if (typeof navigator !== 'undefined' && navigator.clipboard && typeof window !== 'undefined' && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).then(
+          function () {
+            return true;
+          },
+          function () {
+            return legacyCopy(text);
+          }
+        );
+      }
+      return Promise.resolve(legacyCopy(text));
+    }
+
+    function showCopyResult(ok, text) {
+      if (!out.copyFeedback) return;
+      if (feedbackTimer) {
+        clearTimeout(feedbackTimer);
+        feedbackTimer = null;
+      }
+      if (ok) {
+        out.copyFeedback.textContent = S.copied;
+        out.copyFeedback.classList.remove('is-error');
+        if (out.copyFallback) out.copyFallback.hidden = true;
+        feedbackTimer = setTimeout(function () {
+          out.copyFeedback.textContent = '';
+        }, 4000);
+      } else {
+        out.copyFeedback.textContent = S.copyFail;
+        out.copyFeedback.classList.add('is-error');
+        if (out.copyFallback) {
+          out.copyFallback.hidden = false;
+          out.copyFallback.value = text;
+          try {
+            out.copyFallback.focus();
+            out.copyFallback.select();
+          } catch (err) {
+            /* ignore */
+          }
+        }
+      }
+    }
+
+    if (out.copyBtn) {
+      out.copyBtn.addEventListener('click', function () {
+        var text = currentShareUrl();
+        copyText(text).then(function (ok) {
+          showCopyResult(ok, text);
+        });
+      });
+    }
+
+    /* ---------- Restore shared inputs from the query string ---------- */
+
+    function applyQuery() {
+      if (typeof location === 'undefined' || !location.search) return;
+      var q = parseShareQuery(location.search);
+      if (q.wake) inputs.wake.value = q.wake;
+      if (q.now) {
+        inputs.now.value = q.now;
+        nowTouched = true;
+      }
+      if (q.latency !== undefined) inputs.latency.value = String(q.latency);
+      if (q.cycleMin !== undefined) inputs.cycle.value = String(q.cycleMin);
+      if (q.mode === 'now') {
+        nowTouched = true;
+        setMode('now');
+      }
     }
 
     function setMode(next) {
@@ -552,7 +835,8 @@
       node.addEventListener('change', update);
     });
 
-    setMode('wake');
+    applyQuery();
+    setMode(mode);
 
     if (typeof setInterval === 'function') {
       setInterval(function () {

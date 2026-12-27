@@ -248,6 +248,125 @@
     return Math.max(THRESHOLD_MG, Math.ceil(v / step) * step);
   }
 
+  /* ---------- Share link (query string) ---------- */
+
+  var DRINK_TYPES = ['none', 'coffee', 'espresso', 'green-tea', 'black-tea', 'energy', 'cola', 'decaf', 'custom'];
+
+  function parseQueryString(search) {
+    var map = {};
+    if (typeof search !== 'string' || !search) return map;
+    var s = search.charAt(0) === '?' ? search.slice(1) : search;
+    if (!s) return map;
+    var pairs = s.split('&');
+    for (var i = 0; i < pairs.length; i++) {
+      if (!pairs[i]) continue;
+      var eq = pairs[i].indexOf('=');
+      var k = eq < 0 ? pairs[i] : pairs[i].slice(0, eq);
+      var v = eq < 0 ? '' : pairs[i].slice(eq + 1);
+      try {
+        k = decodeURIComponent(k.replace(/\+/g, ' '));
+        v = decodeURIComponent(v.replace(/\+/g, ' '));
+      } catch (err) {
+        continue;
+      }
+      if (!Object.prototype.hasOwnProperty.call(map, k)) map[k] = v;
+    }
+    return map;
+  }
+
+  function fmtShareMg(mg) {
+    return String(Math.round(Number(mg) * 10) / 10);
+  }
+
+  /* ?bed=23:00&hl=5&d1=coffee,95,15:00&d2=green-tea,30,18:00&d3=none */
+  function buildShareQuery(state) {
+    var st = state || {};
+    var parts = [];
+    var bedMin = toMinutes(st.bed);
+    parts.push('bed=' + (isFinite(bedMin) ? format24(bedMin) : '23:00'));
+    var hl = Number(st.halfLife);
+    if (!isFinite(hl)) hl = DEFAULT_HALF_LIFE;
+    parts.push('hl=' + String(Math.round(hl * 10) / 10));
+    var drinks = st.drinks || [];
+    for (var i = 0; i < 3; i++) {
+      var d = drinks[i];
+      var val = 'none';
+      if (d && d.type && d.type !== 'none' && DRINK_TYPES.indexOf(d.type) >= 0) {
+        var mg = Number(d.mg);
+        var tm = toMinutes(d.time);
+        if (isFinite(mg) && mg > 0 && isFinite(tm)) {
+          val = d.type + ',' + fmtShareMg(mg) + ',' + format24(tm);
+        }
+      }
+      parts.push('d' + (i + 1) + '=' + val);
+    }
+    return '?' + parts.join('&');
+  }
+
+  /* Only valid values are returned; an invalid drink row or number is left out
+   * so the page keeps its default for that row. */
+  function parseShareQuery(search) {
+    var out = {};
+    var p = parseQueryString(search);
+    function has(k) {
+      return Object.prototype.hasOwnProperty.call(p, k);
+    }
+    if (has('bed')) {
+      var b = toMinutes(p.bed);
+      if (isFinite(b)) out.bed = format24(b);
+    }
+    if (has('hl')) {
+      var hlRaw = String(p.hl).trim();
+      if (/^\d+(\.\d+)?$/.test(hlRaw)) {
+        var hl = parseFloat(hlRaw);
+        if (isFinite(hl) && hl >= HALF_LIFE_MIN && hl <= HALF_LIFE_MAX) out.halfLife = Math.round(hl * 2) / 2;
+      }
+    }
+    var drinks = [];
+    var any = false;
+    for (var i = 1; i <= 3; i++) {
+      var key = 'd' + i;
+      if (!has(key)) {
+        drinks.push(null);
+        continue;
+      }
+      var raw = String(p[key]).trim();
+      if (raw === 'none') {
+        drinks.push({ type: 'none' });
+        any = true;
+        continue;
+      }
+      var seg = raw.split(',');
+      if (seg.length !== 3) {
+        drinks.push(null);
+        continue;
+      }
+      var type = seg[0].trim();
+      var mgRaw = seg[1].trim();
+      var tm = toMinutes(seg[2].trim());
+      if (DRINK_TYPES.indexOf(type) < 0 || type === 'none') {
+        drinks.push(null);
+        continue;
+      }
+      if (!/^\d+(\.\d+)?$/.test(mgRaw)) {
+        drinks.push(null);
+        continue;
+      }
+      var mg = parseFloat(mgRaw);
+      if (!(mg > 0) || mg > 1000 || !isFinite(tm)) {
+        drinks.push(null);
+        continue;
+      }
+      if (type !== 'custom' && PRESET_MG[type] != null && Math.round(mg * 10) / 10 !== PRESET_MG[type]) {
+        type = 'custom';
+      }
+      drinks.push({ type: type, mg: mg, time: format24(tm) });
+      any = true;
+    }
+    if (any) out.drinks = drinks;
+    return out;
+  }
+
   /* ---------- Dynamic UI strings (static labels live in the HTML) ---------- */
 
   function fmtDurEN(min) {
@@ -270,6 +389,24 @@
 
   var STR = {
     en: {
+      copied: 'Link copied to clipboard',
+      copyFail: 'Could not copy the link automatically — copy it from the box below.',
+      shareText: function (rem, total, bedClock, cutoffClock, hl, url) {
+        return (
+          'Caffeine at bedtime: about ' +
+          rem +
+          ' mg left at ' +
+          bedClock +
+          ' from ' +
+          total +
+          ' mg (half-life ' +
+          hl +
+          ' h, last-caffeine time ' +
+          cutoffClock +
+          '). ' +
+          url
+        );
+      },
       levels: { low: 'Mostly cleared', moderate: 'Some may remain', high: 'Likely still active' },
       desc: {
         empty: 'Add a drink above to see how much caffeine is left at bedtime.',
@@ -336,6 +473,24 @@
       captionEmpty: 'Add at least one drink to draw the curve.'
     },
     ja: {
+      copied: 'リンクをコピーしました',
+      copyFail: '自動でコピーできませんでした。下の欄からリンクをコピーしてください。',
+      shareText: function (rem, total, bedClock, cutoffClock, hl, url) {
+        return (
+          '就寝時（' +
+          bedClock +
+          '）のカフェイン残量：約' +
+          rem +
+          ' mg（合計' +
+          total +
+          ' mg・半減期' +
+          hl +
+          '時間・最後のカフェイン ' +
+          cutoffClock +
+          '）。' +
+          url
+        );
+      },
       levels: { low: 'ほぼ抜けた', moderate: '少し残る', high: 'しっかり残る' },
       desc: {
         empty: '上の飲み物をえらぶと、就寝時に残るカフェイン量が表示されます。',
@@ -427,6 +582,8 @@
     intakeDots: intakeDots,
     decaySteps: decaySteps,
     niceMax: niceMax,
+    buildShareQuery: buildShareQuery,
+    parseShareQuery: parseShareQuery,
     STR: STR
   };
 
@@ -472,7 +629,11 @@
       dots: el('chart-dots'),
       labels: el('chart-labels'),
       caption: el('chart-caption'),
-      halfList: el('half-life-list')
+      halfList: el('half-life-list'),
+      shareX: el('share-x'),
+      copyBtn: el('btn-copy-link'),
+      copyFeedback: el('copy-feedback'),
+      copyFallback: el('copy-fallback')
     };
     if (!rows[0].type || !inputs.bed || !inputs.half || !out.chart) {
       return;
@@ -684,6 +845,23 @@
         out.caption.textContent = S.captionEmpty;
       }
 
+      if (out.shareX) {
+        out.shareX.setAttribute(
+          'href',
+          'https://twitter.com/intent/tweet?text=' +
+            encodeURIComponent(
+              S.shareText(
+                fmtMgValue(ev.totalMg > 0 ? ev.remainingMg : 0),
+                String(Math.round(ev.totalMg)),
+                bedClock,
+                ev.totalMg > 0 ? formatClock(ev.cutoffMin, lang) : '—',
+                String(ev.halfLife),
+                currentShareUrl()
+              )
+            )
+        );
+      }
+
       clearNode(out.halfList);
       if (ev.totalMg > 0) {
         var maxStepMg = Math.max(ev.atLatest, 1);
@@ -719,6 +897,135 @@
       }
     }
 
+    /* ---------- Share link + copy ---------- */
+
+    function readState() {
+      var hl = parseFloat(inputs.half.value);
+      if (!isFinite(hl)) hl = DEFAULT_HALF_LIFE;
+      var drinks = rows.map(function (row) {
+        if (!row || !row.type) return { type: 'none' };
+        var type = row.type.value;
+        if (type === 'none') return { type: 'none' };
+        return {
+          type: type,
+          mg: parseFloat(row.mg ? row.mg.value : ''),
+          time: row.time ? row.time.value : ''
+        };
+      });
+      return { bed: inputs.bed.value, halfLife: hl, drinks: drinks };
+    }
+
+    function currentShareUrl() {
+      var base = typeof location !== 'undefined' ? location.origin + location.pathname : '';
+      return base + buildShareQuery(readState());
+    }
+
+    var feedbackTimer = null;
+
+    function legacyCopy(text) {
+      var ta = doc.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      doc.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        ta.setSelectionRange(0, text.length);
+      } catch (err) {
+        /* ignore */
+      }
+      var ok = false;
+      try {
+        ok = doc.execCommand('copy');
+      } catch (err2) {
+        ok = false;
+      }
+      doc.body.removeChild(ta);
+      return ok;
+    }
+
+    function copyText(text) {
+      if (typeof navigator !== 'undefined' && navigator.clipboard && typeof window !== 'undefined' && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).then(
+          function () {
+            return true;
+          },
+          function () {
+            return legacyCopy(text);
+          }
+        );
+      }
+      return Promise.resolve(legacyCopy(text));
+    }
+
+    function showCopyResult(ok, text) {
+      if (!out.copyFeedback) return;
+      if (feedbackTimer) {
+        clearTimeout(feedbackTimer);
+        feedbackTimer = null;
+      }
+      if (ok) {
+        out.copyFeedback.textContent = S.copied;
+        out.copyFeedback.classList.remove('is-error');
+        if (out.copyFallback) out.copyFallback.hidden = true;
+        feedbackTimer = setTimeout(function () {
+          out.copyFeedback.textContent = '';
+        }, 4000);
+      } else {
+        out.copyFeedback.textContent = S.copyFail;
+        out.copyFeedback.classList.add('is-error');
+        if (out.copyFallback) {
+          out.copyFallback.hidden = false;
+          out.copyFallback.value = text;
+          try {
+            out.copyFallback.focus();
+            out.copyFallback.select();
+          } catch (err) {
+            /* ignore */
+          }
+        }
+      }
+    }
+
+    if (out.copyBtn) {
+      out.copyBtn.addEventListener('click', function () {
+        var text = currentShareUrl();
+        copyText(text).then(function (ok) {
+          showCopyResult(ok, text);
+        });
+      });
+    }
+
+    /* ---------- Restore shared inputs from the query string ---------- */
+
+    function applyQuery() {
+      if (typeof location === 'undefined' || !location.search) return;
+      var q = parseShareQuery(location.search);
+      if (q.bed) inputs.bed.value = q.bed;
+      if (q.halfLife !== undefined) inputs.half.value = String(q.halfLife);
+      if (q.drinks) {
+        for (var i = 0; i < 3; i++) {
+          var d = q.drinks[i];
+          var row = rows[i];
+          if (!d || !row || !row.type) continue;
+          if (d.type === 'none') {
+            row.type.value = 'none';
+            if (row.extra) row.extra.hidden = true;
+          } else {
+            row.type.value = d.type;
+            if (row.mg) row.mg.value = String(d.mg);
+            if (row.time) row.time.value = d.time;
+            if (row.extra) row.extra.hidden = false;
+          }
+        }
+      }
+    }
+
+    applyQuery();
     update();
   }
 

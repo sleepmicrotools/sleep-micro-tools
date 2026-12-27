@@ -99,10 +99,101 @@
     };
   }
 
+  /* ---------- Share link (query string) ---------- */
+
+  var SHARE_BOUNDS = {
+    C: { tMin: 5, tMax: 40, outMin: -20, outMax: 45 },
+    F: { tMin: 41, tMax: 104, outMin: -4, outMax: 113 }
+  };
+  var WATT_MIN = 0;
+  var WATT_MAX = 3000;
+
+  function rateMaxFor(lang) {
+    return lang === 'ja' ? 200 : 5;
+  }
+
+  function fmtShareNum(v) {
+    return String(Math.round(Number(v) * 100) / 100);
+  }
+
+  function parseQueryString(search) {
+    var map = {};
+    if (typeof search !== 'string' || !search) return map;
+    var s = search.charAt(0) === '?' ? search.slice(1) : search;
+    if (!s) return map;
+    var pairs = s.split('&');
+    for (var i = 0; i < pairs.length; i++) {
+      if (!pairs[i]) continue;
+      var eq = pairs[i].indexOf('=');
+      var k = eq < 0 ? pairs[i] : pairs[i].slice(0, eq);
+      var v = eq < 0 ? '' : pairs[i].slice(eq + 1);
+      try {
+        k = decodeURIComponent(k.replace(/\+/g, ' '));
+        v = decodeURIComponent(v.replace(/\+/g, ' '));
+      } catch (err) {
+        continue;
+      }
+      if (!Object.prototype.hasOwnProperty.call(map, k)) map[k] = v;
+    }
+    return map;
+  }
+
+  function buildShareQuery(state) {
+    var st = state || {};
+    var unit = st.unit === 'F' ? 'F' : 'C';
+    var parts = [
+      't=' + fmtShareNum(st.inTemp),
+      'rh=' + Math.round(Number(st.rh)),
+      'out=' + fmtShareNum(st.outTemp),
+      'w=' + fmtShareNum(st.watt),
+      'h=' + fmtShareNum(st.hours),
+      'r=' + fmtShareNum(st.rate)
+    ];
+    if (unit === 'F') parts.push('u=f');
+    return '?' + parts.join('&');
+  }
+
+  /* Returns only the values that are valid for the page (lang) — anything
+   * missing or out of range is left out so the default stays in place. */
+  function parseShareQuery(search, lang) {
+    var out = {};
+    var p = parseQueryString(search);
+    function num(key) {
+      if (!Object.prototype.hasOwnProperty.call(p, key)) return NaN;
+      var v = p[key].trim();
+      if (!/^-?\d+(\.\d+)?$/.test(v)) return NaN;
+      return parseFloat(v);
+    }
+    var u = p.u;
+    var unit = u && String(u).toLowerCase() === 'f' ? 'F' : 'C';
+    if (unit === 'F') out.unit = 'F';
+    var b = SHARE_BOUNDS[unit];
+    var t = num('t');
+    if (isFinite(t) && t >= b.tMin && t <= b.tMax) out.inTemp = t;
+    var rh = num('rh');
+    if (isFinite(rh) && rh >= RH_MIN && rh <= RH_MAX) out.rh = Math.round(rh);
+    var o = num('out');
+    if (isFinite(o) && o >= b.outMin && o <= b.outMax) out.outTemp = o;
+    var w = num('w');
+    if (isFinite(w) && w >= WATT_MIN && w <= WATT_MAX) out.watt = w;
+    var h = num('h');
+    if (isFinite(h) && h >= 0 && h <= 24) out.hours = h;
+    var r = num('r');
+    if (isFinite(r) && r >= 0 && r <= rateMaxFor(lang)) out.rate = r;
+    return out;
+  }
+
   /* ---------- Dynamic UI strings (static labels live in the HTML) ---------- */
 
   var STR = {
     en: {
+      copied: 'Link copied to clipboard',
+      copyFail: 'Could not copy the link automatically — copy it from the box below.',
+      shareText: function (rh, dew, level, url) {
+        return (
+          'Bedroom humidity check: ' + rh + '% RH → dew point ' + dew + ' · risk: ' + level + '. ' + url
+        );
+      },
       levels: { low: 'Low', moderate: 'Moderate', high: 'High' },
       comfort: {
         dry: 'Dry and crisp',
@@ -185,6 +276,11 @@
       }
     },
     ja: {
+      copied: 'リンクをコピーしました',
+      copyFail: '自動でコピーできませんでした。下の欄からリンクをコピーしてください。',
+      shareText: function (rh, dew, level, url) {
+        return '寝室の湿度チェック：湿度' + rh + '% → 露点 ' + dew + '・リスク' + level + '。' + url;
+      },
       levels: { low: '低い', moderate: 'やや高め', high: '高い' },
       comfort: {
         dry: '乾いてさらっとした空気',
@@ -289,6 +385,8 @@
     comfortBand: comfortBand,
     assess: assess,
     energyCost: energyCost,
+    buildShareQuery: buildShareQuery,
+    parseShareQuery: parseShareQuery,
     STR: STR
   };
 
@@ -338,7 +436,11 @@
       inTempLabel: el('in-temp-label'),
       outTempLabel: el('out-temp-label'),
       unitC: el('unit-c'),
-      unitF: el('unit-f')
+      unitF: el('unit-f'),
+      shareX: el('share-x'),
+      copyBtn: el('btn-copy-link'),
+      copyFeedback: el('copy-feedback'),
+      copyFallback: el('copy-fallback')
     };
 
     var unit = 'C'; // the °C/°F toggle exists on the EN page only
@@ -461,6 +563,130 @@
       out.costYear.textContent = fmtMoney(c.costYear);
       out.kwhMonth.textContent = S.kwhMonth(fmtKwh(c.kwhMonth));
       out.kwhDay.textContent = S.kwhDay(fmtKwh(c.kwhDay));
+
+      if (out.shareX) {
+        out.shareX.setAttribute(
+          'href',
+          'https://twitter.com/intent/tweet?text=' +
+            encodeURIComponent(S.shareText(rh, fmtTemp(a.dewPointC), S.levels[a.overall], currentShareUrl()))
+        );
+      }
+    }
+
+    /* ---------- Share link + copy ---------- */
+
+    function readState() {
+      var b = tempBounds();
+      return {
+        unit: unit,
+        inTemp: num(inputs.inTemp, defaults.inTemp, b.min, b.max),
+        rh: num(inputs.inRh, defaults.rh, RH_MIN, RH_MAX),
+        outTemp: num(inputs.outTemp, defaults.outTemp, b.outMin, b.outMax),
+        watt: num(inputs.watt, defaults.watt, 0, 3000),
+        hours: num(inputs.hours, defaults.hours, 0, 24),
+        rate: num(inputs.rate, defaults.rate, 0, rateMaxFor(lang))
+      };
+    }
+
+    function currentShareUrl() {
+      var base = typeof location !== 'undefined' ? location.origin + location.pathname : '';
+      return base + buildShareQuery(readState());
+    }
+
+    var feedbackTimer = null;
+
+    function legacyCopy(text) {
+      var ta = doc.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      doc.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        ta.setSelectionRange(0, text.length);
+      } catch (err) {
+        /* ignore */
+      }
+      var ok = false;
+      try {
+        ok = doc.execCommand('copy');
+      } catch (err2) {
+        ok = false;
+      }
+      doc.body.removeChild(ta);
+      return ok;
+    }
+
+    function copyText(text) {
+      if (typeof navigator !== 'undefined' && navigator.clipboard && typeof window !== 'undefined' && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).then(
+          function () {
+            return true;
+          },
+          function () {
+            return legacyCopy(text);
+          }
+        );
+      }
+      return Promise.resolve(legacyCopy(text));
+    }
+
+    function showCopyResult(ok, text) {
+      if (!out.copyFeedback) return;
+      if (feedbackTimer) {
+        clearTimeout(feedbackTimer);
+        feedbackTimer = null;
+      }
+      if (ok) {
+        out.copyFeedback.textContent = S.copied;
+        out.copyFeedback.classList.remove('is-error');
+        if (out.copyFallback) out.copyFallback.hidden = true;
+        feedbackTimer = setTimeout(function () {
+          out.copyFeedback.textContent = '';
+        }, 4000);
+      } else {
+        out.copyFeedback.textContent = S.copyFail;
+        out.copyFeedback.classList.add('is-error');
+        if (out.copyFallback) {
+          out.copyFallback.hidden = false;
+          out.copyFallback.value = text;
+          try {
+            out.copyFallback.focus();
+            out.copyFallback.select();
+          } catch (err) {
+            /* ignore */
+          }
+        }
+      }
+    }
+
+    if (out.copyBtn) {
+      out.copyBtn.addEventListener('click', function () {
+        var text = currentShareUrl();
+        copyText(text).then(function (ok) {
+          showCopyResult(ok, text);
+        });
+      });
+    }
+
+    /* ---------- Restore shared inputs from the query string ---------- */
+
+    function applyQuery() {
+      if (typeof location === 'undefined' || !location.search) return;
+      var q = parseShareQuery(location.search, lang);
+      if (q.unit === 'F' && out.unitC && out.unitF) {
+        applyUnit('F');
+      }
+      if (q.inTemp !== undefined) inputs.inTemp.value = String(q.inTemp);
+      if (q.outTemp !== undefined) inputs.outTemp.value = String(q.outTemp);
+      if (q.rh !== undefined) inputs.inRh.value = String(q.rh);
+      if (q.watt !== undefined) inputs.watt.value = String(q.watt);
+      if (q.hours !== undefined) inputs.hours.value = String(q.hours);
+      if (q.rate !== undefined) inputs.rate.value = String(q.rate);
     }
 
     function applyUnit(nextUnit) {
@@ -512,6 +738,7 @@
       });
     }
 
+    applyQuery();
     update();
   }
 
