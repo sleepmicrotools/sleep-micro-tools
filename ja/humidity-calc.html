@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="../assets/style.css">
   <script src="../assets/lang.js" defer></script>
   <script src="../assets/humidity-calc.js" defer></script>
+  <script src="../assets/share-card.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -192,6 +193,7 @@
         </div>
         <div class="action-row">
           <button type="button" class="btn btn-primary" id="btn-copy-link">この結果のリンクをコピー</button>
+          <button type="button" class="btn btn-ghost" id="btn-share-card">結果カードを保存</button>
           <a class="btn btn-ghost btn-sm" id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer">Xでシェア</a>
         </div>
         <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
@@ -262,6 +264,27 @@
     </div>
     <p class="wrap a2hs-note">よく使うなら、ブラウザのメニューから「ホーム画面に追加」（または「アプリをインストール」）を選ぶと、1タップで開けます。</p>
   </footer>
+<script>
+(function () {
+  var btn = document.getElementById('btn-share-card');
+  if (!btn) return;
+  function val(id, fallback) {
+    var v = parseFloat(document.getElementById(id).value);
+    return isFinite(v) ? v : fallback;
+  }
+  btn.addEventListener('click', function () {
+    if (typeof ShareCard === 'undefined') return;
+    var f = document.getElementById('unit-f');
+    var isF = !!(f && f.getAttribute('aria-pressed') === 'true');
+    function toC(v) { return isF ? (v - 32) * 5 / 9 : v; }
+    ShareCard.share('humidity', {
+      indoorC: toC(val('in-temp', isF ? 68 : 20)),
+      rh: val('in-rh', 55),
+      outdoorC: toC(val('out-temp', isF ? 41 : 5))
+    }, { lang: document.documentElement.lang === 'ja' ? 'ja' : 'en' });
+  });
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e0e2a3c95c504fa6a8eeefd4627fb520"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
