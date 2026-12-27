@@ -608,6 +608,8 @@ input[type="range"] {
 
 .seg button {
   padding: 3px 10px;
+  min-height: 40px;
+  min-width: 44px;
   border: 0;
   border-radius: 8px;
   background: transparent;
@@ -958,10 +960,16 @@ input[type="range"] {
 }
 
 .btn-sm {
-  min-height: 36px;
+  min-height: 42px;
   padding: 6px 14px;
   font-size: 0.82rem;
   border-radius: 11px;
+}
+
+/* Touch screens: keep every small control at least 44px tall (unit toggles, copy/share buttons). */
+@media (pointer: coarse) {
+  .btn-sm { min-height: 44px; }
+  .seg button { min-height: 44px; min-width: 46px; }
 }
 
 .btn-block {
@@ -1337,6 +1345,7 @@ input[type="range"] {
 
 .type-preview summary {
   cursor: pointer;
+  padding: 10px 0;
   color: var(--ink-2);
   font-size: 0.92rem;
   font-weight: 700;
