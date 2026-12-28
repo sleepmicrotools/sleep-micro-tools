@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bedroom Light Planner — Sunrise, Sunset, Moonlight &amp; UV Sleep Timing Calculator</title>
+  <meta name="description" content="Free bedroom light calculator: today's sunrise, sunset, dusk, moon phase and UV peak, plus when to open curtains, dim lights and sleep in the dark.">
+  <link rel="canonical" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/light-timing.html">
+  <link rel="alternate" hreflang="en" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/light-timing.html">
+  <link rel="alternate" hreflang="ja" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/light-timing.html">
+  <link rel="alternate" hreflang="x-default" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/light-timing.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%234f46e5'/%3E%3Cpath d='M32 8a16 16 0 0 0 24 24 24 24 0 1 1-24-24Z' fill='%23fff'/%3E%3Ccircle cx='47' cy='18' r='3' fill='%23fde68a'/%3E%3C/svg%3E">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sleep Micro Tools">
+  <meta property="og:title" content="Bedroom Light Planner — Sunrise, Sunset &amp; UV Sleep Timing">
+  <meta property="og:description" content="See today's sunrise, sunset, dusk, moon brightness and clear-sky UV peak for your city, and when to open curtains, dim lights and sleep in the dark.">
+  <meta property="og:url" content="https://sleepmicrotools.github.io/sleep-micro-tools/en/light-timing.html">
+  <meta property="og:image" content="https://sleepmicrotools.github.io/sleep-micro-tools/assets/og.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0f1f" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/lang.js" defer></script>
+  <script src="../assets/light-timing.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Bedroom Light Planner — Sunrise, Sunset, Moonlight & UV Sleep Timing Calculator",
+  "url": "https://sleepmicrotools.github.io/sleep-micro-tools/en/light-timing.html",
+  "description": "Free in-browser bedroom light planner: sunrise, sunset, civil twilight, moon phase and clear-sky UV peak for a date and place, with morning light, dimming and dark-sleep windows.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What time is sunrise and sunset today?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pick your city (or enter latitude and longitude) and the date. The planner uses the NOAA solar position equations to work out solar noon, sunrise and sunset for that place in local clock time, along with the length of daylight and the start and end of civil twilight."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should I open the curtains for morning light?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The morning light window runs from sunrise to one hour after sunrise. Opening the curtains then (or stepping outside) gives your eyes the bright light that helps keep your body clock on daytime time. East-facing windows catch it directly; for north- or west-facing rooms, going outside works better."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does moonlight really affect sleep?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A bright gibbous or full moon can add a little light to a bedroom without blackout curtains. The planner estimates tonight's moon phase and brightness and checks whether the moon is up during your sleep window. When the moon is bright and up for 30 minutes or more of that window, it suggests blackout curtains or an eye mask."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate is the UV estimate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The UV number is a clear-sky estimate from the sun's height at solar noon (Madronich 2007, ozone 300 DU). Clouds, ozone, altitude and shade can lower the real UV index a lot, so treat it as an upper guide for the peak window around solar noon — not a measurement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this medical advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is general wellness reference only, based on sun, moon and sleep-timing maths, not medical advice. Talk to a doctor about sleep or health concerns."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../" aria-label="Sleep Micro Tools — home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor" opacity=".14"/><path d="M16 4a8 8 0 0 0 12 12 12 12 0 1 1-12-12Z" fill="currentColor"/><circle cx="23" cy="9" r="1.6" fill="currentColor"/></svg>
+        <span class="brand-name">Sleep Micro Tools</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="humidity-calc.html">Humidity</a>
+        <a href="humidifier-runtime.html">Humidifier</a>
+        <a href="airout-timer.html">Air Out</a>
+        <a href="sleep-type.html">Sleep Quiz</a>
+        <a href="sleep-cycle.html">Sleep Cycle</a>
+        <a href="caffeine-cutoff.html">Caffeine</a>
+        <a href="wake-window.html">Baby</a>
+        <a href="jet-lag.html">Jet Lag</a>
+        <a href="light-timing.html" aria-current="page">Light</a>
+        <span class="lang-switch" role="group" aria-label="Language">
+          <a href="light-timing.html" lang="en" aria-current="true">EN</a>
+          <a href="../ja/light-timing.html" lang="ja" data-set-lang="ja">日本語</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Free tool · No sign-up</p>
+      <h1>Bedroom Light Planner</h1>
+      <p class="quick-answer"><strong>In short:</strong> Pick your city and date, your bedtime and wake-up time — see today's sunrise, sunset, dusk, moon brightness and clear-sky UV peak, and when to open the curtains for morning light, dim the lights at night and sleep in the dark.</p>
+      <p class="lead">Enter your city (or your own latitude and longitude), the date, your usual bedtime and wake-up time, and which way your bedroom window faces. The planner works out the sun times for that place, the moon's brightness tonight, a clear-sky UV estimate and how much of your sleep window is fully dark — then turns it into a simple light timeline for the bedroom. Pure local maths, no sign-up, and nothing you enter leaves your browser.</p>
+    </section>
+
+    <div class="tool-layout">
+      <section class="card" aria-labelledby="inputs-title">
+        <h2 id="inputs-title" class="card-title">Your room &amp; sleep times</h2>
+        <div class="fields">
+          <div class="field-row">
+            <div class="field">
+              <div class="field-head"><label for="city">City</label></div>
+              <select id="city">
+              <optgroup label="Asia">
+                <option value="seoul" data-lat="37.5665" data-lng="126.978" data-tz="540">Seoul (UTC+9)</option>
+                <option value="tokyo" data-lat="35.6762" data-lng="139.6503" data-tz="540">Tokyo (UTC+9)</option>
+                <option value="osaka" data-lat="34.6937" data-lng="135.5023" data-tz="540">Osaka (UTC+9)</option>
+                <option value="singapore" data-lat="1.3521" data-lng="103.8198" data-tz="480">Singapore (UTC+8)</option>
+                <option value="hong-kong" data-lat="22.3193" data-lng="114.1694" data-tz="480">Hong Kong (UTC+8)</option>
+                <option value="bangkok" data-lat="13.7563" data-lng="100.5018" data-tz="420">Bangkok (UTC+7)</option>
+              </optgroup>
+              <optgroup label="Oceania">
+                <option value="sydney" data-lat="-33.8688" data-lng="151.2093" data-tz="600">Sydney (UTC+10)</option>
+                <option value="auckland" data-lat="-36.8485" data-lng="174.7633" data-tz="720">Auckland (UTC+12)</option>
+              </optgroup>
+              <optgroup label="Americas">
+                <option value="new-york" data-lat="40.7128" data-lng="-74.006" data-tz="-300" selected>New York (UTC−5)</option>
+                <option value="san-francisco" data-lat="37.7749" data-lng="-122.4194" data-tz="-480">San Francisco (UTC−8)</option>
+                <option value="los-angeles" data-lat="34.0522" data-lng="-118.2437" data-tz="-480">Los Angeles (UTC−8)</option>
+                <option value="chicago" data-lat="41.8781" data-lng="-87.6298" data-tz="-360">Chicago (UTC−6)</option>
+                <option value="toronto" data-lat="43.6532" data-lng="-79.3832" data-tz="-300">Toronto (UTC−5)</option>
+                <option value="mexico-city" data-lat="19.4326" data-lng="-99.1332" data-tz="-360">Mexico City (UTC−6)</option>
+                <option value="honolulu" data-lat="21.3069" data-lng="-157.8583" data-tz="-600">Honolulu (UTC−10)</option>
+                <option value="anchorage" data-lat="61.2181" data-lng="-149.9003" data-tz="-540">Anchorage (UTC−9)</option>
+              </optgroup>
+              <optgroup label="Europe &amp; Africa">
+                <option value="london" data-lat="51.5072" data-lng="-0.1276" data-tz="0">London (UTC+0)</option>
+                <option value="paris" data-lat="48.8566" data-lng="2.3522" data-tz="60">Paris (UTC+1)</option>
+                <option value="berlin" data-lat="52.52" data-lng="13.405" data-tz="60">Berlin (UTC+1)</option>
+                <option value="madrid" data-lat="40.4168" data-lng="-3.7038" data-tz="60">Madrid (UTC+1)</option>
+                <option value="reykjavik" data-lat="64.1466" data-lng="-21.9426" data-tz="0">Reykjavik (UTC+0)</option>
+                <option value="moscow" data-lat="55.7558" data-lng="37.6173" data-tz="180">Moscow (UTC+3)</option>
+                <option value="cairo" data-lat="30.0444" data-lng="31.2357" data-tz="120">Cairo (UTC+2)</option>
+                <option value="tromso" data-lat="69.6492" data-lng="18.9553" data-tz="60">Tromsø (UTC+1)</option>
+              </optgroup>
+              <optgroup label="Middle East &amp; South Asia">
+                <option value="dubai" data-lat="25.2048" data-lng="55.2708" data-tz="240">Dubai (UTC+4)</option>
+                <option value="mumbai" data-lat="19.076" data-lng="72.8777" data-tz="330">Mumbai (UTC+5:30)</option>
+                <option value="delhi" data-lat="28.6139" data-lng="77.209" data-tz="330">Delhi (UTC+5:30)</option>
+              </optgroup>
+              <optgroup label="South America">
+                <option value="sao-paulo" data-lat="-23.5505" data-lng="-46.6333" data-tz="-180">São Paulo (UTC−3)</option>
+              </optgroup>
+              <option value="custom">Custom coordinates</option>
+              </select>
+            </div>
+            <div class="field">
+              <div class="field-head"><label for="date">Date</label></div>
+              <input type="date" id="date" autocomplete="off">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <div class="field-head"><label for="lat">Latitude (°)</label></div>
+              <input type="number" id="lat" value="40.7128" step="0.0001" min="-90" max="90" inputmode="decimal" autocomplete="off">
+            </div>
+            <div class="field">
+              <div class="field-head"><label for="lng">Longitude (°)</label></div>
+              <input type="number" id="lng" value="-74.006" step="0.0001" min="-180" max="180" inputmode="decimal" autocomplete="off">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <div class="field-head"><label for="bed-time">Usual bedtime</label></div>
+              <input type="time" id="bed-time" value="23:00" autocomplete="off">
+            </div>
+            <div class="field">
+              <div class="field-head"><label for="wake-time">Usual wake-up time</label></div>
+              <input type="time" id="wake-time" value="07:00" autocomplete="off">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <div class="field-head"><label for="window-dir">Bedroom window faces</label></div>
+              <select id="window-dir">
+                <option value="N">North</option>
+                <option value="E" selected>East — morning sun</option>
+                <option value="S">South — bright all day</option>
+                <option value="W">West — afternoon sun</option>
+              </select>
+            </div>
+            <div class="field">
+              <div class="field-head"><label for="tz-offset">UTC offset</label></div>
+              <select id="tz-offset">
+                <option value="-600">UTC−10</option>
+                <option value="-540">UTC−9</option>
+                <option value="-480">UTC−8</option>
+                <option value="-420">UTC−7</option>
+                <option value="-360">UTC−6</option>
+                <option value="-300" selected>UTC−5</option>
+                <option value="-240">UTC−4</option>
+                <option value="-210">UTC−3:30</option>
+                <option value="-180">UTC−3</option>
+                <option value="-120">UTC−2</option>
+                <option value="-60">UTC−1</option>
+                <option value="0">UTC+0</option>
+                <option value="60">UTC+1</option>
+                <option value="120">UTC+2</option>
+                <option value="180">UTC+3</option>
+                <option value="210">UTC+3:30</option>
+                <option value="240">UTC+4</option>
+                <option value="270">UTC+4:30</option>
+                <option value="300">UTC+5</option>
+                <option value="330">UTC+5:30</option>
+                <option value="345">UTC+5:45</option>
+                <option value="360">UTC+6</option>
+                <option value="390">UTC+6:30</option>
+                <option value="420">UTC+7</option>
+                <option value="480">UTC+8</option>
+                <option value="525">UTC+8:45</option>
+                <option value="540">UTC+9</option>
+                <option value="570">UTC+9:30</option>
+                <option value="600">UTC+10</option>
+                <option value="630">UTC+10:30</option>
+                <option value="660">UTC+11</option>
+                <option value="720">UTC+12</option>
+                <option value="780">UTC+13</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <p class="field-note">Times are local clock times at the chosen place. City presets use standard UTC offsets — daylight saving is not applied, so for summer time pick the next offset up (for example UTC−4 for New York, UTC+1 for London, UTC+11 for Sydney). Changing latitude or longitude switches the city to “Custom coordinates”; custom points use the UTC offset you choose here. Sun, moon and UV are calculated in your browser — no server is contacted.</p>
+      </section>
+
+      <section class="card results" aria-labelledby="results-title">
+        <h2 id="results-title" class="card-title">Today's light plan</h2>
+
+        <div class="main-result">
+          <span class="stat-label" id="sun-label">Sunrise · Sunset</span>
+          <div class="rec-value rec-value--sun" id="sun-value">Sunrise 07:20 · Sunset 16:37</div>
+          <p class="stat-sub" id="sun-sub">New York · 2026-12-29 · daylight 9 h 17 m</p>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">Morning light window</div>
+            <div class="stat-value" id="morning-value">07:20 – 08:20</div>
+            <div class="stat-sub" id="morning-sub">Open curtains at sunrise · 10–20 min of bright light</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Dim lights from</div>
+            <div class="stat-value" id="dim-value">21:00</div>
+            <div class="stat-sub" id="dim-sub">Sunset 16:37 · dusk ends 17:08 · keep lights low</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Moon tonight</div>
+            <div class="stat-value" id="moon-value">Last Quarter · 67%</div>
+            <div class="stat-sub" id="moon-sub">Up during your sleep (8 h 00 m) · blackout curtains recommended</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Peak UV (clear sky)</div>
+            <div class="stat-value" id="uv-value">11:58 · UV 1.7</div>
+            <div class="stat-sub" id="uv-sub">Peak window 09:58 – 13:58 · clear-sky estimate, clouds lower it</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Dark sleep window</div>
+            <div class="stat-value" id="dark-value">469 min</div>
+            <div class="stat-sub" id="dark-sub">of 8 h in bed · fully dark from 17:08 to 06:49</div>
+          </div>
+        </div>
+
+        <p class="field-note" id="window-note">East-facing window: morning sun comes straight in — open the curtains at sunrise and let it land on your face.</p>
+
+        <h3 class="sub-title" id="plan-title">Light timeline</h3>
+        <p class="field-note" id="plan-note">Times are local clock times. UV is a clear-sky estimate — clouds, shade and ozone change the real value. Darkness means between civil dusk and the next civil dawn.</p>
+        <ol class="timeline" id="plan">
+          <li class="tl-row tl-row--lt is-next"><span class="tl-time">06:49</span><span class="tl-main"><strong>First light (civil dawn)</strong><span class="tl-note">Sky starts to brighten</span></span></li>
+          <li class="tl-row tl-row--lt tl-row--sunrise"><span class="tl-time">07:20</span><span class="tl-main"><strong>Sunrise · morning light window</strong><span class="tl-note">Open curtains · bright light 07:20 – 08:20</span></span></li>
+          <li class="tl-row tl-row--lt"><span class="tl-time">11:58</span><span class="tl-main"><strong>Solar noon · UV peak window</strong><span class="tl-note">UV 1.7 max (clear-sky estimate) · peak window 09:58 – 13:58</span></span></li>
+          <li class="tl-row tl-row--lt tl-row--sunset"><span class="tl-time">16:37</span><span class="tl-main"><strong>Sunset · start blocking evening light</strong><span class="tl-note">Close curtains · dim lights from 21:00</span></span></li>
+          <li class="tl-row tl-row--lt"><span class="tl-time">17:08</span><span class="tl-main"><strong>Dusk ends · full darkness outside</strong><span class="tl-note">Dark outside until 06:49</span></span></li>
+          <li class="tl-row tl-row--lt"><span class="tl-time">21:00</span><span class="tl-main"><strong>Dim the lights</strong><span class="tl-note">2 h before bedtime 23:00</span></span></li>
+          <li class="tl-row tl-row--lt tl-row--bed"><span class="tl-time">23:00 – 07:00</span><span class="tl-main"><strong>Bedtime · dark sleep window</strong><span class="tl-note">Wake 07:00 · 469 min fully dark · moon 67% (Last Quarter)</span></span></li>
+        </ol>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-primary" id="btn-copy">Copy result</button>
+          <a class="btn btn-ghost btn-sm" id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer">Share on X</a>
+        </div>
+        <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
+        <textarea class="copy-fallback" id="copy-fallback" hidden readonly aria-label="Result text to copy"></textarea>
+        <p class="field-note" id="results-note">Copy and share links carry only your inputs (city, coordinates, UTC offset, date, sleep times, window direction) — no personal data.</p>
+        <p class="wake-disclaimer" id="disclaimer">General reference only — not medical advice. Light timing tips are general wellness guidance based on sun and moon maths — talk to a doctor about sleep or health concerns.</p>
+        <p class="bridge-line">Plan sorted? The reset starts at home — free 1-page checklist below.</p>
+        <p class="free-checklist">Free 1-page checklist: <a href="https://sleepmicrotools.gumroad.com/l/sleep-checklist?utm_source=sleepmicrotools&amp;utm_medium=lead_magnet&amp;utm_campaign=free_checklist" target="_blank" rel="noopener noreferrer">Sleep &amp; Bedroom Quick Checklist (PDF, $0) →</a></p>
+        <p class="kit-quiet">Light plan ready? Make it a routine with the Sleep Reset Kit — a printable 30-day plan, weekly checklist and daily tracker. <a href="https://sleepmicrotools.gumroad.com/l/sleep-reset-kit?utm_source=sleepmicrotools&amp;utm_medium=tool_footer&amp;utm_campaign=sleep_reset_kit_v1_1" target="_blank" rel="noopener noreferrer">See the $14 kit →</a></p>
+        <nav class="next-tools" aria-label="Next tools to try">
+          <p class="next-tools-title">Next tools to try</p>
+          <ul class="next-tools-list">
+            <li><a href="sleep-cycle.html">Sleep Cycle &amp; Bedtime Calculator →</a></li>
+            <li><a href="jet-lag.html">Jet Lag Planner — Light &amp; Sleep Schedule →</a></li>
+            <li><a href="caffeine-cutoff.html">Caffeine Half-Life &amp; Bedtime Cutoff Calculator →</a></li>
+          </ul>
+        </nav>
+      </section>
+    </div>
+
+    <section class="card cross-link" aria-label="More tools">
+      <h2 class="card-title">Also in Sleep Micro Tools</h2>
+      <p class="tool-desc">Light is the cue your body uses to decide it is time to sleep. These tools cover the rest of the night: your sleep-cycle bedtimes, a jet lag plan, a caffeine cutoff and the bedroom air.</p>
+      <p class="card-cta"><a href="sleep-cycle.html">Sleep Cycle &amp; Bedtime Calculator →</a></p>
+      <p class="card-cta"><a href="jet-lag.html">Jet Lag Planner — Light &amp; Sleep Schedule →</a></p>
+      <p class="card-cta"><a href="caffeine-cutoff.html">Caffeine Half-Life &amp; Bedtime Cutoff Calculator →</a></p>
+      <p class="card-cta"><a href="humidity-calc.html">Bedroom Humidity, Dew Point &amp; Dehumidifier Cost Calculator →</a></p>
+      <p class="card-cta"><a href="../">All Sleep Micro Tools →</a></p>
+    </section>
+
+    <section class="card tips" aria-labelledby="about-title">
+      <h2 id="about-title" class="card-title">How the planner works</h2>
+      <ul>
+        <li><span><strong>Sun times:</strong> for the chosen date and place the planner solves the NOAA solar position equations (declination and equation of time) and gets solar noon, sunrise and sunset in local clock time, plus the start and end of civil twilight. High-latitude places that get midnight sun or polar night are labelled instead of timed.</span></li>
+        <li><span><strong>Morning light:</strong> the window runs from sunrise to 60 minutes after sunrise. The bedroom window direction only changes the tip, not the times — east-facing rooms get morning sun straight in, while north- or west-facing rooms do better by stepping outside.</span></li>
+        <li><span><strong>Evening light:</strong> once the sun sets, close the curtains and keep lights low. “Dim lights from” is the later of sunset and two hours before bedtime.</span></li>
+        <li><span><strong>Moon:</strong> brightness comes from the Moon–Sun elongation (an abridged Meeus series) at midnight local time on that date. When the moon is at least 30% lit and is up for 30 minutes or more of your sleep window, the planner suggests blackout curtains.</span></li>
+        <li><span><strong>Dark sleep window and UV:</strong> the dark window is how many minutes of bedtime-to-wake-up fall between civil dusk and the next day's civil dawn. UV is a clear-sky estimate only (Madronich 2007, ozone 300 DU) — clouds, ozone and shade bring the real UV index down, so it guides the peak window around solar noon rather than measuring anything.</span></li>
+      </ul>
+    </section>
+
+    <section class="card faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="card-title">Frequently asked questions</h2>
+      <h3>What time is sunrise and sunset today?</h3>
+      <p>Pick your city (or enter latitude and longitude) and the date. The planner uses the NOAA solar position equations to work out solar noon, sunrise and sunset for that place in local clock time, along with the length of daylight and the start and end of civil twilight.</p>
+      <h3>When should I open the curtains for morning light?</h3>
+      <p>The morning light window runs from sunrise to one hour after sunrise. Opening the curtains then (or stepping outside) gives your eyes the bright light that helps keep your body clock on daytime time. East-facing windows catch it directly; for north- or west-facing rooms, going outside works better.</p>
+      <h3>Does moonlight really affect sleep?</h3>
+      <p>A bright gibbous or full moon can add a little light to a bedroom without blackout curtains. The planner estimates tonight's moon phase and brightness and checks whether the moon is up during your sleep window. When the moon is bright and up for 30 minutes or more of that window, it suggests blackout curtains or an eye mask.</p>
+      <h3>How accurate is the UV estimate?</h3>
+      <p>The UV number is a clear-sky estimate from the sun's height at solar noon (Madronich 2007, ozone 300 DU). Clouds, ozone, altitude and shade can lower the real UV index a lot, so treat it as an upper guide for the peak window around solar noon — not a measurement.</p>
+      <h3>Is this medical advice?</h3>
+      <p>No. It is general wellness reference only, based on sun, moon and sleep-timing maths, not medical advice. Talk to a doctor about sleep or health concerns.</p>
+    </section>
+
+    <section class="notes" aria-label="Notes and assumptions">
+      <p>How the plan is worked out: solar noon = 720 − 4 × longitude − equation of time + UTC offset (minutes). Hour angle H(z) = acos((cos z − sin φ · sin δ) ÷ (cos φ · cos δ)) with zenith z = 90.833° for sunrise and sunset and 96° for civil twilight; sunrise = noon − 4H, sunset = noon + 4H (no solution = polar night, H = 180° = polar day). Morning light window = sunrise to sunrise + 60 min. Dim start = later of sunset and bedtime − 120 min. Clear-sky UV = 12.5 × sin(noon altitude)^2.42, peak window = solar noon ± 120 min. Moon: elongation ψ from the abridged Meeus lunar longitude series at 00:00 local time; illumination = (1 − cos ψ) ÷ 2; age = ψ ÷ 360 × 29.530588853 days; approximate moonrise = 06:00 + age × 24 h ÷ 29.53, moonset ≈ moonrise + 12 h 20 m; the moon-up badge needs 30 minutes or more of overlap with bedtime–wake-up and 30% or more illumination for blackout curtains. Dark sleep window = overlap of [civil dusk, next-day civil dawn] with [bedtime, wake-up]. Defaults: New York, 2026-12-29, bedtime 23:00, wake-up 07:00, east-facing window.</p>
+      <p>This is general sleep-timing reference only and not medical advice. No medicines or supplements are covered. Light needs and sleep habits differ — talk to a doctor about sleep or health concerns.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-brand">Sleep Micro Tools</div>
+        <div>Free, private, in-browser tools for better nights. Nothing you type leaves your device.</div>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../">Home</a>
+        <a href="humidity-calc.html">Humidity calculator</a>
+        <a href="humidifier-runtime.html">Humidifier runtime calculator</a>
+        <a href="airout-timer.html">Winter air-out timer</a>
+        <a href="wake-window.html">Baby wake window calculator</a>
+        <a href="jet-lag.html">Jet lag planner</a>
+        <a href="light-timing.html">Bedroom light planner</a>
+        <a href="sleep-type.html">Sleep type quiz</a>
+        <a href="sleep-cycle.html">Sleep cycle calculator</a>
+        <a href="caffeine-cutoff.html">Caffeine cutoff calculator</a>
+      </nav>
+    </div>
+    <p class="wrap a2hs-note">Keep these tools one tap away: in your browser menu, choose “Add to Home screen” (or “Install app”).</p>
+  </footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e0e2a3c95c504fa6a8eeefd4627fb520"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>寝室の光プランナー｜日の出・日の入り・月明かり・UV睡眠タイミング計算 | Sleep Micro Tools</title>
+  <meta name="description" content="今日の日の出・日の入り・薄明・月の明るさ・UVピークを計算し、カーテンを開ける朝の光の時間帯・減光タイミング・暗い睡眠時間帯を表示。登録不要・ブラウザだけで動く無料ツール。">
+  <link rel="canonical" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/light-timing.html">
+  <link rel="alternate" hreflang="en" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/light-timing.html">
+  <link rel="alternate" hreflang="ja" href="https://sleepmicrotools.github.io/sleep-micro-tools/ja/light-timing.html">
+  <link rel="alternate" hreflang="x-default" href="https://sleepmicrotools.github.io/sleep-micro-tools/en/light-timing.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%234f46e5'/%3E%3Cpath d='M32 8a16 16 0 0 0 24 24 24 24 0 1 1-24-24Z' fill='%23fff'/%3E%3Ccircle cx='47' cy='18' r='3' fill='%23fde68a'/%3E%3C/svg%3E">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sleep Micro Tools">
+  <meta property="og:title" content="寝室の光プランナー｜日の出・日の入り・月明かり・UV睡眠タイミング">
+  <meta property="og:description" content="都市と日付を選ぶだけで、今日の日の出・日の入り・薄明・月明かり・快晴時のUVピークと、朝の光・減光・暗い睡眠時間帯の目安を表示します。">
+  <meta property="og:url" content="https://sleepmicrotools.github.io/sleep-micro-tools/ja/light-timing.html">
+  <meta property="og:image" content="https://sleepmicrotools.github.io/sleep-micro-tools/assets/og.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0f1f" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/lang.js" defer></script>
+  <script src="../assets/light-timing.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "寝室の光プランナー｜日の出・日の入り・月明かり・UV睡眠タイミング計算",
+  "url": "https://sleepmicrotools.github.io/sleep-micro-tools/ja/light-timing.html",
+  "description": "都市・日付・就寝時刻から、日の出・日の入り・薄明・月齢・UVピークと朝の光・減光・暗い睡眠時間帯を計算する無料ツール。",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "ja",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ja",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "今日の日の出・日の入りは何時？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "都市（または緯度・経度）と日付を選ぶと、NOAAの太陽位置の式から南中・日の出・日の入りをその場所の現地時刻で計算し、昼の長さと薄明（市民薄明）の始まり・終わりも表示します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "朝の光はいつカーテンを開ければいい？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "朝の光の時間帯は日の出から1時間後までです。その時間にカーテンを開ける（または外に出る）と、体内時計を昼のリズムに保つ助けになる明るい光を目に入れられます。東向きの窓は直接入り、北向き・西向きの部屋は外に出るほうが確実です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "月明かりは睡眠に影響する？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "満月に近い明るい月は、遮光カーテンがない寝室に少し光を足します。このプランナーは今夜の月の満ち欠けと明るさを推定し、睡眠中に月が出ているかを確認します。明るい月が睡眠時間帯のうち30分以上出ている場合は、遮光カーテンやアイマスクをおすすめします。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "UVの推定値はどのくらい正確？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "UVは南中の太陽高度から求めた快晴の推定値（Madronich 2007・オゾン300DU）です。雲・オゾン・標高・日陰で実際のUV指数は大きく下がるので、南中前後のピーク時間帯の上限の目安として見てください。実測値ではありません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "医療アドバイスですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。太陽・月・睡眠タイミングの計算にもとづく一般的なウェルネス情報であり、医療アドバイスではありません。睡眠や体調で気になることがあれば医師に相談してください。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Sleep Micro Tools ホーム">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor" opacity=".14"/><path d="M16 4a8 8 0 0 0 12 12 12 12 0 1 1-12-12Z" fill="currentColor"/><circle cx="23" cy="9" r="1.6" fill="currentColor"/></svg>
+        <span class="brand-name">Sleep Micro Tools</span>
+      </a>
+      <nav class="nav" aria-label="メイン">
+        <a href="humidity-calc.html">湿度計算</a>
+        <a href="humidifier-runtime.html">加湿器</a>
+        <a href="airout-timer.html">換気</a>
+        <a href="sleep-type.html">睡眠タイプ診断</a>
+        <a href="sleep-cycle.html">睡眠周期</a>
+        <a href="caffeine-cutoff.html">カフェイン</a>
+        <a href="wake-window.html">赤ちゃん</a>
+        <a href="jet-lag.html">時差</a>
+        <a href="light-timing.html" aria-current="page">光</a>
+        <span class="lang-switch" role="group" aria-label="言語">
+          <a href="../en/light-timing.html" lang="en" data-set-lang="en">EN</a>
+          <a href="light-timing.html" lang="ja" aria-current="true">日本語</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero">
+      <p class="eyebrow">無料ツール・登録不要</p>
+      <h1>寝室の光プランナー</h1>
+      <p class="quick-answer"><strong>ひとことで：</strong>都市と日付、就寝・起床時刻を選ぶと、今日の日の出・日の入り・薄明・月の明るさ・快晴時のUVピークと、朝にカーテンを開ける時間帯、夜に照明を落とす時刻、完全に暗い睡眠時間帯がわかります。</p>
+      <p class="lead">都市（または緯度・経度）、日付、普段の就寝・起床時刻、寝室の窓の向きを入力するだけ。その場所の太陽の時刻、今夜の月の明るさ、快晴時のUV推定値、睡眠時間帯のうち完全に暗い時間を計算し、寝室のための光のタイムラインにまとめます。すべてブラウザ内の計算で、登録は不要。入力した内容は端末の外に出ません。</p>
+    </section>
+
+    <div class="tool-layout">
+      <section class="card" aria-labelledby="inputs-title">
+        <h2 id="inputs-title" class="card-title">部屋と睡眠の時刻</h2>
+        <div class="fields">
+          <div class="field-row">
+            <div class="field">
+              <div class="field-head"><label for="city">都市</label></div>
+              <select id="city">
+              <optgroup label="アジア">
+                <option value="seoul" data-lat="37.5665" data-lng="126.978" data-tz="540">ソウル (UTC+9)</option>
+                <option value="tokyo" data-lat="35.6762" data-lng="139.6503" data-tz="540" selected>東京 (UTC+9)</option>
+                <option value="osaka" data-lat="34.6937" data-lng="135.5023" data-tz="540">大阪 (UTC+9)</option>
+                <option value="singapore" data-lat="1.3521" data-lng="103.8198" data-tz="480">シンガポール (UTC+8)</option>
+                <option value="hong-kong" data-lat="22.3193" data-lng="114.1694" data-tz="480">香港 (UTC+8)</option>
+                <option value="bangkok" data-lat="13.7563" data-lng="100.5018" data-tz="420">バンコク (UTC+7)</option>
+              </optgroup>
+              <optgroup label="オセアニア">
+                <option value="sydney" data-lat="-33.8688" data-lng="151.2093" data-tz="600">シドニー (UTC+10)</option>
+                <option value="auckland" data-lat="-36.8485" data-lng="174.7633" data-tz="720">オークランド (UTC+12)</option>
+              </optgroup>
+              <optgroup label="アメリカ">
+                <option value="new-york" data-lat="40.7128" data-lng="-74.006" data-tz="-300">ニューヨーク (UTC−5)</option>
+                <option value="san-francisco" data-lat="37.7749" data-lng="-122.4194" data-tz="-480">サンフランシスコ (UTC−8)</option>
+                <option value="los-angeles" data-lat="34.0522" data-lng="-118.2437" data-tz="-480">ロサンゼルス (UTC−8)</option>
+                <option value="chicago" data-lat="41.8781" data-lng="-87.6298" data-tz="-360">シカゴ (UTC−6)</option>
+                <option value="toronto" data-lat="43.6532" data-lng="-79.3832" data-tz="-300">トロント (UTC−5)</option>
+                <option value="mexico-city" data-lat="19.4326" data-lng="-99.1332" data-tz="-360">メキシコシティ (UTC−6)</option>
+                <option value="honolulu" data-lat="21.3069" data-lng="-157.8583" data-tz="-600">ホノルル (UTC−10)</option>
+                <option value="anchorage" data-lat="61.2181" data-lng="-149.9003" data-tz="-540">アンカレッジ (UTC−9)</option>
+              </optgroup>
+              <optgroup label="ヨーロッパ・アフリカ">
+                <option value="london" data-lat="51.5072" data-lng="-0.1276" data-tz="0">ロンドン (UTC+0)</option>
+                <option value="paris" data-lat="48.8566" data-lng="2.3522" data-tz="60">パリ (UTC+1)</option>
+                <option value="berlin" data-lat="52.52" data-lng="13.405" data-tz="60">ベルリン (UTC+1)</option>
+                <option value="madrid" data-lat="40.4168" data-lng="-3.7038" data-tz="60">マドリード (UTC+1)</option>
+                <option value="reykjavik" data-lat="64.1466" data-lng="-21.9426" data-tz="0">レイキャビク (UTC+0)</option>
+                <option value="moscow" data-lat="55.7558" data-lng="37.6173" data-tz="180">モスクワ (UTC+3)</option>
+                <option value="cairo" data-lat="30.0444" data-lng="31.2357" data-tz="120">カイロ (UTC+2)</option>
+                <option value="tromso" data-lat="69.6492" data-lng="18.9553" data-tz="60">トロムソ (UTC+1)</option>
+              </optgroup>
+              <optgroup label="中東・南アジア">
+                <option value="dubai" data-lat="25.2048" data-lng="55.2708" data-tz="240">ドバイ (UTC+4)</option>
+                <option value="mumbai" data-lat="19.076" data-lng="72.8777" data-tz="330">ムンバイ (UTC+5:30)</option>
+                <option value="delhi" data-lat="28.6139" data-lng="77.209" data-tz="330">デリー (UTC+5:30)</option>
+              </optgroup>
+              <optgroup label="南アメリカ">
+                <option value="sao-paulo" data-lat="-23.5505" data-lng="-46.6333" data-tz="-180">サンパウロ (UTC−3)</option>
+              </optgroup>
+              <option value="custom">任意の地点（緯度・経度を直接入力）</option>
+              </select>
+            </div>
+            <div class="field">
+              <div class="field-head"><label for="date">日付</label></div>
+              <input type="date" id="date" autocomplete="off">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <div class="field-head"><label for="lat">緯度（°）</label></div>
+              <input type="number" id="lat" value="35.6762" step="0.0001" min="-90" max="90" inputmode="decimal" autocomplete="off">
+            </div>
+            <div class="field">
+              <div class="field-head"><label for="lng">経度（°）</label></div>
+              <input type="number" id="lng" value="139.6503" step="0.0001" min="-180" max="180" inputmode="decimal" autocomplete="off">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <div class="field-head"><label for="bed-time">普段の就寝時刻</label></div>
+              <input type="time" id="bed-time" value="23:00" autocomplete="off">
+            </div>
+            <div class="field">
+              <div class="field-head"><label for="wake-time">普段の起床時刻</label></div>
+              <input type="time" id="wake-time" value="07:00" autocomplete="off">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <div class="field-head"><label for="window-dir">寝室の窓の向き</label></div>
+              <select id="window-dir">
+                <option value="N">北</option>
+                <option value="E" selected>東 — 朝日が入る</option>
+                <option value="S">南 — 一日中明るい</option>
+                <option value="W">西 — 午後の日差し</option>
+              </select>
+            </div>
+            <div class="field">
+              <div class="field-head"><label for="tz-offset">UTCオフセット</label></div>
+              <select id="tz-offset">
+                <option value="-600">UTC−10</option>
+                <option value="-540">UTC−9</option>
+                <option value="-480">UTC−8</option>
+                <option value="-420">UTC−7</option>
+                <option value="-360">UTC−6</option>
+                <option value="-300">UTC−5</option>
+                <option value="-240">UTC−4</option>
+                <option value="-210">UTC−3:30</option>
+                <option value="-180">UTC−3</option>
+                <option value="-120">UTC−2</option>
+                <option value="-60">UTC−1</option>
+                <option value="0">UTC+0</option>
+                <option value="60">UTC+1</option>
+                <option value="120">UTC+2</option>
+                <option value="180">UTC+3</option>
+                <option value="210">UTC+3:30</option>
+                <option value="240">UTC+4</option>
+                <option value="270">UTC+4:30</option>
+                <option value="300">UTC+5</option>
+                <option value="330">UTC+5:30</option>
+                <option value="345">UTC+5:45</option>
+                <option value="360">UTC+6</option>
+                <option value="390">UTC+6:30</option>
+                <option value="420">UTC+7</option>
+                <option value="480">UTC+8</option>
+                <option value="525">UTC+8:45</option>
+                <option value="540" selected>UTC+9</option>
+                <option value="570">UTC+9:30</option>
+                <option value="600">UTC+10</option>
+                <option value="630">UTC+10:30</option>
+                <option value="660">UTC+11</option>
+                <option value="720">UTC+12</option>
+                <option value="780">UTC+13</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <p class="field-note">時刻はすべて選んだ場所の現地時刻です。都市プリセットは標準のUTCオフセットで、夏時間は適用しません（夏のニューヨークはUTC−4、ロンドンはUTC+1、シドニーはUTC+11など、UTCオフセット欄で変更できます）。緯度・経度を変えると都市は「任意の地点」に切り替わります。太陽・月・UVはブラウザ内で計算し、サーバーには送信しません。</p>
+      </section>
+
+      <section class="card results" aria-labelledby="results-title">
+        <h2 id="results-title" class="card-title">今日の光プラン</h2>
+
+        <div class="main-result">
+          <span class="stat-label" id="sun-label">日の出・日の入り</span>
+          <div class="rec-value rec-value--sun" id="sun-value">日の出 06:50・日の入り 16:36</div>
+          <p class="stat-sub" id="sun-sub">東京・2026-12-29・昼の長さ 9時間46分</p>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">朝の光の時間帯</div>
+            <div class="stat-value" id="morning-value">06:50〜07:50</div>
+            <div class="stat-sub" id="morning-sub">日の出にカーテンを開け、明るい光を10〜20分</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">減光を始める時刻</div>
+            <div class="stat-value" id="dim-value">21:00</div>
+            <div class="stat-sub" id="dim-sub">日の入り 16:36・薄明終了 17:05・照明は控えめに</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">今夜の月</div>
+            <div class="stat-value" id="moon-value">欠けていく月・73%</div>
+            <div class="stat-sub" id="moon-sub">睡眠中に月が出ています（8 h 00 m）・遮光カーテンがおすすめ</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">UVピーク（快晴時）</div>
+            <div class="stat-value" id="uv-value">11:43・UV 2.5</div>
+            <div class="stat-sub" id="uv-sub">ピーク時間帯 09:43〜13:43・快晴での推定値（雲で下がります）</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">暗い睡眠時間帯</div>
+            <div class="stat-value" id="dark-value">442分</div>
+            <div class="stat-sub" id="dark-sub">就寝 8時間 のうち完全な暗さ（17:05〜06:22）</div>
+          </div>
+        </div>
+
+        <p class="field-note" id="window-note">東向きの窓：朝日が直接入ります。日の出にカーテンを開け、顔に光を当てましょう。</p>
+
+        <h3 class="sub-title" id="plan-title">光のタイムライン</h3>
+        <p class="field-note" id="plan-note">時刻は現地時刻です。UVは快晴時の推定値で、雲・日陰・オゾンで実際の値は変わります。暗い時間帯は薄明終了から翌朝の薄明開始までです。</p>
+        <ol class="timeline" id="plan">
+          <li class="tl-row tl-row--lt is-next"><span class="tl-time">06:22</span><span class="tl-main"><strong>薄明開始（最初の光）</strong><span class="tl-note">空が明るみ始める</span></span></li>
+          <li class="tl-row tl-row--lt tl-row--sunrise"><span class="tl-time">06:50</span><span class="tl-main"><strong>日の出・朝の光の時間帯</strong><span class="tl-note">カーテンを開ける・明るい光 06:50〜07:50</span></span></li>
+          <li class="tl-row tl-row--lt"><span class="tl-time">11:43</span><span class="tl-main"><strong>南中・UVピーク時間帯</strong><span class="tl-note">UV 最大 2.5（快晴推定）・ピーク時間帯 09:43〜13:43</span></span></li>
+          <li class="tl-row tl-row--lt tl-row--sunset"><span class="tl-time">16:36</span><span class="tl-main"><strong>日の入り・夜の光を遮り始める</strong><span class="tl-note">カーテンを閉める・21:00 から減光</span></span></li>
+          <li class="tl-row tl-row--lt"><span class="tl-time">17:05</span><span class="tl-main"><strong>薄明終了・屋外は完全な暗さ</strong><span class="tl-note">06:22 まで屋外は暗いまま</span></span></li>
+          <li class="tl-row tl-row--lt"><span class="tl-time">21:00</span><span class="tl-main"><strong>照明を落とす</strong><span class="tl-note">就寝 23:00 の2時間前</span></span></li>
+          <li class="tl-row tl-row--lt tl-row--bed"><span class="tl-time">23:00 – 07:00</span><span class="tl-main"><strong>就寝・暗い睡眠時間帯</strong><span class="tl-note">起床 07:00・完全な暗さ 442分・月 73%（欠けていく月）</span></span></li>
+        </ol>
+
+        <div class="action-row">
+          <button type="button" class="btn btn-primary" id="btn-copy">結果をコピー</button>
+          <a class="btn btn-ghost btn-sm" id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer">Xでシェア</a>
+        </div>
+        <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
+        <textarea class="copy-fallback" id="copy-fallback" hidden readonly aria-label="コピーする結果テキスト"></textarea>
+        <p class="field-note" id="results-note">コピー・共有リンクに含まれるのは入力内容（都市・緯度経度・UTCオフセット・日付・睡眠時刻・窓の向き）だけです。個人情報は含まれません。</p>
+        <p class="wake-disclaimer" id="disclaimer">一般的な目安であり、医療アドバイスではありません。光と睡眠のタイミングの提案は、太陽と月の計算にもとづく一般的なウェルネス情報です。睡眠や体調で気になることがあれば医師に相談してください。</p>
+        <p class="bridge-line">プランができましたね。家でのリセットは、下の無料1ページチェックリストから。</p>
+        <p class="free-checklist">無料の1ページチェックリスト：<a href="https://sleepmicrotools.gumroad.com/l/sleep-checklist?utm_source=sleepmicrotools&amp;utm_medium=lead_magnet&amp;utm_campaign=free_checklist" target="_blank" rel="noopener noreferrer">睡眠・寝室クイックチェックリスト（PDF・$0）→</a></p>
+        <p class="kit-quiet">光プランができたら、習慣にするのはスリープ・リセット・キット。印刷できる30日プラン・週1回の寝室チェックリスト・毎日の記録シートのセットです。 <a href="https://sleepmicrotools.gumroad.com/l/sleep-reset-kit?utm_source=sleepmicrotools&amp;utm_medium=tool_footer&amp;utm_campaign=sleep_reset_kit_v1_1" target="_blank" rel="noopener noreferrer">$14キットを見る →</a></p>
+        <nav class="next-tools" aria-label="次に試すツール">
+          <p class="next-tools-title">次に試すツール</p>
+          <ul class="next-tools-list">
+            <li><a href="sleep-cycle.html">睡眠周期・就寝時刻 計算ツール →</a></li>
+            <li><a href="jet-lag.html">時差ぼけプランナー（光と睡眠のスケジュール） →</a></li>
+            <li><a href="caffeine-cutoff.html">カフェイン半減期・就寝前カットオフ計算ツール →</a></li>
+          </ul>
+        </nav>
+      </section>
+    </div>
+
+    <section class="card cross-link" aria-label="More tools">
+      <h2 class="card-title">Sleep Micro Tools のほかのツール</h2>
+      <p class="tool-desc">光は、体が眠りどきを感じる合図です。睡眠周期・就寝時刻、時差ぼけプラン、カフェインのカットオフ、寝室の湿度チェックもあわせて使えます。</p>
+      <p class="card-cta"><a href="sleep-cycle.html">睡眠周期・就寝時刻 計算ツール →</a></p>
+      <p class="card-cta"><a href="jet-lag.html">時差ぼけプランナー（光と睡眠のスケジュール） →</a></p>
+      <p class="card-cta"><a href="caffeine-cutoff.html">カフェイン半減期・就寝前カットオフ計算ツール →</a></p>
+      <p class="card-cta"><a href="humidity-calc.html">寝室の湿度・露点・除湿器の電気代 計算ツール →</a></p>
+      <p class="card-cta"><a href="./">ツール一覧へ →</a></p>
+    </section>
+
+    <section class="card tips" aria-labelledby="about-title">
+      <h2 id="about-title" class="card-title">このプランナーの計算方法</h2>
+      <ul>
+        <li><span><strong>太陽の時刻：</strong>選んだ日付と場所についてNOAAの太陽位置の式（赤緯と均時差）を解き、南中・日の出・日の入りを現地時刻で求めます。薄明（市民薄明）の始まりと終わりも計算します。白夜・極夜になる高緯度の場所は、時刻ではなくその旨を表示します。</span></li>
+        <li><span><strong>朝の光：</strong>日の出から1時間後までが朝の光の時間帯です。窓の向きで変わるのはアドバイスの文面だけで、時刻は変わりません。東向きは朝日が直接入り、北向き・西向きの部屋は外に出るほうが確実です。</span></li>
+        <li><span><strong>夜の光：</strong>日の入り後はカーテンを閉め、照明を控えめに。「減光を始める時刻」は、日の入りと就寝2時間前のどちらか遅いほうです。</span></li>
+        <li><span><strong>月：</strong>明るさは、その日の現地0時の月と太陽の離角（Meeusの月位置の簡略式）から求めます。月の輝きが30%以上で、睡眠時間帯のうち30分以上出ているときは、遮光カーテンをおすすめします。</span></li>
+        <li><span><strong>暗い睡眠時間帯とUV：</strong>暗い睡眠時間帯は、就寝から起床までのうち薄明終了から翌朝の薄明開始までに入る分数です。UVは快晴時の推定値（Madronich 2007・オゾン300DU）だけで、雲・オゾン・日陰で実際のUV指数は下がるため、南中前後のピーク時間帯の目安として見てください。</span></li>
+      </ul>
+    </section>
+
+    <section class="card faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="card-title">よくある質問</h2>
+      <h3>今日の日の出・日の入りは何時？</h3>
+      <p>都市（または緯度・経度）と日付を選ぶと、NOAAの太陽位置の式から南中・日の出・日の入りをその場所の現地時刻で計算し、昼の長さと薄明（市民薄明）の始まり・終わりも表示します。</p>
+      <h3>朝の光はいつカーテンを開ければいい？</h3>
+      <p>朝の光の時間帯は日の出から1時間後までです。その時間にカーテンを開ける（または外に出る）と、体内時計を昼のリズムに保つ助けになる明るい光を目に入れられます。東向きの窓は直接入り、北向き・西向きの部屋は外に出るほうが確実です。</p>
+      <h3>月明かりは睡眠に影響する？</h3>
+      <p>満月に近い明るい月は、遮光カーテンがない寝室に少し光を足します。このプランナーは今夜の月の満ち欠けと明るさを推定し、睡眠中に月が出ているかを確認します。明るい月が睡眠時間帯のうち30分以上出ている場合は、遮光カーテンやアイマスクをおすすめします。</p>
+      <h3>UVの推定値はどのくらい正確？</h3>
+      <p>UVは南中の太陽高度から求めた快晴の推定値（Madronich 2007・オゾン300DU）です。雲・オゾン・標高・日陰で実際のUV指数は大きく下がるので、南中前後のピーク時間帯の上限の目安として見てください。実測値ではありません。</p>
+      <h3>医療アドバイスですか？</h3>
+      <p>いいえ。太陽・月・睡眠タイミングの計算にもとづく一般的なウェルネス情報であり、医療アドバイスではありません。睡眠や体調で気になることがあれば医師に相談してください。</p>
+    </section>
+
+    <section class="notes" aria-label="計算の前提">
+      <p>計算方法：南中 ＝ 720 − 4×経度 − 均時差 ＋ UTCオフセット（分）。時角 H(z) ＝ acos((cos z − sin φ・sin δ) ÷ (cos φ・cos δ))、天頂角 z ＝ 90.833°（日の出・日の入り）、96°（市民薄明）。日の出 ＝ 南中 − 4H、日の入り ＝ 南中 ＋ 4H（解なし＝極夜、H＝180°＝白夜）。朝の光の時間帯 ＝ 日の出〜日の出＋60分。減光開始 ＝ 日の入りと就寝−120分の遅いほう。快晴時UV ＝ 12.5 × sin(南中の太陽高度)^2.42、ピーク時間帯 ＝ 南中±120分。月：現地0時の月と太陽の離角ψ（Meeusの月位置の簡略式）から、輝き ＝ (1 − cos ψ) ÷ 2、月齢 ＝ ψ ÷ 360 × 29.530588853日、月の出の目安 ＝ 6:00 ＋ 月齢 × 24時間 ÷ 29.53、月の入り ≈ 月の出 ＋ 12時間20分。月バッジは睡眠時間帯との重なり30分以上、遮光カーテンの提案は輝き30%以上。暗い睡眠時間帯 ＝ [薄明終了, 翌朝の薄明開始] と [就寝, 起床] の重なり。初期値：東京、2026-12-29、就寝23:00、起床07:00、東向きの窓。</p>
+      <p>これは睡眠タイミングの一般的な参考情報であり、医療アドバイスではありません。薬やサプリメントの話は含みません。必要な光や睡眠習慣は人それぞれです。睡眠や体調で気になることがあれば医師に相談してください。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-brand">Sleep Micro Tools</div>
+        <div>ブラウザだけで動く、無料の寝室・睡眠ツール。入力したデータは端末の外に出ません。</div>
+      </div>
+      <nav class="footer-links" aria-label="フッター">
+        <a href="./">ホーム</a>
+        <a href="humidity-calc.html">湿度・電気代計算機</a>
+        <a href="humidifier-runtime.html">加湿器の運転時間計算</a>
+        <a href="airout-timer.html">冬の換気タイマー</a>
+        <a href="wake-window.html">赤ちゃんの覚醒時間計算</a>
+        <a href="jet-lag.html">時差ぼけプランナー</a>
+        <a href="light-timing.html">寝室の光プランナー</a>
+        <a href="sleep-type.html">睡眠タイプ診断</a>
+        <a href="sleep-cycle.html">睡眠周期計算</a>
+        <a href="caffeine-cutoff.html">カフェイン計算</a>
+      </nav>
+    </div>
+    <p class="wrap a2hs-note">よく使うなら、ブラウザのメニューから「ホーム画面に追加」（または「アプリをインストール」）を選ぶと、1タップで開けます。</p>
+  </footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e0e2a3c95c504fa6a8eeefd4627fb520"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

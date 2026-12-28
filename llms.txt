@@ -1,6 +1,6 @@
 # Sleep Micro Tools
 
-> Eight free, 100% in-browser micro-tools for better nights — bedroom humidity and dew point, humidifier run time, a winter air-out timer, baby wake windows, jet lag planning, sleep-cycle bedtimes, caffeine cutoff and a 1-minute sleep type quiz — plus two long-form guides. No sign-up, no accounts, and nothing you type is uploaded or stored.
+> Nine free, 100% in-browser micro-tools for better nights — bedroom humidity and dew point, humidifier run time, a winter air-out timer, baby wake windows, jet lag planning, a bedroom light planner (sunrise, sunset, moon and UV), sleep-cycle bedtimes, caffeine cutoff and a 1-minute sleep type quiz — plus two long-form guides. No sign-up, no accounts, and nothing you type is uploaded or stored.
 
 - Site: https://sleepmicrotools.github.io/sleep-micro-tools/
 - Languages: English (en), Japanese (ja)
@@ -18,6 +18,7 @@
 - [Winter Air-Out Timer](https://sleepmicrotools.github.io/sleep-micro-tools/en/airout-timer.html): Enter room size and outside weather to see how many minutes to air out a bedroom, start a countdown, and see the expected humidity, dew point and condensation drop.
 - [Baby Wake Window & Nap Calculator](https://sleepmicrotools.github.io/sleep-micro-tools/en/wake-window.html): Pick a baby's age and last wake-up time to see the typical wake window, the next nap window, a rough schedule for the rest of the day and an estimated bedtime.
 - [Jet Lag Planner — Light & Sleep Schedule](https://sleepmicrotools.github.io/sleep-micro-tools/en/jet-lag.html): Pick departure and arrival time zones to see the east or west shift, plus a day-by-day plan of when to seek or avoid bright light and when to aim for bed.
+- [Bedroom Light Planner — Sunrise, Sunset, Moonlight & UV Sleep Timing](https://sleepmicrotools.github.io/sleep-micro-tools/en/light-timing.html): Pick your city and date to see today's sunrise, sunset, civil twilight, moon phase and clear-sky UV peak, plus when to open the curtains for morning light, dim the lights and sleep in the dark.
 
 ## Guides (English)
 
@@ -34,6 +35,7 @@
 - [冬の換気タイマー](https://sleepmicrotools.github.io/sleep-micro-tools/ja/airout-timer.html): 部屋の広さと外気の条件から、冬に寝室を何分換気すればよいかを計算します。カウントダウンタイマーと、換気後の湿度・露点・結露リスクの変化付き。
 - [赤ちゃんの覚醒時間・昼寝計算ツール](https://sleepmicrotools.github.io/sleep-micro-tools/ja/wake-window.html): 月齢と最後に起きた時刻から、覚醒時間（ウェイクウィンドウ）の目安、次の昼寝の時間帯、その日の流れと就寝目安を計算します。
 - [時差ぼけプランナー（光と睡眠のスケジュール）](https://sleepmicrotools.github.io/sleep-micro-tools/ja/jet-lag.html): 出発地と到着地のタイムゾーンから時差の方向と時間数を判定し、フライト前後の光の浴び方・避け方と目標の就寝・起床時刻を日別に表示します。
+- [寝室の光プランナー（日の出・日の入り・月明かり・UV）](https://sleepmicrotools.github.io/sleep-micro-tools/ja/light-timing.html): 都市と日付から、今日の日の出・日の入り・薄明・月の明るさ・快晴時のUVピークと、朝の光・減光・暗い睡眠時間帯の目安を表示します。
 
 ## ガイド (日本語)
 

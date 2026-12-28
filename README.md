@@ -13,6 +13,7 @@ Live: <https://sleepmicrotools.github.io/sleep-micro-tools/>
 | Winter air-out timer (how long to air out a room) | `en/airout-timer.html` | `ja/airout-timer.html` |
 | Baby wake window & nap calculator | `en/wake-window.html` | `ja/wake-window.html` |
 | Jet lag planner — light & sleep schedule | `en/jet-lag.html` | `ja/jet-lag.html` |
+| Bedroom light planner — sunrise, sunset, moon & UV | `en/light-timing.html` | `ja/light-timing.html` |
 | 1-minute sleep & burnout type quiz | `en/sleep-type.html` | `ja/sleep-type.html` |
 | Sleep cycle & bedtime calculator | `en/sleep-cycle.html` | `ja/sleep-cycle.html` |
 | Caffeine half-life & bedtime cutoff calculator | `en/caffeine-cutoff.html` | `ja/caffeine-cutoff.html` |
@@ -66,8 +67,8 @@ Every checklist link carries `utm_source=sleepmicrotools&utm_medium=lead_magnet&
 
 ### Installable (PWA)
 
-- `manifest.webmanifest` (name `Sleep Micro Tools`, `display: standalone`, `start_url` / `scope` `/sleep-micro-tools/`, theme `#4f46e5`, icons 192/512 + maskable 512 from the inline SVG favicon's moon mark). All 23 pages link it plus `assets/apple-touch-icon.png` (180×180).
-- One quiet line (`.a2hs-note`) at the bottom of the footer on the 2 hubs + 16 tool pages: in the browser menu choose “Add to Home screen” (or “Install app”); Japanese pages mirror it with 「ホーム画面に追加」／「アプリをインストール」. Guides and `privacy/` carry no hint line. No popups, banners or install prompts exist on the site.
+- `manifest.webmanifest` (name `Sleep Micro Tools`, `display: standalone`, `start_url` / `scope` `/sleep-micro-tools/`, theme `#4f46e5`, icons 192/512 + maskable 512 from the inline SVG favicon's moon mark). All 25 pages link it plus `assets/apple-touch-icon.png` (180×180).
+- One quiet line (`.a2hs-note`) at the bottom of the footer on the 2 hubs + 18 tool pages: in the browser menu choose “Add to Home screen” (or “Install app”); Japanese pages mirror it with 「ホーム画面に追加」／「アプリをインストール」. Guides and `privacy/` carry no hint line. No popups, banners or install prompts exist on the site.
 
 ## How it works
 
@@ -79,7 +80,7 @@ Every checklist link carries `utm_source=sleepmicrotools&utm_medium=lead_magnet&
 - **Sleep type quiz** — 8 multiple-choice questions, 4 archetypes (Owl Strategist, Restless Sprinter, Deep Hibernator, Twilight Drifter; localized in Japanese). The share link carries only the result type (`?r=owl`) — never individual answers. A "Copy result & share link" button uses the Clipboard API with a `execCommand` fallback for webviews.
 - **Sleep cycle calculator** — `bedtime = wake-up time − (cycles × cycle length + fall-asleep latency)`; `wake-up = bedtime + latency + cycles × cycle length`. Defaults: 90-minute cycles (80–110), 15-minute latency (0–60), 6/5/4/3 cycles for a set wake time and 4/5/6 cycles for "sleep now". Each bedtime is marked next / upcoming / passed against the current time. Share link `?wake=&lat=&cyc=` (or `?m=now&now=…`) with Copy link + Share on X.
 - **Caffeine cutoff calculator** — first-order decay `C(t) = C₀ × 0.5^(t / t½)` with an adjustable 3–7 h half-life (default 5 h), up to three drinks from presets (coffee 95 mg, espresso 75, green tea 30, black tea 50, energy drink 80, cola 35, decaf 5) or a custom mg amount, remaining mg at bedtime, a "mostly cleared" 30 mg threshold (low < 30 ≤ moderate < 60 ≤ high), the recommended cutoff time (`t½ × log₂(total / 30)` hours before bed) and an inline SVG decay curve with intake markers. Share link `?bed=&hl=&d1..d3=` with Copy link + Share on X.
-- Pure calculation helpers are exposed on `globalThis.HumidityCalc`, `globalThis.HumidifierRuntime`, `globalThis.AiroutTimer`, `globalThis.WakeWindowCalc`, `globalThis.JetLagCalc`, `globalThis.SleepTypeQuiz`, `globalThis.SleepCycleCalc` and `globalThis.CaffeineCalc` so they can be tested outside the browser.
+- Pure calculation helpers are exposed on `globalThis.HumidityCalc`, `globalThis.HumidifierRuntime`, `globalThis.AiroutTimer`, `globalThis.WakeWindowCalc`, `globalThis.JetLagCalc`, `globalThis.LightTimingCalc`, `globalThis.SleepTypeQuiz`, `globalThis.SleepCycleCalc` and `globalThis.CaffeineCalc` so they can be tested outside the browser.
 - New tool pages include visible FAQ sections with matching `FAQPage` JSON-LD. The English hub (`index.html`) and the English sleep-type quiz (`en/sleep-type.html`) also carry a short 3-question FAQ with matching JSON-LD, and the 3 CTR-tuned pages (`index.html`, `en/sleep-type.html`, `en/wake-window.html`) open with a 2-line core answer (`.quick-answer`) right under the h1.
 
 ## Structure
@@ -97,6 +98,8 @@ en/wake-window.html         Tool #7 — English
 ja/wake-window.html         Tool #7 — Japanese
 en/jet-lag.html             Tool #8 — English
 ja/jet-lag.html             Tool #8 — Japanese
+en/light-timing.html        Tool #9 — English
+ja/light-timing.html        Tool #9 — Japanese
 en/sleep-type.html          Tool #2 — English
 ja/sleep-type.html          Tool #2 — Japanese
 en/sleep-cycle.html         Tool #3 — English
@@ -114,6 +117,7 @@ assets/humidifier-runtime.js Tool #5 logic + UI glue
 assets/airout-timer.js      Tool #6 logic + countdown timer + UI glue
 assets/wake-window.js       Tool #7 logic + day timeline + copy/share + UI glue
 assets/jet-lag.js           Tool #8 logic + 7-day light & sleep plan + copy/share + UI glue
+assets/light-timing.js      Tool #9 logic + NOAA sun / moon / UV maths + timeline + copy/share + UI glue
 assets/sleep-type.js        Tool #2 quiz data, scoring + UI glue
 assets/sleep-cycle.js       Tool #3 logic + UI glue
 assets/caffeine-cutoff.js   Tool #4 logic + chart + UI glue

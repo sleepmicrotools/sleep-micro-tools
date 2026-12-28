@@ -432,6 +432,11 @@ h1 {
   color: var(--sunset);
 }
 
+.tool-card--light .tool-icon {
+  background: var(--warn-bg);
+  color: var(--sunset);
+}
+
 .tool-tag {
   margin: 2px 0 0;
   font-size: 0.74rem;
@@ -1869,6 +1874,11 @@ input[type="range"] {
   letter-spacing: -0.02em;
 }
 
+.rec-value--sun {
+  font-size: clamp(1.35rem, 4.6vw, 1.8rem);
+  line-height: 1.25;
+}
+
 .cond-row {
   display: flex;
   flex-wrap: wrap;
@@ -2040,6 +2050,14 @@ input[type="range"] {
 
 .tl-row--bed {
   border-style: dashed;
+}
+
+.tl-row--sunrise {
+  border-left: 3px solid var(--sunset);
+}
+
+.tl-row--sunset {
+  border-left: 3px solid var(--brand);
 }
 
 @media (max-width: 420px) {
