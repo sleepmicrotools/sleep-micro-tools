@@ -2342,6 +2342,12 @@ input[type="range"] {
   max-width: 100% !important;
 }
 
+/* Kit adds a 56px top padding inside the form on narrow screens — drop it so the
+   email field sits right under the one-line guide. */
+.pilot-embed .formkit-form > div {
+  padding-top: 0 !important;
+}
+
 .pilot-embed .formkit-powered-by-convertkit-container {
   margin-top: 2px !important;
 }
