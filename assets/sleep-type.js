@@ -143,8 +143,8 @@
         habitsTitle: '3 tiny habits for your type',
         sharedBanner: 'A friend shared this result — take the quiz to find your own sleep type.',
         takeQuizCta: 'Take the quiz →',
-        copyBtn: 'Copy result & share link',
-        copiedMsg: 'Copied! Paste it anywhere to share. ✓',
+        copyBtn: 'Copy result',
+        copiedMsg: 'Copied!',
         copyFailMsg:
           'Could not copy automatically — the text is selected below. Press Ctrl/Cmd+C to copy.',
         shareX: 'Share on X',
@@ -300,8 +300,8 @@
         habitsTitle: 'あなたのタイプに合わせた小さな習慣ヒント3つ',
         sharedBanner: '友だちがシェアした結果です。あなたも診断して、自分のタイプを見つけてみましょう。',
         takeQuizCta: '診断をはじめる →',
-        copyBtn: '結果をコピーしてリンクをシェア',
-        copiedMsg: 'コピーしました！そのまま貼り付けてシェアできます。✓',
+        copyBtn: '結果をコピー',
+        copiedMsg: 'コピーしました',
         copyFailMsg:
           '自動でコピーできませんでした。下のテキストが選択されています。手動でコピーしてください。',
         shareX: 'Xでシェア',
@@ -357,6 +357,14 @@
   };
 
   root.SleepTypeQuiz = api;
+
+  /* One-tap share loop (2026-12-28): X intent = result text + attributed tool URL */
+  function withShareUtm(url) {
+    return url + (url.indexOf('?') === -1 ? '?' : '&') + 'utm_source=x_share&utm_medium=tool_share';
+  }
+  function shareIntentUrl(text, url) {
+    return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
+  }
 
   /* ---------- DOM glue ---------- */
 
@@ -577,9 +585,7 @@
       });
 
       var shareUrl = buildShareUrl(typeKey);
-      els.shareX.href =
-        'https://twitter.com/intent/tweet?text=' +
-        encodeURIComponent(U.shareText(t) + ' ' + shareUrl);
+      els.shareX.href = shareIntentUrl(U.shareText(t), withShareUtm(shareUrl));
       els.copyBtn.textContent = U.copyBtn;
       els.copyFeedback.textContent = '';
       els.copyFeedback.classList.remove('is-error');
@@ -659,7 +665,7 @@
           els.copyFallback.hidden = true;
           feedbackTimer = setTimeout(function () {
             els.copyFeedback.textContent = '';
-          }, 4000);
+          }, 2500);
         } else {
           els.copyFeedback.textContent = U.copyFailMsg;
           els.copyFeedback.classList.add('is-error');

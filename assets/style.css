@@ -1339,8 +1339,16 @@ input[type="range"] {
 .action-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 18px;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* One-tap share loop (2026-12-28): slim single row, 44px touch targets */
+.action-row .btn {
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 0.86rem;
+  border-radius: 12px;
 }
 
 .copy-feedback {
@@ -1349,6 +1357,14 @@ input[type="range"] {
   color: var(--ok);
   font-size: 0.84rem;
   font-weight: 700;
+}
+
+/* Short "Copied!" toast chip (only while the message is showing) */
+.copy-feedback:not(:empty) {
+  display: table;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
 }
 
 .copy-feedback.is-error {

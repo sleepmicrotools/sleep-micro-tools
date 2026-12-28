@@ -214,9 +214,12 @@
         </div>
 
         <div class="action-row">
-          <a class="btn btn-ghost btn-sm" id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer">この結果をXでシェア</a>
+          <button type="button" class="btn btn-primary" id="btn-copy">結果をコピー</button>
+          <a class="btn btn-ghost btn-sm" id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer">Xでシェア</a>
         </div>
-        <p class="field-note" id="results-note">シェア用リンクには入力値だけが含まれ、個人情報は含まれません。</p>
+        <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
+        <textarea class="copy-fallback" id="copy-fallback" hidden readonly aria-label="コピー用のテキスト"></textarea>
+        <p class="field-note" id="results-note">コピー・シェア用リンクには入力値だけが含まれ、個人情報は含まれません。</p>
         <p class="bridge-line">稼働時間の目安が出ましたね。お部屋の点検は、下の無料1ページチェックリストから。</p>
         <p class="free-checklist">無料の1ページチェックリスト：<a href="https://sleepmicrotools.gumroad.com/l/sleep-checklist?utm_source=sleepmicrotools&amp;utm_medium=lead_magnet&amp;utm_campaign=free_checklist" target="_blank" rel="noopener noreferrer">睡眠・寝室クイックチェックリスト（PDF・$0）→</a></p>
         <p class="kit-quiet">運転時間と必要水量がわかったら。スリープ・リセット・キットの週1回の寝室チェックリストなら、温度・湿度・光・音・寝具を印刷1枚で確認できます。 <a href="https://sleepmicrotools.gumroad.com/l/sleep-reset-kit?utm_source=sleepmicrotools&amp;utm_medium=tool_footer&amp;utm_campaign=sleep_reset_kit_v1_1" target="_blank" rel="noopener noreferrer">$14キットを見る →</a></p>

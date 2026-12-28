@@ -289,7 +289,7 @@
         return out;
       },
       disclaimer: 'General reference only — not medical advice.',
-      copied: 'Copied to clipboard',
+      copied: 'Copied!',
       copyFail: 'Copy failed — select the text below and copy it.',
       seekShort: function (a, b) {
         return 'seek light ' + a + ' – ' + b;
@@ -487,6 +487,14 @@
 
   root.JetLagCalc = api;
 
+  /* One-tap share loop (2026-12-28): X intent = result text + attributed tool URL */
+  function withShareUtm(url) {
+    return url + (url.indexOf('?') === -1 ? '?' : '&') + 'utm_source=x_share&utm_medium=tool_share';
+  }
+  function shareIntentUrl(text, url) {
+    return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
+  }
+
   /* ---------- DOM glue (skipped when the file is loaded outside a browser) ---------- */
 
   function initDom() {
@@ -637,7 +645,7 @@
       if (out.shareX) {
         out.shareX.setAttribute(
           'href',
-          'https://twitter.com/intent/tweet?text=' + encodeURIComponent(formatResultText(st, shareUrl(st), lang))
+          shareIntentUrl(formatResultText(st, '', lang).replace(/\s+$/, ''), withShareUtm(shareUrl(st)))
         );
       }
     }
@@ -696,7 +704,7 @@
         if (out.copyFallback) out.copyFallback.hidden = true;
         feedbackTimer = setTimeout(function () {
           out.copyFeedback.textContent = '';
-        }, 4000);
+        }, 2500);
       } else {
         out.copyFeedback.textContent = S.copyFail;
         out.copyFeedback.classList.add('is-error');

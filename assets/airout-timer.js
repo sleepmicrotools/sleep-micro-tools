@@ -289,6 +289,8 @@
 
   var STR = {
     en: {
+      copied: 'Copied!',
+      copyFail: 'Could not copy automatically — copy it from the box below.',
       level: { low: 'Low', moderate: 'Moderate', high: 'High' },
       areaLabel: function (unit) {
         return unit === 'ft2' ? 'Room area (sq ft)' : 'Room area (m²)';
@@ -416,6 +418,8 @@
       }
     },
     ja: {
+      copied: 'コピーしました',
+      copyFail: '自動でコピーできませんでした。下の欄からコピーしてください。',
       level: { low: '低', moderate: '中', high: '高' },
       areaLabel: function (unit) {
         return unit === 'tatami' ? '部屋の広さ（畳）' : '部屋の広さ（㎡）';
@@ -590,6 +594,14 @@
 
   root.AiroutTimer = api;
 
+  /* One-tap share loop (2026-12-28): X intent = result text + attributed tool URL */
+  function withShareUtm(url) {
+    return url + (url.indexOf('?') === -1 ? '?' : '&') + 'utm_source=x_share&utm_medium=tool_share';
+  }
+  function shareIntentUrl(text, url) {
+    return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
+  }
+
   /* ---------- DOM glue (skipped when the file is loaded outside a browser) ---------- */
 
   function initDom() {
@@ -648,7 +660,10 @@
       sound: el('timer-sound'),
       status: el('timer-status'),
       humLink: el('humidifier-link'),
-      shareX: el('share-x')
+      shareX: el('share-x'),
+      copyBtn: el('btn-copy'),
+      copyFeedback: el('copy-feedback'),
+      copyFallback: el('copy-fallback')
     };
     if (!inputs.area || !inputs.height || !inputs.tin || !inputs.rh || !out.recValue) {
       return;
@@ -658,6 +673,9 @@
     var altUnit = el('area-unit-ft2') ? 'ft2' : 'tatami';
     var unitTemp = 'C';
     var lastSt = evaluate({});
+    var lastShareText = '';
+    var lastShareUrl = '';
+    var feedbackTimer = null;
 
     var timer = {
       state: 'idle',
@@ -908,14 +926,12 @@
         );
       }
 
-      /* Share on X */
+      /* Share on X + Copy result (result text + attributed URL) */
+      var base = typeof location !== 'undefined' ? location.origin + location.pathname : '';
+      lastShareUrl = base + buildShareQuery(st);
+      lastShareText = S.shareText(st, '').replace(/\s+$/, '');
       if (out.shareX) {
-        var base = typeof location !== 'undefined' ? location.origin + location.pathname : '';
-        var shareUrl = base + buildShareQuery(st);
-        out.shareX.setAttribute(
-          'href',
-          'https://twitter.com/intent/tweet?text=' + encodeURIComponent(S.shareText(st, shareUrl))
-        );
+        out.shareX.setAttribute('href', shareIntentUrl(lastShareText, withShareUtm(lastShareUrl)));
       }
 
       /* Timer: while running or paused the chosen length stays as it is */
@@ -925,6 +941,86 @@
       } else if (timer.state === 'done') {
         if (out.start) out.start.textContent = S.startBtn(st.recommendedMin);
       }
+    }
+
+    /* ---------- Copy result (result text + URL, one tap) ---------- */
+
+    function legacyCopy(text) {
+      var ta = doc.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      doc.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        ta.setSelectionRange(0, text.length);
+      } catch (err) {
+        /* ignore */
+      }
+      var ok = false;
+      try {
+        ok = doc.execCommand('copy');
+      } catch (err2) {
+        ok = false;
+      }
+      doc.body.removeChild(ta);
+      return ok;
+    }
+
+    function copyText(text) {
+      if (typeof navigator !== 'undefined' && navigator.clipboard && typeof window !== 'undefined' && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).then(
+          function () {
+            return true;
+          },
+          function () {
+            return legacyCopy(text);
+          }
+        );
+      }
+      return Promise.resolve(legacyCopy(text));
+    }
+
+    function showCopyResult(ok, text) {
+      if (!out.copyFeedback) return;
+      if (feedbackTimer) {
+        clearTimeout(feedbackTimer);
+        feedbackTimer = null;
+      }
+      if (ok) {
+        out.copyFeedback.textContent = S.copied;
+        out.copyFeedback.classList.remove('is-error');
+        if (out.copyFallback) out.copyFallback.hidden = true;
+        feedbackTimer = setTimeout(function () {
+          out.copyFeedback.textContent = '';
+        }, 2500);
+      } else {
+        out.copyFeedback.textContent = S.copyFail;
+        out.copyFeedback.classList.add('is-error');
+        if (out.copyFallback) {
+          out.copyFallback.hidden = false;
+          out.copyFallback.value = text;
+          try {
+            out.copyFallback.focus();
+            out.copyFallback.select();
+          } catch (err) {
+            /* ignore */
+          }
+        }
+      }
+    }
+
+    if (out.copyBtn) {
+      out.copyBtn.addEventListener('click', function () {
+        var text = lastShareText ? lastShareText + '\n' + lastShareUrl : lastShareUrl;
+        copyText(text).then(function (ok) {
+          showCopyResult(ok, text);
+        });
+      });
     }
 
     /* ---------- Timer ---------- */

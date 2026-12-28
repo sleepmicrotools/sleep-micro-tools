@@ -278,6 +278,8 @@
 
   var STR = {
     en: {
+      copied: 'Copied!',
+      copyFail: 'Could not copy automatically — copy it from the box below.',
       targetLabel: function (t) {
         return 'Target humidity · ' + t + '%';
       },
@@ -362,6 +364,8 @@
       }
     },
     ja: {
+      copied: 'コピーしました',
+      copyFail: '自動でコピーできませんでした。下の欄からコピーしてください。',
       targetLabel: function (t) {
         return '目標湿度・' + t + '%';
       },
@@ -497,6 +501,14 @@
 
   root.HumidifierRuntime = api;
 
+  /* One-tap share loop (2026-12-28): X intent = result text + attributed tool URL */
+  function withShareUtm(url) {
+    return url + (url.indexOf('?') === -1 ? '?' : '&') + 'utm_source=x_share&utm_medium=tool_share';
+  }
+  function shareIntentUrl(text, url) {
+    return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
+  }
+
   /* ---------- DOM glue (skipped when the file is loaded outside a browser) ---------- */
 
   function initDom() {
@@ -542,11 +554,17 @@
       tankValue: el('tank-value'),
       overnightBadge: el('overnight-badge'),
       tankSub: el('tank-sub'),
-      shareX: el('share-x')
+      shareX: el('share-x'),
+      copyBtn: el('btn-copy'),
+      copyFeedback: el('copy-feedback'),
+      copyFallback: el('copy-fallback')
     };
     if (!inputs.area || !inputs.height || !inputs.temp || !inputs.rh || !inputs.target || !out.targetBadge) {
       return;
     }
+    var lastShareText = '';
+    var lastShareUrl = '';
+    var feedbackTimer = null;
 
     var unitArea = 'm2';
     var altUnit = el('area-unit-ft2') ? 'ft2' : 'tatami';
@@ -706,14 +724,92 @@
         else out.tankSub.textContent = S.tankSubRefill(tankText, st.tankHours);
       }
 
+      var base = typeof location !== 'undefined' ? location.origin + location.pathname : '';
+      lastShareUrl = base + buildQuery(st);
+      lastShareText = S.shareText(st, '').replace(/\s+$/, '');
       if (out.shareX) {
-        var base = typeof location !== 'undefined' ? location.origin + location.pathname : '';
-        var shareUrl = base + buildQuery(st);
-        out.shareX.setAttribute(
-          'href',
-          'https://twitter.com/intent/tweet?text=' + encodeURIComponent(S.shareText(st, shareUrl))
+        out.shareX.setAttribute('href', shareIntentUrl(lastShareText, withShareUtm(lastShareUrl)));
+      }
+    }
+
+    /* ---------- Copy result (result text + URL, one tap) ---------- */
+
+    function legacyCopy(text) {
+      var ta = doc.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      doc.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        ta.setSelectionRange(0, text.length);
+      } catch (err) {
+        /* ignore */
+      }
+      var ok = false;
+      try {
+        ok = doc.execCommand('copy');
+      } catch (err2) {
+        ok = false;
+      }
+      doc.body.removeChild(ta);
+      return ok;
+    }
+
+    function copyText(text) {
+      if (typeof navigator !== 'undefined' && navigator.clipboard && typeof window !== 'undefined' && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).then(
+          function () {
+            return true;
+          },
+          function () {
+            return legacyCopy(text);
+          }
         );
       }
+      return Promise.resolve(legacyCopy(text));
+    }
+
+    function showCopyResult(ok, text) {
+      if (!out.copyFeedback) return;
+      if (feedbackTimer) {
+        clearTimeout(feedbackTimer);
+        feedbackTimer = null;
+      }
+      if (ok) {
+        out.copyFeedback.textContent = S.copied;
+        out.copyFeedback.classList.remove('is-error');
+        if (out.copyFallback) out.copyFallback.hidden = true;
+        feedbackTimer = setTimeout(function () {
+          out.copyFeedback.textContent = '';
+        }, 2500);
+      } else {
+        out.copyFeedback.textContent = S.copyFail;
+        out.copyFeedback.classList.add('is-error');
+        if (out.copyFallback) {
+          out.copyFallback.hidden = false;
+          out.copyFallback.value = text;
+          try {
+            out.copyFallback.focus();
+            out.copyFallback.select();
+          } catch (err) {
+            /* ignore */
+          }
+        }
+      }
+    }
+
+    if (out.copyBtn) {
+      out.copyBtn.addEventListener('click', function () {
+        var text = lastShareText ? lastShareText + '\n' + lastShareUrl : lastShareUrl;
+        copyText(text).then(function (ok) {
+          showCopyResult(ok, text);
+        });
+      });
     }
 
     /* ---------- Event wiring ---------- */

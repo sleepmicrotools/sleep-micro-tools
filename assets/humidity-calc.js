@@ -187,8 +187,8 @@
 
   var STR = {
     en: {
-      copied: 'Link copied to clipboard',
-      copyFail: 'Could not copy the link automatically — copy it from the box below.',
+      copied: 'Copied!',
+      copyFail: 'Could not copy automatically — copy it from the box below.',
       shareText: function (rh, dew, level, url) {
         return (
           'Bedroom humidity check: ' + rh + '% RH → dew point ' + dew + ' · risk: ' + level + '. ' + url
@@ -276,8 +276,8 @@
       }
     },
     ja: {
-      copied: 'リンクをコピーしました',
-      copyFail: '自動でコピーできませんでした。下の欄からリンクをコピーしてください。',
+      copied: 'コピーしました',
+      copyFail: '自動でコピーできませんでした。下の欄からコピーしてください。',
       shareText: function (rh, dew, level, url) {
         return '寝室の湿度チェック：湿度' + rh + '% → 露点 ' + dew + '・リスク' + level + '。' + url;
       },
@@ -392,6 +392,14 @@
 
   root.HumidityCalc = api;
 
+  /* One-tap share loop (2026-12-28): X intent = result text + attributed tool URL */
+  function withShareUtm(url) {
+    return url + (url.indexOf('?') === -1 ? '?' : '&') + 'utm_source=x_share&utm_medium=tool_share';
+  }
+  function shareIntentUrl(text, url) {
+    return 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
+  }
+
   /* ---------- DOM glue (skipped when the file is loaded outside a browser) ---------- */
 
   function initDom() {
@@ -444,6 +452,7 @@
     };
 
     var unit = 'C'; // the °C/°F toggle exists on the EN page only
+    var lastShareText = '';
 
     var defaults = {
       inTemp: parseFloat(inputs.inTemp.value),
@@ -564,12 +573,9 @@
       out.kwhMonth.textContent = S.kwhMonth(fmtKwh(c.kwhMonth));
       out.kwhDay.textContent = S.kwhDay(fmtKwh(c.kwhDay));
 
+      lastShareText = S.shareText(rh, fmtTemp(a.dewPointC), S.levels[a.overall], '').replace(/\s+$/, '');
       if (out.shareX) {
-        out.shareX.setAttribute(
-          'href',
-          'https://twitter.com/intent/tweet?text=' +
-            encodeURIComponent(S.shareText(rh, fmtTemp(a.dewPointC), S.levels[a.overall], currentShareUrl()))
-        );
+        out.shareX.setAttribute('href', shareIntentUrl(lastShareText, withShareUtm(currentShareUrl())));
       }
     }
 
@@ -647,7 +653,7 @@
         if (out.copyFallback) out.copyFallback.hidden = true;
         feedbackTimer = setTimeout(function () {
           out.copyFeedback.textContent = '';
-        }, 4000);
+        }, 2500);
       } else {
         out.copyFeedback.textContent = S.copyFail;
         out.copyFeedback.classList.add('is-error');
@@ -666,7 +672,8 @@
 
     if (out.copyBtn) {
       out.copyBtn.addEventListener('click', function () {
-        var text = currentShareUrl();
+        var url = currentShareUrl();
+        var text = lastShareText ? lastShareText + '\n' + url : url;
         copyText(text).then(function (ok) {
           showCopyResult(ok, text);
         });
