@@ -1,7 +1,7 @@
 {
   "name": "Sleep Micro Tools \u2014 Free Sleep & Bedroom Calculators",
   "short_name": "Sleep Tools",
-  "description": "Eight free, private, in-browser tools for better nights: humidity, humidifier run time, winter air-out, baby wake windows, jet lag planner, sleep type quiz, sleep cycle and caffeine cutoff.",
+  "description": "Nine free, private, in-browser tools for better nights: humidity, humidifier run time, winter air-out, baby wake windows, jet lag planner, sleep type quiz, sleep cycle, caffeine cutoff and bedroom light timing.",
   "id": "/sleep-micro-tools/",
   "start_url": "/sleep-micro-tools/",
   "scope": "/sleep-micro-tools/",
