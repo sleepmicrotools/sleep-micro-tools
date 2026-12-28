@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="../assets/style.css">
   <script src="../assets/lang.js" defer></script>
   <script src="../assets/sleep-type.js" defer></script>
+  <script src="../assets/kit-pilot.js" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -162,15 +163,13 @@
         <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
         <textarea class="copy-fallback" id="copy-fallback" readonly hidden rows="3" aria-label="Result text to copy"></textarea>
 
-        <aside class="kit-cta" aria-labelledby="kit-cta-title">
-          <p class="kit-cta-kicker">Optional · Printable kit</p>
-          <h3 class="kit-cta-title" id="kit-cta-title">Want the full 30-day plan for your type?</h3>
-          <p class="kit-cta-desc">The Sleep Reset Kit turns your type into printable A4 sheets — a 30-day plan, a weekly bedroom checklist and a daily tracker — plus an offline HTML tracker that charts your week.</p>
-          <a class="kit-cta-link" href="https://sleepmicrotools.gumroad.com/l/sleep-reset-kit?utm_source=sleepmicrotools&amp;utm_medium=quiz_result&amp;utm_campaign=sleep_reset_kit_v1_1" target="_blank" rel="noopener noreferrer">Get the Sleep Reset Kit — $14 →</a>
-          <p class="kit-cta-meta">One-time $14 · English + 日本語 editions · No account, works offline</p>
-        </aside>
-        <p class="bridge-line">Not ready for the full kit? The free 1-page checklist below is an easy first step.</p>
-        <p class="free-checklist">Free 1-page checklist: <a href="https://sleepmicrotools.gumroad.com/l/sleep-checklist?utm_source=sleepmicrotools&amp;utm_medium=lead_magnet&amp;utm_campaign=free_checklist" target="_blank" rel="noopener noreferrer">Sleep &amp; Bedroom Quick Checklist (PDF, $0) →</a></p>
+        <div class="pilot-cta" id="kit-pilot">
+          <p class="pilot-line">Want the free 1-page checklist? Leave your email and it shows up right here — we'll email a copy too.</p>
+          <div class="pilot-embed">
+            <script async data-uid="131060b93f" src="https://sleep-space-lab.kit.com/131060b93f/index.js"></script>
+          </div>
+          <p class="pilot-reveal" id="kit-pilot-link" hidden>Your checklist is ready now: <a href="https://sleepmicrotools.gumroad.com/l/sleep-checklist?utm_source=sleepmicrotools&amp;utm_medium=kit_pilot&amp;utm_campaign=free_checklist" target="_blank" rel="noopener noreferrer">Sleep &amp; Bedroom Quick Checklist (PDF, $0) →</a></p>
+        </div>
 
         <p class="disclaimer">Just for fun — this quiz is not a medical or psychological diagnosis.</p>
         <nav class="next-tools" aria-label="Next tools">
@@ -210,7 +209,7 @@
     <div class="wrap footer-inner">
       <div>
         <div class="footer-brand">Sleep Micro Tools</div>
-        <div>Free, private, in-browser tools for better nights. Nothing you type leaves your device.</div>
+        <div>Free, in-browser tools for better nights. Your quiz answers never leave your device — the optional checklist email is handled by Kit.</div>
       </div>
       <nav class="footer-links" aria-label="Footer">
         <a href="../">Home</a>

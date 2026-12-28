@@ -2313,6 +2313,74 @@ input[type="range"] {
   color: var(--card);
 }
 
+/* 5.2 Kit email pilot (2026-12-29, EN sleep-type + humidity-calc): one line +
+   Kit form right below the result, replacing the separate Gumroad CTAs.
+   The $0 checklist link is revealed on screen as soon as the form is sent. */
+
+.pilot-cta {
+  margin: 16px 0 0;
+  padding: 14px 16px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--brand-soft) 35%, var(--card));
+}
+
+.pilot-line {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.pilot-embed {
+  max-width: 100%;
+  min-height: 44px;
+}
+
+.pilot-embed .formkit-form {
+  max-width: 100% !important;
+}
+
+.pilot-embed .formkit-powered-by-convertkit-container {
+  margin-top: 2px !important;
+}
+
+.pilot-reveal {
+  margin: 8px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.pilot-reveal[hidden] {
+  display: none;
+}
+
+.pilot-reveal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 0 14px;
+  border: 1.5px solid var(--brand);
+  border-radius: 12px;
+  color: var(--brand);
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.pilot-reveal a:hover {
+  background: var(--brand);
+  color: var(--card);
+}
+
 /* "Next tools" mini-links at the bottom of each result card (2–3 related tools) */
 
 .next-tools {
