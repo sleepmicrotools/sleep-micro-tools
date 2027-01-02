@@ -31,16 +31,16 @@ Landing pages: `index.html` (English; first-time Japanese-language visitors are 
 
 ### Paid kit link (optional)
 
-One optional outbound link points to the paid **Sleep Reset Kit ($14)** on Gumroad (`https://sleepmicrotools.gumroad.com/l/sleep-reset-kit`, tagged `utm_source=sleepmicrotools&utm_campaign=sleep_reset_kit_v1_1`):
+One optional outbound link points to the paid **Sleep Reset Kit ($14)** on Gumroad (`https://sleepmicrotools.gumroad.com/l/sleep-reset-kit`). Since 2027-01-02 every result-screen link carries the unified direct-upsell tracking `utm_source=sleepmicrotools&utm_medium=tool_result&utm_campaign=kit14_mvp&utm_content=<tool slug>`:
 
-| Where | `utm_medium` |
-| --- | --- |
-| Quiz result card (inside `#view-result`, EN + JA `sleep-type.html`) | `quiz_result` |
-| Landing-page strip below the free tool grid (EN + JA hub) | `hub_card` |
-| One result-matched quiet line + `See the $14 kit →` / `$14キットを見る →` button at the end of the results card, directly below the $0 checklist line — all 14 calculator tool pages (`humidity-calc`, `sleep-cycle`, `caffeine-cutoff`, `humidifier-runtime`, `airout-timer`, `wake-window`, `jet-lag`, EN + JA, 2026-12-27) | `tool_footer` |
-| One quiet line at the end of the cross-link card on the caffeine cutoff guide (EN + JA `caffeine-cutoff-sleep-guide.html` only; the wake-window guides carry no promo link) | `guide_cta` |
+| Where | `utm_medium` | `utm_campaign` | `utm_content` |
+| --- | --- | --- | --- |
+| One result-matched quiet line + `See the $14 kit →` / `$14キットを見る →` button at the end of the results card, directly below the $0 checklist line — 15 calculator tool pages (`sleep-cycle`, `caffeine-cutoff`, `humidifier-runtime`, `airout-timer`, `wake-window`, `jet-lag`, `light-timing` EN + JA; `humidity-calc` JA only) | `tool_result` | `kit14_mvp` | tool slug (e.g. `sleep-cycle`) |
+| JA quiz result card (inside `#view-result`, `ja/sleep-type.html`) | `tool_result` | `kit14_mvp` | `sleep-type` |
+| Landing-page strip below the free tool grid (EN + JA hub) | `hub_card` | `sleep_reset_kit_v1_1` | — |
+| One quiet line at the end of the cross-link card on the caffeine cutoff guide (EN + JA `caffeine-cutoff-sleep-guide.html` only; the wake-window guides carry no promo link) | `guide_cta` | `sleep_reset_kit_v1_1` | — |
 
-Since 2026-12-27 every one of the 16 tool pages carries exactly one $14 kit link (the quiz result card on `sleep-type`, the results-slot line on the 14 calculators); `privacy/` carries no $14 kit link. `verify.py` allow-lists only this exact product URL + these four UTMs; every other external anchor remains forbidden.
+16 of the 18 tool pages carry exactly one $14 kit link (15 results-slot lines + the JA quiz card). The 2 EN Kit email pilot pages (`en/sleep-type.html`, `en/humidity-calc.html`) carry no Gumroad link — their single CTA is the Kit email form and the $14 kit sits in the welcome email (see `notes/sleepmicrotools_kit_pilot_2026-12-29.md`). `privacy/` carries no $14 kit link. `verify.py` allow-lists only this exact product URL + these UTMs; every other external anchor remains forbidden.
 
 One quiet footer line (`p.footer-more`, `More tools & guides`) on the two hubs only links the **Field Ops Automation Blueprint** (Korean edition, `https://sleepmicrotools.gumroad.com/l/field-ops-automation-blueprint`, tagged `utm_source=sleepmicrotools&utm_medium=footer_more&utm_campaign=field_ops_blueprint`). It never appears in the sleep tool results or the cross-link cards (different audience).
 
